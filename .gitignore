@@ -1,0 +1,26 @@
+.DS_Store
+*.app/
+*.bundle/
+.DS_Store?
+*.log
+*.pyc
+__pycache__/
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.branchmap
+*.xmind
+!Tests/legacy.branchmap
+!Examples/Coastal trip.branchmap
+!Examples/城市漫游.branchmap
+!Examples/城市漫游.xmind
+Maps/*
+!Maps/.gitignore
+Drafts/
+.ipc/
+work/
+build/
+OpenSource/
+测试结果.txt

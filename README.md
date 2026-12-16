@@ -1,0 +1,63 @@
+<img src="Branding/Domu.svg" width="80" alt="Domu">
+
+# Domu 多木
+
+[简体中文](README.zh-CN.md) · [MCP for agents](MCP/README.md) · [Compatibility](docs/limitations.md) · [Test report](docs/testing.md)
+
+A bilingual mind map editor for macOS. Sketch a plan, turn meeting notes into tasks, and review proposed changes directly on the canvas. Your maps live in local files. The editor works offline without an account.
+
+![Domu showing a weekend plan and three suggestions for review](docs/images/review-en.png)
+
+## Build and open
+
+Use macOS 14 or later with Apple command line developer tools and Swift. Node.js 22 or later is needed for MCP and the test suite. No packages are installed by the scripts.
+
+```sh
+git clone https://github.com/H8AB/Domu.git
+cd Domu
+./build.sh
+open -n ./Domu.app --args --lang en
+```
+
+Double-click `Domu.app` to follow your preferred system language. Use `--lang zh` for Simplified Chinese, or switch via the application menu to open a new instance in the other language. Keep the app in the writable project folder alongside `mcp.sh` for live access, recovery and help. Builds are signed locally with an ad hoc signature.
+
+Start with [Coastal trip](Examples/Coastal%20trip.branchmap), or try [eight layouts on a city walk](Examples/城市漫游.branchmap) and its [Xmind exchange file](Examples/城市漫游.xmind).
+
+## Make a map
+
+| Task | How |
+| --- | --- |
+| Edit | Double-click or press Space. Tab adds a child, Return adds a sibling, Shift-Return adds a line while editing. |
+| Reorganize | Drag onto a topic to reparent, or drop at the edge to reorder. ⌘-click or Shift-drag to select multiple topics. Double-click empty space to add a floating topic. |
+| Navigate | Drag the background to pan. Pinch or ⌘-scroll to zoom. ⌘1 fits the map. Use the minimap, outline, branch focus or Zen mode. |
+| Style | Open the right panel to change colors, shapes, lines and fonts. Choose among 13 structures and directions or mix layouts within a branch. |
+| Plan | Add notes, markers, attachments, relationships and summaries. Track owners, dependencies and dates in the Gantt view. |
+| Save | ⌘S saves a `.branchmap` document. Use the bottom tabs for multiple sheets. Undo and redo apply within the current session. |
+| Share | Export images, SVG, PDF, Xmind, outlines, Office files or calendar tasks. See [format limits](docs/limitations.md) before exchanging documents. |
+
+Optional document passwords apply on save. Lost passwords cannot be recovered. Exports are unencrypted. The app writes recovery drafts after a pause in editing. Use **File → Recover Local Draft** after an interruption.
+
+## AI and local automation
+
+Press **⌘J** to open the workspace for the selected branch. Find related topics and extract original sentences using available on-device language embeddings. Check missing owners, dates and broken links. Paste lines such as `Action: @Alex 2027-03-10 Book tickets` to preview a task with an owner and date.
+
+For generative work, connect an MCP client of your choice. Ask for a plan, a risk review or connections between branches. Compare the proposed map with the original, edit titles, accept a subset or discard the proposal. Undo an accepted batch with ⌘Z.
+
+Choose **Help → Create MCP Configuration** to copy a client-specific snippet, or print one in Terminal.
+
+```sh
+./mcp.sh --config codex --lang en --suggest
+```
+
+The bundled [MCP server](MCP/README.md) supports suggestions, live window editing and file operations. Live edits appear without reloading. The app requires explicit window opt-in and leaves saving to you. Once connected, processes running as your macOS user can read the map, including unsaved content. Disconnect after use. Third-party clients have their own data policies.
+
+## Verify and contribute
+
+Run `./test.sh` in a macOS graphical session with English and Chinese sentence embeddings. Use `./test.sh --codex` to include direct calls through a compatible, existing Codex app-server. See [test coverage](docs/testing.md) for prerequisites and exclusions.
+
+- `Source/` contains the Swift shell, storage, native menus and local window bridge.
+- `Web/` contains the editor, model, layout engine and format codecs.
+- `MCP/` shares the model and editing operations with the app.
+- `Localization/` and `Branding/` contain the translations and original icon.
+
+Domu is independently implemented and unaffiliated with Xmind. Released under the [MIT License](LICENSE).
