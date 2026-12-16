@@ -2,7 +2,20 @@
 
 [简体中文](README.zh-CN.md) · [Domu](../README.md) · [Verification](../docs/testing.md)
 
-Domu includes a local stdio server. It uses Node.js 22+ and the same `Web/model.js` and `Web/operations.js` as the editor. There are no npm dependencies, credentials or network listeners.
+## Installed Mac app
+
+Choose **Help → Create MCP Configuration**. In a standard installation the executable is `/Applications/Domu.app/Contents/MacOS/domu-mcp`. It runs natively with JavaScriptCore and the same document model, tools and protocol as the source launcher. No Node.js is required for this build.
+
+```sh
+/Applications/Domu.app/Contents/MacOS/domu-mcp --config workbuddy --lang zh --window-only
+/Applications/Domu.app/Contents/MacOS/domu-mcp --config codex --lang en --suggest
+```
+
+The WorkBuddy connector uses eight window tools with Chinese descriptions and no file operations. See the [connector guide](https://github.com/H8AB/Domu/tree/main/WorkBuddy). The installed file workspace is `~/Library/Application Support/Domu/Maps`. The IPC socket is under the same Domu data folder. Use **Help → Open Domu Data Folder**. Regenerate the client config if you move the app. Do not launch it from the disk image.
+
+## Source checkout
+
+The `mcp.sh` launcher below uses Node.js 22+ and the same `Web/model.js` and `Web/operations.js` as the editor. In an installed build, substitute the bundled executable for `./mcp.sh` in these examples. There are no npm dependencies, credentials or network listeners.
 
 ## Connect an agent
 
@@ -29,7 +42,7 @@ command = "/absolute/path/to/Domu/mcp.sh"
 args = ["--lang", "en", "--window-only"]
 ```
 
-For clients using [local `mcpServers` entries](https://modelcontextprotocol.io/docs/develop/connect-local-servers), the equivalent JSON is below. [VS Code](https://code.visualstudio.com/docs/agent-customization/mcp-servers) uses a `servers` entry with `type` set to `stdio`. The generator handles these variants. Only Codex was exercised directly. The other profiles were checked by parsing their JSON and launching the described stdio process.
+For clients using [local `mcpServers` entries](https://modelcontextprotocol.io/docs/develop/connect-local-servers), the equivalent JSON is below. [VS Code](https://code.visualstudio.com/docs/agent-customization/mcp-servers) uses a `servers` entry with `type` set to `stdio`. The generator handles these variants. Codex exercised all tools. The WorkBuddy bundled CLI verified the connection. The remaining profiles were checked by parsing their JSON and launching the described stdio process.
 
 ```json
 {

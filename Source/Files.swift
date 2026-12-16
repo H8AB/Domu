@@ -9,7 +9,16 @@ struct Failure: LocalizedError {
     init(_ text: String) { errorDescription = text }
 }
 let liveTesting = CommandLine.arguments.contains("--live-check")
-let project = (liveTesting || testing) ? URL(fileURLWithPath:FileManager.default.currentDirectoryPath) : Bundle.main.bundleURL.deletingLastPathComponent()
+#if STANDALONE
+let userData = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/Domu")
+let helpRoot = Bundle.main.resourceURL!.appendingPathComponent("Help")
+let mcpLauncher = Bundle.main.bundleURL.appendingPathComponent("Contents/MacOS/domu-mcp")
+#else
+let userData = Bundle.main.bundleURL.deletingLastPathComponent()
+let helpRoot = userData
+let mcpLauncher = userData.appendingPathComponent("mcp.sh")
+#endif
+let project = (liveTesting || testing) ? URL(fileURLWithPath:FileManager.default.currentDirectoryPath) : userData
 let testing = CommandLine.arguments.contains("--self-test")
 let english: Bool = {
     let args=CommandLine.arguments

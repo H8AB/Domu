@@ -5,16 +5,16 @@ const path=require('node:path')
 const {execFileSync,spawnSync}=require('node:child_process')
 const fs=require('node:fs')
 const root=path.resolve(__dirname,'..')
-const launcher=path.join(root,'mcp.sh')
+const launcher=process.env.DOMU_MCP||path.join(root,'mcp.sh')
 const config=require('../Web/client.js')
-for(const [client,mode,count] of [['json','suggest',3],['claude','window-only',8],['vscode','files-only',5],['cursor','all',13]]){
+for(const [client,mode,count] of [['json','suggest',3],['workbuddy','window-only',8],['claude','window-only',8],['vscode','files-only',5],['cursor','all',13]]){
  test('Generated '+client+' JSON starts a stdio server in '+mode+' mode',()=>{
   const args=['--config',client,'--lang','en','--'+mode]
   const dir=fs.mkdtempSync(path.join(root,'work','maps with spaces-'))
   try{
    if(mode==='all'||mode==='files-only')args.push('--root',dir)
    const json=JSON.parse(execFileSync(launcher,args,{cwd:dir,encoding:'utf8'}))
-   const {command,args:params}=(json.mcpServers||json.servers).domu
+   const {command,args:params}=(json.mcpServers||json.servers)[client==='workbuddy'?'domu-mindmap':'domu']
    assert.equal(command,launcher)
    const input=[
     {id:1,method:'initialize',params:{protocolVersion:'2025-11-25',capabilities:{},clientInfo:{name:'config-test',version:'1'}}},

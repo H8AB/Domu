@@ -12,7 +12,7 @@ def check(cond,name):
  count+=1
 class Peer:
  def __init__(self,dir,scope=None,lang="zh"):
-  self.process=subprocess.Popen([str(root/'mcp.sh'),'--lang',lang]+([scope] if scope and scope!='--files-only' else ([scope] if scope else [])+['--root',str(dir)]),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,cwd=root/'work',text=True)
+  self.process=subprocess.Popen([os.getenv('DOMU_MCP',str(root/'mcp.sh')),'--lang',lang]+([scope] if scope and scope!='--files-only' else ([scope] if scope else [])+['--root',str(dir)]),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,cwd=root/'work',text=True)
   self.counter=0
  def send(self,method,params=None,notice=False):
   msg={'jsonrpc':'2.0','method':method,'params':params or {}}

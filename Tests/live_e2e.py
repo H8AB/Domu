@@ -1,6 +1,6 @@
 from peer import *
 import time, peer
-os.environ['DOMU_VERIFY']='1'
+os.environ['DOMU_VERIFY']=str(verify) if os.getenv('DOMU_MCP') else '1'
 app=subprocess.Popen([sys.argv[1],'--live-check'],cwd=root,stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
 def ui(command='status'):
  app.stdin.write(command+'\n');app.stdin.flush()

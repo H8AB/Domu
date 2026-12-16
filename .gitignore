@@ -24,3 +24,5 @@ work/
 build/
 OpenSource/
 测试结果.txt
+
+dist/

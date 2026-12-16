@@ -1,9 +1,6 @@
 'use strict'
-const L=require('../Web/locale.js')
-const B = require('../Web/model.js')
-const files = require('./files.cjs')
-const {check} = files
-const ops=require('../Web/operations.js')
+function createTools(L,B,files,ops,live){
+const {check}=files
 const {str,int,flag,object,array,file,id,title,layout,theme,operation,validate,sheets}=ops
 const tools=[]
 function tool(name,title,description,inputSchema,call,readOnlyHint=true,destructiveHint=false){
@@ -42,11 +39,13 @@ for(const [name,title,description] of [
  ['search_current_topics',L('查找当前导图'),L('在已连接的当前窗口跨画布检索文字。')],
  ['edit_current_map',L('实时编辑当前导图'),L('使用 read_current_map 返回的 revision 和 operations 批量编辑，默认当前画布。与 edit_map 相同的操作，支持 dryRun。立即显示，整批可撤销，不写入原文件。reveal=false 可保留视口。')],
  ['select_current_topic',L('定位当前导图主题'),L('使用当前 revision、topicId 和可选 sheetId 跳转到主题，必要时展开上级并记入撤销。')]
-])tool(name,title,description,ops.liveSchemas[name],args=>require('./live.cjs')(name,args),name.startsWith('read')||name.startsWith('search')||['review_current_map','proposal_status'].includes(name),name==='edit_current_map')
+])tool(name,title,description,ops.liveSchemas[name],args=>live(name,args),name.startsWith('read')||name.startsWith('search')||['review_current_map','proposal_status'].includes(name),name==='edit_current_map')
 function call(name,args={}){
   const t=tools.find(t=>t.spec.name===name)
   check(t,L('未知工具。'))
   validate(args,t.spec.inputSchema)
   return t.call(args)
 }
-module.exports={catalog:tools.map(t=>t.spec),call}
+return {catalog:tools.map(t=>t.spec),call}
+}
+if(typeof module!=='undefined')module.exports=createTools(require('../Web/locale.js'),require('../Web/model.js'),require('./files.cjs'),require('../Web/operations.js'),require('./live.cjs'))

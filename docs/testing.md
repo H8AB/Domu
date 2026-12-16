@@ -1,4 +1,4 @@
-# Domu 1.2.0 · Verification / 发布验收
+# Domu 1.3.0 · Verification / 发布验收
 
 [English guide](../README.md) · [中文说明](../README.zh-CN.md)
 
@@ -19,7 +19,7 @@ The second command includes the first suite. The release run used macOS 26.6.2 o
 
 | Suite / 范围 | Passed / 通过 | Examples / 检查内容 |
 | --- | ---: | --- |
-| Node model and configurations / 模型与配置 | 20 | Random tree edits, 380 mixed-layout trees, cycles, JSON launchers and translation coverage |
+| Node model and configurations / 模型与配置 | 21 | Random tree edits, 380 mixed-layout trees, cycles, JSON launchers and translation coverage |
 | Chinese editor / 中文编辑器 | 130 | Keyboard and IME composition events, selection, drag, formatting, undo, views, all layouts, imports, exports, drafts, merging, offline semantic features and proposals |
 | English editor / 英文编辑器 | 28 | Templates, task view, creation, deletion, sheets, save/reopen, Xmind, older Chinese files, proposal preview, config dialog |
 | Live MCP / 窗口 | 35 | Real SVG changes, undo, stale writes, window isolation, busy editor, opt-in, partial approval, bilingual access |
@@ -27,8 +27,26 @@ The second command includes the first suite. The release run used macOS 26.6.2 o
 | Native storage and graphics / 原生存储与图形 | 15 | Encryption, wrong passwords, corruption, replacement, raster decoding and PDF text and pagination |
 | Export structure / 文件结构 | 23 | Archive integrity, internal references, XLSX cells, attachments, DOCX text, Xmind IDs and metadata |
 | Codex app-server / 客户端直调 | 14 | Generated TOML in an isolated temporary home. All 13 tools called through Codex without a model turn |
-| **Total / 合计** | **302** | **288** in the base suite plus **14** Codex checks |
+| **Total / 合计** | **303** | **289** in the base suite plus **14** Codex checks |
 
 Counts combine test cases and explicit checkpoints. The first MCP pass prepares fixtures and is not counted again. The Codex test starts a local, ephemeral client thread without a model conversation. Client JSON snippets are parsed and their commands invoked. Claude Desktop, Cursor and VS Code themselves have not been exercised. The suite does not verify third-party AI output quality, physical printing, full Office fidelity, every historical Xmind archive, power loss, Intel Macs, Gatekeeper distribution or notarization.
 
-数字按测试用例及明确的检查点汇总，准备样例的 MCP 首轮不重复计数。Codex 直调用临时目录和临时线程，不向模型发起对话。其他客户端只验证配置与启动命令，未操作客户端本体。未验证第三方生成结果、实体打印、所有 Office 排版和 Xmind 历史文件、断电、Intel 设备及公证分发。输入法覆盖的是编辑器组合事件，尚未逐种验证实体输入法。
+数字按测试用例及明确的检查点汇总，准备样例的 MCP 首轮不重复计数。Codex 直调用临时目录和临时线程，不向模型发起对话。WorkBuddy 的检查范围见下文。其余客户端只验证配置与启动命令。未验证第三方生成结果、实体打印、所有 Office 排版和 Xmind 历史文件、断电、Intel 设备及公证分发。输入法覆盖的是编辑器组合事件，尚未逐种验证实体输入法。
+
+## Packaged app and WorkBuddy / 安装版与连接器
+
+Build the disk image, drag Domu into an empty directory under `work` and run these commands from the source root. Use the path of the copy. No installation into Applications or persistent client configuration is needed for testing.
+
+运行 `./package.sh`，挂载 DMG，将应用拖到 `work` 下的空目录，修改下面的应用路径后验收。安装包中的 MCP 无需 Node.js。测试工具使用本机已有的开发环境。
+
+```sh
+(cd dist && shasum -a 256 -c SHA256SUMS.txt)
+app="$PWD/work/fresh/多木 App/Domu.app"
+codesign --verify --deep --strict --all-architectures "$app"
+DOMU_TEST_APP="$app" ./test.sh --codex
+/usr/bin/python3 -B Tests/workbuddy_e2e.py "$app" dist/Domu-WorkBuddy-zh-CN-1.0.0.zip --client
+```
+
+The 303 checks above also run against the app copy and its native MCP executable. Seven additional checkpoints cover the WorkBuddy ZIP, the relocated command, two connection checks with the CLI bundled in WorkBuddy 5.12.3, restricted discovery and access, partial review, and all eight window tools. The last three use a separate protocol client. Omit `--client` to skip the two checks requiring WorkBuddy. No marketplace review or hosted AI conversation is part of this test.
+
+安装版复用上述 303 项检查，另外验证 7 项连接器行为。WorkBuddy 5.12.3 随附的命令行客户端在临时目录执行 `mcp list` 和 `mcp get`。独立协议客户端调用全部 8 个窗口工具，验证未授权拒绝、建议审核、实时编辑、撤销和断开。省略 `--client` 可跳过需要 WorkBuddy 的两项检查。没有使用在线模型或市场账号。Intel 架构仅在 Rosetta 下运行英文自检与配置生成，未在 Intel 实机验证。

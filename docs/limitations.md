@@ -2,7 +2,7 @@
 
 [简体中文](limitations.zh-CN.md) · [Getting started](../README.md) · [Verification](testing.md)
 
-Domu 1.2.0 is an independent macOS editor. Its source includes English and Simplified Chinese app labels, menus, templates and MCP descriptions. macOS dialogs may follow the system language. Saved titles, notes, theme IDs and font IDs are preserved across languages.
+Domu 1.3.0 is an independent macOS editor. Its source includes English and Simplified Chinese app labels, menus, templates and MCP descriptions. macOS dialogs may follow the system language. Saved titles, notes, theme IDs and font IDs are preserved across languages.
 
 ## Editing
 
@@ -15,7 +15,7 @@ Domu 1.2.0 is an independent macOS editor. Its source includes English and Simpl
 | Tasks | Owners, dates, progress, estimated hours, dependencies, conflict detection and rescheduling | Uses calendar days. No work calendars, resource leveling or team assignments. |
 | Navigation | Search, replace, focus, minimap, outline, Gantt, Zen, slides and speaker notes | Slide order follows visible topics. No separate presenter display or cinematic transitions. |
 | AI | On-device similarity search and extractive highlights, rule-based meeting notes, checks and reviewable MCP suggestions | Requires system sentence embeddings for similarity and excerpts. Generative work requires a separate agent. Suggestions live in the window session. |
-| Automation | Five file tools and eight live tools. Optional narrower scopes. | One connected unencrypted window per checkout. Same-user processes can read it when connected. External clients decide how to handle data. |
+| Automation | Five file tools and eight live tools. Optional narrower scopes. | One connected unencrypted window per data directory. Same-user processes can read it when connected. External clients decide how to handle data. |
 
 ## File exchange
 

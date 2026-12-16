@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "domu-mindmap": {
+      "type": "stdio",
+      "command": "/Applications/Domu.app/Contents/MacOS/domu-mcp",
+      "args": ["--lang", "zh", "--window-only"]
+    }
+  }
+}

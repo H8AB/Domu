@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Domu</title>
+  <g fill="none" stroke-width="63" stroke-linecap="round">
+    <path d="M512 724V239" stroke="#FFB432"/>
+    <path d="M512 724C512 523 332 530 316 332" stroke="#19B995"/>
+    <path d="M512 724C512 523 692 530 708 332" stroke="#FF685C"/>
+    <path d="M512 724C431 626 310 671 231 563" stroke="#3D8CFF"/>
+    <path d="M512 724C593 626 714 671 793 563" stroke="#8965F6"/>
+  </g>
+  <circle cx="512" cy="239" r="75" fill="#FFB432"/>
+  <circle cx="316" cy="332" r="75" fill="#19B995"/>
+  <circle cx="708" cy="332" r="75" fill="#FF685C"/>
+  <circle cx="231" cy="563" r="75" fill="#3D8CFF"/>
+  <circle cx="793" cy="563" r="75" fill="#8965F6"/>
+  <circle cx="512" cy="735" r="113" fill="#172740" stroke="white" stroke-width="21"/>
+</svg>

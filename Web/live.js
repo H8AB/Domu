@@ -61,7 +61,7 @@ function liveRequest({name,args}){
  }catch(e){return {error:e.message}}
 }
 function showClientConfig(path){
- const clients={codex:'Codex',claude:'Claude Desktop',cursor:'Cursor',vscode:'VS Code',json:L('通用 JSON')}
+ const clients={codex:'Codex',workbuddy:'WorkBuddy',claude:'Claude Desktop',cursor:'Cursor',vscode:'VS Code',json:L('通用 JSON')}
  const scopes={suggest:L('只提建议'), 'window-only':L('仅当前窗口'), 'files-only':L('仅 Maps 文件夹'), all:L('窗口和文件')}
  const dropdown=(key,items,value)=>options(key,items,value).replace('data-field=','name=')
  const preview='<textarea id="clientPreview" rows="8" spellcheck="false" readonly></textarea>'

@@ -8,7 +8,17 @@
 
 ![多木中文界面与提案审核](docs/images/review-zh.png)
 
-## 构建和启动
+## 直接下载安装
+
+[下载 Mac 通用版 DMG](https://github.com/H8AB/Domu/releases/download/v1.3.0/Domu-1.3.0-macOS-universal.dmg) · [ZIP 备用下载及 SHA-256](https://github.com/H8AB/Domu/releases/tag/v1.3.0) · [WorkBuddy 中文连接器](WorkBuddy/README.md)
+
+适用于 macOS 14 及以上，支持 Apple 芯片和 Intel。打开 DMG，把 Domu 拖进「应用程序」，推出磁盘映像，再从「应用程序」启动。安装包已包含中英文应用和本地 MCP，不需要安装开发工具或 Node.js。
+
+**首次启动**　此版本使用本地签名，未经 Apple 公证。若 macOS 拦截，请核对来源与 SHA-256，再参考 [Apple 安全说明](https://support.apple.com/zh-cn/102445)。无需关闭系统安全功能。
+
+从「帮助 → 生成 MCP 配置」选择 WorkBuddy、Codex 或其他客户端。安装版将导图工作区、草稿和本地连接放在 `~/Library/Application Support/Domu`，可从「帮助 → 打开多木数据目录」访问。旧导图仍可通过 ⌘O 打开，不会主动移动文件。
+
+## 从源码构建
 
 在可写的目录中使用 macOS 14 或更高版本、Swift 编译器和 Apple 命令行开发工具。测试与可选的 MCP 服务使用 Node.js 22 或更高版本。脚本不安装软件。已在 Apple 芯片的 Mac 上验收。
 

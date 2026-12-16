@@ -68,6 +68,9 @@ func makeMenus(_ app:Controller){
     let help=sub(L("帮助"))
     cmd(help,L("快速入门和快捷键"),"help","/",[.command,.shift])
     cmd(help,L("功能与差异"),"differences")
+    #if STANDALONE
+    cmd(help,english ? "Open Domu Data Folder":"打开多木数据目录","dataFolder")
+    #endif
     cmd(help,L("生成 MCP 配置"),"mcpConfig")
     cmd(help,L("Domu（多木）MCP 接入说明"),"mcpHelp")
     NSApp.mainMenu=bar

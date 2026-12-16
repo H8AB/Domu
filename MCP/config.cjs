@@ -10,6 +10,6 @@ try{
  if(args.length)throw Error()
  console.log(format(client,path.resolve(__dirname,'..','mcp.sh'),lang,mode,root))
 }catch{
- console.error('Usage: ./mcp.sh --config codex|claude|cursor|vscode|json [--lang zh|en] [--suggest | --window-only | --files-only | --all] [--root /path]')
+ console.error('Usage: ./mcp.sh --config codex|workbuddy|claude|cursor|vscode|json [--lang zh|en] [--suggest | --window-only | --files-only | --all] [--root /path]')
  process.exitCode=2
 }

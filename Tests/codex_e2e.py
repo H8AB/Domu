@@ -51,9 +51,10 @@ def exercise(directory):
     temp=box/'tmp'
     temp.mkdir()
     env={'HOME':str(home),'CODEX_HOME':str(home),'PATH':os.environ['PATH'],'LANG':'en_US.UTF-8','TMPDIR':str(temp)}
-    toml=subprocess.check_output([str(ROOT/'mcp.sh'),'--config','codex','--lang','en','--all','--root',str(maps)],env=env,text=True)
+    toml=subprocess.check_output([os.getenv('DOMU_MCP',str(ROOT/'mcp.sh')),'--config','codex','--lang','en','--all','--root',str(maps)],env=env,text=True)
     # Load the generated configuration only inside the disposable test home.
-    (home/'config.toml').write_text(toml+'\n[mcp_servers.domu.env]\nDOMU_VERIFY = "1"\n')
+    testPath=str(WORK/'verify') if os.getenv('DOMU_MCP') else '1'
+    (home/'config.toml').write_text(toml+'\n[mcp_servers.domu.env]\nDOMU_VERIFY = '+json.dumps(testPath)+'\n')
     cmd=[cli,'app-server','--stdio']
     print(subprocess.check_output([cli,'--version'],env=env,text=True).strip())
     with session(cmd,cwd=box,env=env) as (send,receive):
@@ -73,7 +74,7 @@ def exercise(directory):
                 if reply.get('id')!=serial: continue
                 if reply.get('error'):raise RuntimeError(reply['error'])
                 return reply['result']
-        rpc('initialize',{'clientInfo':{'name':'domu_test','title':'Domu test','version':'1.2.0'},'capabilities':{'experimentalApi':True}})
+        rpc('initialize',{'clientInfo':{'name':'domu_test','title':'Domu test','version':'1.3.0'},'capabilities':{'experimentalApi':True}})
         rpc('initialized',{},True)
         start=rpc('thread/start',{'cwd':str(box),'ephemeral':True,'sandbox':'read-only','approvalPolicy':'never'})
         thread=start['thread']['id']

@@ -230,7 +230,7 @@ final class Document:NSObject,WKScriptMessageHandler,WKNavigationDelegate,NSWind
                     let result=Semantic.analyse(a)
                     DispatchQueue.main.async { [weak self] in self?.send("semantic",result) }
                 }
-            case "mcpConfig":send("mcpConfig",project.appendingPathComponent("mcp.sh").path)
+            case "mcpConfig":send("mcpConfig",mcpLauncher.path)
             case "live":
                 if value=="on" {try LiveBridge.shared.connect(self)}
                 else {LiveBridge.shared.disconnect(self)}
@@ -315,6 +315,13 @@ final class Controller:NSObject,NSApplicationDelegate {
     }
     func applicationDidFinishLaunching(_ n:Notification){
         makeMenus(self)
+        #if STANDALONE
+        if !testing && !liveTesting {
+            do {
+                try FileManager.default.createDirectory(at:mapsDir,withIntermediateDirectories:true,attributes:[.posixPermissions:0o700])
+            } catch { NSAlert(error:error).runModal() }
+        }
+        #endif
         if liveTesting{runLiveChecks()}
         if testing {
             let titles=NSApp.mainMenu?.items.compactMap{$0.submenu?.title} ?? []
@@ -367,14 +374,15 @@ final class Controller:NSObject,NSApplicationDelegate {
                 guard !doc.changed && !doc.passChanged else{doc.send("toast",L("本地有更改，请先另存副本，或在新窗口打开磁盘文件。"));return}
                 do { try doc.load(source,kind:"reload") }catch {doc.error(error)}
             }else{current?.send("toast",L("请先将导图保存为本地文档。"))}
-        case "mcpHelp":NSWorkspace.shared.open(project.appendingPathComponent(english ? "MCP/README.md":"MCP/README.zh-CN.md"))
+        case "dataFolder":NSWorkspace.shared.open(project)
+        case "mcpHelp":NSWorkspace.shared.open(helpRoot.appendingPathComponent(english ? "MCP/README.md":"MCP/README.zh-CN.md"))
         case "open","draft","maps":
             if let file=chooseFile(action){
                 if action=="draft" {let d=create(file);d.draftSource=true}
                 else if let doc=docs.first(where:{$0.url==file}){doc.window.makeKeyAndOrderFront(nil)}
                 else{create(file)}
             }
-        case "differences":NSWorkspace.shared.open(project.appendingPathComponent(english ? "docs/limitations.md":"docs/limitations.zh-CN.md"))
+        case "differences":NSWorkspace.shared.open(helpRoot.appendingPathComponent(english ? "docs/limitations.md":"docs/limitations.zh-CN.md"))
         default:if let d=current{d.send("cmd",action)}else{create()}
         }
     }

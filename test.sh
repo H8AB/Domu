@@ -8,8 +8,16 @@ exec > >(tee work/tests.log) 2>&1
 echo "Domu · 本地验收"
 date '+%Y-%m-%d %H:%M:%S %Z'
 app="${DOMU_DEST:-$PWD/Domu.app}"
-./build.sh
-for source in Web/*.js MCP/*.cjs; do node --check "$source"; done
+if [[ -n "${DOMU_TEST_APP:-}" ]]; then
+  export DOMU_DEST="$DOMU_TEST_APP"
+  app="$DOMU_DEST"
+  export DOMU_MCP="$app/Contents/MacOS/domu-mcp"
+  test -x "$DOMU_MCP"
+  codesign --verify --deep --strict "$app"
+else
+  ./build.sh
+fi
+for source in Web/*.js MCP/*.cjs MCP/*.js; do node --check "$source"; done
 node --test Tests/*.test.js
 /usr/bin/python3 -B Tests/fixture.py
 node Tests/advanced.cjs
