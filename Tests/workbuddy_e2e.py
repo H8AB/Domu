@@ -11,16 +11,25 @@ editor=app/'Contents/MacOS/Domu'
 source='domu-mindmap'
 with zipfile.ZipFile(sys.argv[2]) as z:
     assert z.testzip() is None
-    names={'connector-meta.json','mcp.json','icon.svg','skills/domu-mindmap/SKILL.md'}
-    assert set(z.namelist())==names
-    meta=json.loads(z.read('connector-meta.json'))
-    assert meta['source']==source and meta['type']=='mcp' and 'auth_mode' not in meta
-    assert all(2<=len(meta[k])<=5 for k in ['examples_zh','examples_en'])
-    assert all(20<=len(meta[k])<=100 for k in ['description_zh','description_en'])
-    assert ElementTree.fromstring(z.read('icon.svg')).tag.endswith('svg')
+    if '.codebuddy-plugin/plugin.json' in z.namelist():
+        assert set(z.namelist())=={'.codebuddy-plugin/plugin.json','agents/domu-planner.md','avatars/domu.png','README.md','.mcp.json','skills/domu-mindmap/SKILL.md'}
+        meta=json.loads(z.read('.codebuddy-plugin/plugin.json'))
+        assert meta['dependencies']=={'mcpServers':'./.mcp.json'} and meta['skills']==['./skills/domu-mindmap']
+        config=json.loads(z.read('.mcp.json'))
+        card=config['mcpServers'][source].pop('x-workbuddy')
+        assert card['auth']=={'type':'none'} and card['icon']=='./'+meta['avatar']
+        assert config==json.loads((root/'WorkBuddy/domu-mindmap/mcp.json').read_bytes())
+    else:
+        names={'connector-meta.json','mcp.json','icon.svg','skills/domu-mindmap/SKILL.md'}
+        assert set(z.namelist())==names
+        meta=json.loads(z.read('connector-meta.json'))
+        assert meta['source']==source and meta['type']=='mcp' and 'auth_mode' not in meta
+        assert all(2<=len(meta[k])<=5 for k in ['examples_zh','examples_en'])
+        assert all(20<=len(meta[k])<=100 for k in ['description_zh','description_en'])
+        assert ElementTree.fromstring(z.read('icon.svg')).tag.endswith('svg')
+        config=json.loads(z.read('mcp.json'))
     skill=z.read('skills/domu-mindmap/SKILL.md').decode()
     assert skill.startswith('---\nname: domu-mindmap\n')
-    config=json.loads(z.read('mcp.json'))
     assert list(config['mcpServers'])==[source]
     entry=config['mcpServers'][source]
     assert entry==dict(command='/Applications/Domu.app/Contents/MacOS/domu-mcp',type='stdio',args=['--lang','zh','--window-only'])

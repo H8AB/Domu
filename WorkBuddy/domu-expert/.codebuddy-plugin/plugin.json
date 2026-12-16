@@ -1,0 +1,76 @@
+{
+  "name": "domu-mindmap-expert",
+  "version": "1.0.0",
+  "description": "Plan, review and edit the selected branch of a live Domu mind map on macOS through local MCP.",
+  "author": {
+    "name": "H8AB",
+    "email": "128619885+H8AB@users.noreply.github.com"
+  },
+  "homepage": "https://github.com/H8AB/Domu",
+  "license": "MIT",
+  "keywords": [
+    "多木",
+    "思维导图",
+    "会议纪要",
+    "Domu",
+    "MCP"
+  ],
+  "expertType": "agent",
+  "agentName": "domu-planner",
+  "agents": [
+    "./agents/domu-planner.md"
+  ],
+  "skills": [
+    "./skills/domu-mindmap"
+  ],
+  "displayName": {
+    "zh": "多木思维导图",
+    "en": "Domu Mind Maps"
+  },
+  "profession": {
+    "zh": "导图规划与任务梳理专家",
+    "en": "Mind Map Planner"
+  },
+  "displayDescription": {
+    "zh": "连接 Mac 版多木，按选中分支梳理会议决议、找出任务遗漏，把修改逐条送回画布供你审核。",
+    "en": "Turn notes into decisions, find incomplete tasks and review each proposed change on your Domu canvas. Requires Domu 1.3+ on macOS."
+  },
+  "avatar": "avatars/domu.png",
+  "categoryId": "04-DataAI",
+  "plugin": "domu-mindmap-expert",
+  "tags": [
+    {
+      "zh": "思维导图",
+      "en": "Mind mapping"
+    },
+    {
+      "zh": "会议纪要",
+      "en": "Meeting notes"
+    },
+    {
+      "zh": "任务拆解",
+      "en": "Task planning"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "检查我在多木选中的分支，找出重复主题和没有负责人的任务，先给建议。",
+      "en": "Review the selected Domu branch for duplicate topics and unassigned tasks. Suggest changes first."
+    },
+    {
+      "zh": "把我接下来发的会议记录整理成决议、行动项和待确认问题，发到多木让我逐条审核。",
+      "en": "Organize my next meeting notes into decisions, actions and open questions. Send a proposal to Domu."
+    },
+    {
+      "zh": "帮我核对当前导图的前置任务和日期，列出可能冲突的地方，先别改动。",
+      "en": "Check dependencies and dates in this map for conflicts without editing it."
+    }
+  ],
+  "defaultInitPrompt": {
+    "zh": "检查我在多木选中的分支，找出重复主题和没有负责人的任务，先给建议。",
+    "en": "Review the selected Domu branch for duplicate topics and unassigned tasks. Suggest changes first."
+  },
+  "dependencies": {
+    "mcpServers": "./.mcp.json"
+  }
+}

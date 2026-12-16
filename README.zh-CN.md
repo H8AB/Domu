@@ -10,7 +10,7 @@
 
 ## 直接下载安装
 
-[下载 Mac 通用版 DMG](https://github.com/H8AB/Domu/releases/download/v1.3.0/Domu-1.3.0-macOS-universal.dmg) · [ZIP 备用下载及 SHA-256](https://github.com/H8AB/Domu/releases/tag/v1.3.0) · [WorkBuddy 中文连接器](WorkBuddy/README.md)
+[下载 Mac 通用版 DMG](https://github.com/H8AB/Domu/releases/download/v1.3.0/Domu-1.3.0-macOS-universal.dmg) · [ZIP 备用下载及 SHA-256](https://github.com/H8AB/Domu/releases/tag/v1.3.0) · [WorkBuddy 中文专家与连接器](WorkBuddy/README.md)
 
 适用于 macOS 14 及以上，支持 Apple 芯片和 Intel。打开 DMG，把 Domu 拖进「应用程序」，推出磁盘映像，再从「应用程序」启动。安装包已包含中英文应用和本地 MCP，不需要安装开发工具或 Node.js。
 

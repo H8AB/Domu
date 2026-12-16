@@ -10,7 +10,7 @@ A bilingual mind map editor for macOS. Sketch a plan, turn meeting notes into ta
 
 ## Download for Mac
 
-[Universal DMG](https://github.com/H8AB/Domu/releases/download/v1.3.0/Domu-1.3.0-macOS-universal.dmg) · [ZIP and SHA-256 checksums](https://github.com/H8AB/Domu/releases/tag/v1.3.0) · [WorkBuddy connector](WorkBuddy/README.md)
+[Universal DMG](https://github.com/H8AB/Domu/releases/download/v1.3.0/Domu-1.3.0-macOS-universal.dmg) · [ZIP and SHA-256 checksums](https://github.com/H8AB/Domu/releases/tag/v1.3.0) · [WorkBuddy expert and connector](WorkBuddy/README.md)
 
 On macOS 14 or newer, drag Domu to Applications, eject the disk image and launch Domu. Both Apple silicon and Intel are included. The app includes a native MCP helper. No compiler, Node.js or package manager is required.
 
