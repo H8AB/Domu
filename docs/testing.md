@@ -58,3 +58,9 @@ The 1.1.0 ZIP removes the automatic dependency on a macOS-only stdio server. The
 - 24 项离线检查覆盖压缩包依赖、模型一致性、含中文及空格的文件名、读取范围、版本、重名分组、任务冲突、现代 Xmind 读取、离线提案、部分采纳、新副本、越界及异常拒绝。
 - 另有 7 项可选实时接入检查，包括随附 WorkBuddy CLI 的两项连接检查和独立客户端的窗口操作。独立连接器也重新运行了同一套检查。
 - 在 Apple 芯片 Mac 上测试。没有使用 Windows 或 Linux 实机、平台私有审核沙箱或线上大模型。用例不保证第三方智能体遵照提示词，也不能替代平台复审。
+
+## Building the expert from a clean checkout / 独立构建
+
+The [offline build](../WorkBuddy/README.en.md) uses `Branding/Domu-512.png` and the shared JavaScript model. It needs Python 3.9+ to package the ZIP and Node.js 18+ to run the file tests. The 24 checks above are followed by two examples that exercise the published search and task request files. Only the optional live tests need a Mac app. The clean checkout was tested on macOS, without a prior app build.
+
+[独立构建](../WorkBuddy/README.md)使用仓库内的图标与共用模型，无需预先编译 App。除 24 项离线检查外，还会执行两个快速上手示例，核对跨画布检索的主题 ID 和三条任务的分类。仅在 macOS 实测，尚未在 Windows 或 Linux 实机验证。

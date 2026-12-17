@@ -1,0 +1,16 @@
+{
+  "action": "review",
+  "pages": [
+    {
+      "name": "Launch",
+      "root": {
+        "title": "Release checklist",
+        "children": [
+          {"id": "proof", "title": "Proofread", "owner": "Alex", "due": "2027-03-08", "todo": false},
+          {"id": "print", "title": "Print", "owner": "Lin", "start": "2027-03-05", "due": "2027-03-09", "dependsOn": ["proof"]},
+          {"id": "ship", "title": "Send copies", "todo": false}
+        ]
+      }
+    }
+  ]
+}

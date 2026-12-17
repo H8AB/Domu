@@ -2,6 +2,7 @@
 from pathlib import Path
 import json, os, sys, tempfile, subprocess, zipfile, time, shutil
 from xml.etree import ElementTree
+from contextlib import contextmanager, ExitStack
 from peer import Peer, root, verify
 from codex_e2e import session
 
@@ -59,7 +60,27 @@ if '--client' in sys.argv:
             messages=subprocess.check_output([shutil.which('node'),str(cli),'mcp',*args],text=True,env=private,cwd=box,timeout=30,stderr=subprocess.STDOUT)
             assert 'Connected' in messages and source in messages and '--window-only' in messages,messages
             print('PASS installed WorkBuddy CLI',args[0],'connected over stdio')
-with session([str(editor),'--live-check','--lang','zh'],cwd=root,env=env) as (send,recv):
+# Standalone test windows use <cwd>/work/verify for their socket. macOS allows
+# 104 bytes including the trailing NUL. A deeply nested checkout can exceed it.
+@contextmanager
+def test_window():
+    def fits(directory):
+        return len(os.fsencode(directory/'.ipc/editor.sock')) < 104
+    with ExitStack() as stack:
+        base=root
+        runtime=verify
+        if not fits(runtime):
+            folder=stack.enter_context(tempfile.TemporaryDirectory(dir=os.getenv('DOMU_TEST_PARENT'),prefix='wb-'))
+            base=Path(folder).resolve()
+            runtime=base/'work/verify'
+            if not fits(runtime):
+                raise RuntimeError('Set DOMU_TEST_PARENT to a shorter writable directory for the test socket.')
+            runtime.mkdir(parents=True)
+        local_env=dict(env,DOMU_VERIFY=str(runtime))
+        send,recv=stack.enter_context(session([str(editor),'--live-check','--lang','zh'],cwd=base,env=local_env))
+        yield send,recv,runtime,local_env
+
+with test_window() as (send,recv,runtime,live_env):
     def ui(action='status'):
         send(action)
         response=recv()
@@ -69,7 +90,7 @@ with session([str(editor),'--live-check','--lang','zh'],cwd=root,env=env) as (se
         time.sleep(.1)
     peer=Peer.__new__(Peer)
     peer.counter=0
-    peer.process=subprocess.Popen([entry['command'],*entry['args']],env=env,cwd=verify,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+    peer.process=subprocess.Popen([entry['command'],*entry['args']],env=live_env,cwd=runtime,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
     try:
         hello=peer.handshake()
         assert hello['serverInfo']['title']=='Domu（多木）'

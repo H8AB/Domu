@@ -6,17 +6,25 @@
 
 A bilingual mind map editor for macOS. Sketch a plan, turn meeting notes into tasks, and review proposed changes directly on the canvas. Your maps live in local files. The editor works offline without an account.
 
+[Download Mac app 1.3.0](https://github.com/H8AB/Domu/releases/download/v1.3.0/Domu-1.3.0-macOS-universal.dmg) · [WorkBuddy expert 1.1.0](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.1.0/Domu-WorkBuddy-Expert-zh-CN-1.1.0.zip) · [WorkBuddy guide](WorkBuddy/README.en.md)
+
 ![Domu showing a weekend plan and three suggestions for review](docs/images/review-en.png)
 
 ## Download for Mac
 
-[Universal DMG](https://github.com/H8AB/Domu/releases/download/v1.3.0/Domu-1.3.0-macOS-universal.dmg) · [ZIP and SHA-256 checksums](https://github.com/H8AB/Domu/releases/tag/v1.3.0) · [WorkBuddy expert and connector](WorkBuddy/README.md)
+[Mac ZIP](https://github.com/H8AB/Domu/releases/download/v1.3.0/Domu-1.3.0-macOS-universal.zip) · [SHA-256 checksums](https://github.com/H8AB/Domu/releases/download/v1.3.0/SHA256SUMS.txt) · [Release notes](https://github.com/H8AB/Domu/releases/tag/v1.3.0)
 
 On macOS 14 or newer, drag Domu to Applications, eject the disk image and launch Domu. Both Apple silicon and Intel are included. The app includes a native MCP helper. No compiler, Node.js or package manager is required.
 
 This release is ad hoc signed and has not been notarized by Apple. If macOS blocks the app, verify its source and checksum and review [Apple’s guidance](https://support.apple.com/en-us/102445). Keep system security features enabled.
 
 Select **Help → Create MCP Configuration** for WorkBuddy, Codex and other clients. Installed builds use `~/Library/Application Support/Domu` for maps, recovery and local IPC. Use **Help → Open Domu Data Folder**. Open existing maps with ⌘O. Nothing is migrated automatically.
+
+## WorkBuddy
+
+The [Chinese expert](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.1.0) can organize meeting notes into an outline. With Node.js 18+ its file helper can also find topics across sheets, check tasks and apply selected suggestions to a **new copy**. You can [try a sample](WorkBuddy/README.en.md) without an account, Mac or connected window.
+
+To change an **open map**, use the Mac app's MCP configuration for WorkBuddy. Enable MCP on the target window and choose **Suggestions only** to review each change first. The expert ZIP and the optional [Mac connector](WorkBuddy/domu-mindmap/mcp.json) serve different purposes. [See the setup guide](WorkBuddy/README.en.md).
 
 ## Build from source
 
@@ -68,6 +76,7 @@ Run `./test.sh` in a macOS graphical session with English and Chinese sentence e
 - `Source/` contains the Swift shell, storage, native menus and local window bridge.
 - `Web/` contains the editor, model, layout engine and format codecs.
 - `MCP/` shares the model and editing operations with the app.
+- `WorkBuddy/` contains the Chinese expert, its offline helper and the optional window connector.
 - `Localization/` and `Branding/` contain the translations and original icon.
 
 Domu is independently implemented and unaffiliated with Xmind. Released under the [MIT License](LICENSE).

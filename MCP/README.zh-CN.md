@@ -13,7 +13,7 @@ MCP 进程按需启动。客户端从标准输入发送 UTF-8 JSON-RPC 消息，
 /Applications/Domu.app/Contents/MacOS/domu-mcp --config codex --lang zh --suggest
 ```
 
-[WorkBuddy 中文连接器](https://github.com/H8AB/Domu/tree/main/WorkBuddy)开放八项窗口工具，不含文件操作。独立文件模式默认使用 `~/Library/Application Support/Domu/Maps`。在「帮助 → 打开多木数据目录」可找到该目录。请从已安装的位置启动应用，移动后重新生成配置。下文针对源码开发版，安装版可用上述可执行程序代替 `./mcp.sh`，其余参数相同。
+WorkBuddy 实时连接器使用 `domu-mindmap` 作为服务名，仅开放八项窗口工具。已有同名配置时请合并更新。另行发布的[多木思维导图专家](https://github.com/H8AB/Domu/tree/main/WorkBuddy)可独立处理用户提供的文件。独立文件模式默认使用 `~/Library/Application Support/Domu/Maps`。在「帮助 → 打开多木数据目录」可找到该目录。请从已安装的位置启动应用，移动后重新生成配置。下文针对源码开发版，安装版可用上述可执行程序代替 `./mcp.sh`，其余参数相同。
 
 ## 源码版快速生成智能体配置
 
@@ -21,6 +21,7 @@ MCP 进程按需启动。客户端从标准输入发送 UTF-8 JSON-RPC 消息，
 
 ```sh
 ./mcp.sh --config codex --lang zh --suggest
+./mcp.sh --config workbuddy --lang zh --window-only
 ./mcp.sh --config claude --lang zh --window-only
 ./mcp.sh --config cursor --lang zh --suggest
 ./mcp.sh --config vscode --lang zh --files-only

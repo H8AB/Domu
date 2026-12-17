@@ -1,0 +1,9 @@
+# Keep packaged text and schema checks consistent with a fresh Windows checkout.
+*.md text eol=lf
+*.json text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.png binary
+*.xmind binary

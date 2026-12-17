@@ -6,17 +6,25 @@
 
 一款中英双语的 macOS 思维导图编辑器。打开就能画图，保存到本地文件。按 ⌘J 可查找相关分支、把记录整理成行动项，或在画布上逐条审核 AI 客户端的建议。编辑器可独立离线运行，使用时无需账号。
 
+[下载 Mac 应用 1.3.0](https://github.com/H8AB/Domu/releases/download/v1.3.0/Domu-1.3.0-macOS-universal.dmg) · [下载 WorkBuddy 专家 1.1.0](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.1.0/Domu-WorkBuddy-Expert-zh-CN-1.1.0.zip) · [WorkBuddy 使用指南](WorkBuddy/README.md)
+
 ![多木中文界面与提案审核](docs/images/review-zh.png)
 
 ## 直接下载安装
 
-[下载 Mac 通用版 DMG](https://github.com/H8AB/Domu/releases/download/v1.3.0/Domu-1.3.0-macOS-universal.dmg) · [ZIP 备用下载及 SHA-256](https://github.com/H8AB/Domu/releases/tag/v1.3.0) · [WorkBuddy 中文专家与连接器](WorkBuddy/README.md)
+[Mac 备用 ZIP](https://github.com/H8AB/Domu/releases/download/v1.3.0/Domu-1.3.0-macOS-universal.zip) · [SHA-256 校验值](https://github.com/H8AB/Domu/releases/download/v1.3.0/SHA256SUMS.txt) · [版本说明](https://github.com/H8AB/Domu/releases/tag/v1.3.0)
 
 适用于 macOS 14 及以上，支持 Apple 芯片和 Intel。打开 DMG，把 Domu 拖进「应用程序」，推出磁盘映像，再从「应用程序」启动。安装包已包含中英文应用和本地 MCP，不需要安装开发工具或 Node.js。
 
 **首次启动**　此版本使用本地签名，未经 Apple 公证。若 macOS 拦截，请核对来源与 SHA-256，再参考 [Apple 安全说明](https://support.apple.com/zh-cn/102445)。无需关闭系统安全功能。
 
 从「帮助 → 生成 MCP 配置」选择 WorkBuddy、Codex 或其他客户端。安装版将导图工作区、草稿和本地连接放在 `~/Library/Application Support/Domu`，可从「帮助 → 打开多木数据目录」访问。旧导图仍可通过 ⌘O 打开，不会主动移动文件。
+
+## 在 WorkBuddy 中使用多木
+
+**整理记录和导图文件**　[多木思维导图专家](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.1.0) 能把会议记录整理成大纲。已有 Node.js 18 或更高版本时，随包脚本还可跨画布查找主题、核对任务，并把选中的建议应用到新副本。可以先用[两个示例](WorkBuddy/README.md)体验文件功能，无需 Mac 应用或账号。
+
+**修改打开的导图**　在 Mac 应用中生成 WorkBuddy 的 MCP 配置并手动接入。打开目标导图后点 MCP，选“只提建议”即可逐项审核。专家 ZIP 和[可选的窗口连接器](WorkBuddy/domu-mindmap/mcp.json)分别提供上述两种能力。详见[接入指南](WorkBuddy/README.md)。
 
 ## 从源码构建
 
@@ -91,9 +99,9 @@ open -n ./Domu.app --args --lang zh
 
 ## 本地 MCP
 
-在 **帮助 → 生成 MCP 配置** 选择 Codex、Claude Desktop、Cursor、VS Code 或通用 JSON。复制后手动合并到客户端设置。也可运行 `./mcp.sh --config codex --lang zh --suggest` 生成 Codex TOML。
+在 **帮助 → 生成 MCP 配置** 选择 Codex、WorkBuddy、Claude Desktop、Cursor、VS Code 或通用 JSON。复制后手动合并到客户端设置。也可运行 `./mcp.sh --config codex --lang zh --suggest` 生成 Codex TOML。
 
-在目标窗口点 **MCP**，选「允许直接编辑」或「只提建议」。服务用标准输入输出按需运行，没有网络端口。将仓库中的 `mcp.sh` 的绝对路径 填入客户端 stdio 命令。已配置旧服务时，重启服务并刷新工具列表。
+在目标窗口点 **MCP**，选「允许直接编辑」或「只提建议」。服务用标准输入输出按需运行，没有网络端口。安装版使用应用内置的 `domu-mcp`。源码版使用仓库中 `mcp.sh` 的绝对路径。请使用对应版本生成的配置。已配置旧服务时，重启服务并刷新工具列表。
 
 ```sh
 ./mcp.sh --window-only

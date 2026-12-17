@@ -1,0 +1,23 @@
+{
+  "action": "search",
+  "query": "验收",
+  "pages": [
+    {
+      "name": "产品",
+      "root": {
+        "title": "发布准备",
+        "children": [
+          {"id": "design", "title": "设计", "children": [{"id": "ui-check", "title": "验收"}]},
+          {"id": "qa", "title": "测试", "children": [{"id": "qa-check", "title": "验收"}]}
+        ]
+      }
+    },
+    {
+      "name": "交付",
+      "root": {
+        "title": "现场交接",
+        "children": [{"id": "handoff-check", "title": "验收"}]
+      }
+    }
+  ]
+}

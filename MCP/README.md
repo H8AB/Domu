@@ -11,7 +11,7 @@ Choose **Help → Create MCP Configuration**. In a standard installation the exe
 /Applications/Domu.app/Contents/MacOS/domu-mcp --config codex --lang en --suggest
 ```
 
-The WorkBuddy connector uses eight window tools with Chinese descriptions and no file operations. See the [connector guide](https://github.com/H8AB/Domu/tree/main/WorkBuddy). The installed file workspace is `~/Library/Application Support/Domu/Maps`. The IPC socket is under the same Domu data folder. Use **Help → Open Domu Data Folder**. Regenerate the client config if you move the app. Do not launch it from the disk image.
+The WorkBuddy window connector exposes eight live tools, with Chinese descriptions in its standard configuration. It does not expose file tools. The [WorkBuddy expert](https://github.com/H8AB/Domu/blob/main/WorkBuddy/README.en.md) can separately process user-supplied files offline. The installed file workspace is `~/Library/Application Support/Domu/Maps`. The IPC socket is under the same Domu data folder. Use **Help → Open Domu Data Folder**. Regenerate the client config if you move the app. Do not launch it from the disk image.
 
 ## Source checkout
 
@@ -20,7 +20,7 @@ The `mcp.sh` launcher below uses Node.js 22+ and the same `Web/model.js` and `We
 ## Connect an agent
 
 1. Build Domu and open a map. Select **Help → Create MCP Configuration**. Choose a client and a scope. The default is **Suggestions only**.
-2. Copy and merge the snippet into the client’s local settings. Replace an existing `domu` entry instead of duplicating it. Never publish the generated local path.
+2. Copy and merge the snippet into the client’s local settings. Keep just one entry for the service. WorkBuddy uses `domu-mindmap` and the other profiles use `domu`. Never publish the generated local path.
 3. For live work, click **MCP** in the toolbar and choose review or direct editing. The target must be the current, unencrypted Domu window. You can leave the agent in the foreground.
 4. Refresh tools in the client. Try *Read the selected branch, identify two gaps, and propose changes with reasons. Wait for review.* Click the green MCP button to disconnect.
 
@@ -28,6 +28,7 @@ The following commands **print configuration only**. Run them from the project r
 
 ```sh
 ./mcp.sh --config codex --lang en --suggest
+./mcp.sh --config workbuddy --lang en --window-only
 ./mcp.sh --config claude --lang en --window-only
 ./mcp.sh --config cursor --lang en --suggest
 ./mcp.sh --config vscode --lang en --files-only

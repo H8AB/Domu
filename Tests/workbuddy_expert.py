@@ -103,3 +103,15 @@ with tempfile.TemporaryDirectory(dir=root/'work') as tmp:
     ok('no source yields explicit failure', '提供' in run(dict(action='read'),True)['error'])
     ok('no fabricated search hits on failure','groups' not in run(dict(action='search',source='missing.md',query='验收'),True))
     print('PASS',checks,'portable expert checks')
+    # Exercise the public quick start with the exact filenames a reader uses.
+    for fixture in ('search.json','tasks.json'):
+        shutil.copyfile(root/'WorkBuddy/examples'/fixture,task/fixture)
+        r=subprocess.run([node,str(cli),fixture],cwd=task,capture_output=True,check=True,timeout=12)
+        result=json.loads(r.stdout)
+        if fixture=='search.json':
+            assert result['total']==3 and len(result['groups'])==1
+            assert [(m['sheet'],m['topicId']) for m in result['groups'][0]['rows']]==[('产品','ui-check'),('产品','qa-check'),('交付','handoff-check')]
+        else:
+            assert result['counts']=={'完整':1,'缺失':1,'冲突':1}
+            assert [(m['topicId'],m['status']) for m in result['tasks']]==[('proof','完整'),('print','冲突'),('ship','缺失')]
+        print('PASS quick start',fixture)
