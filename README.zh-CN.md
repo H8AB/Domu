@@ -6,7 +6,7 @@
 
 一款中英双语的 macOS 思维导图编辑器。打开就能画图，保存到本地文件。按 ⌘J 可查找相关分支、把记录整理成行动项，或在画布上逐条审核 AI 客户端的建议。编辑器可独立离线运行，使用时无需账号。
 
-[下载 Mac 应用 1.3.0](https://github.com/H8AB/Domu/releases/download/v1.3.0/Domu-1.3.0-macOS-universal.dmg) · [下载 WorkBuddy 专家 1.1.0](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.1.0/Domu-WorkBuddy-Expert-zh-CN-1.1.0.zip) · [WorkBuddy 使用指南](WorkBuddy/README.md)
+[下载 Mac 应用 1.3.0](https://github.com/H8AB/Domu/releases/download/v1.3.0/Domu-1.3.0-macOS-universal.dmg) · [在 WorkBuddy 打开多木](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) · [下载专家 ZIP 1.1.0](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.1.0/Domu-WorkBuddy-Expert-zh-CN-1.1.0.zip) · [WorkBuddy 使用指南](WorkBuddy/README.md)
 
 ![多木中文界面与提案审核](docs/images/review-zh.png)
 
@@ -21,6 +21,8 @@
 从「帮助 → 生成 MCP 配置」选择 WorkBuddy、Codex 或其他客户端。安装版将导图工作区、草稿和本地连接放在 `~/Library/Application Support/Domu`，可从「帮助 → 打开多木数据目录」访问。旧导图仍可通过 ⌘O 打开，不会主动移动文件。
 
 ## 在 WorkBuddy 中使用多木
+
+**多木思维导图 1.1.0 已公开上架。** 点击页面上方的「在 WorkBuddy 打开多木」，或在专家市场搜索「多木思维导图」，选择开发者为 **H8AB** 的专家。直接粘贴会议记录即可试用，无需下载 ZIP。
 
 **整理记录和导图文件**　[多木思维导图专家](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.1.0) 能把会议记录整理成大纲。已有 Node.js 18 或更高版本时，随包脚本还可跨画布查找主题、核对任务，并把选中的建议应用到新副本。可以先用[两个示例](WorkBuddy/README.md)体验文件功能，无需 Mac 应用或账号。
 

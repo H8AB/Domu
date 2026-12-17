@@ -2,7 +2,11 @@
 
 [简体中文](README.md) · [Expert ZIP 1.1.0](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.1.0/Domu-WorkBuddy-Expert-zh-CN-1.1.0.zip) · [Checksums and release notes](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.1.0) · [Domu for Mac](https://github.com/H8AB/Domu/releases/tag/v1.3.0)
 
-The WorkBuddy expert is called **多木思维导图** (Domu Mind Maps). Its instructions are in Chinese. Version 1.1.0 is available here and was submitted for marketplace review on December 17, 2026. The ZIP is a source and distribution package. To try its file tools directly, follow the example below.
+## Try the expert in WorkBuddy
+
+[Domu Mind Maps (多木思维导图)](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) 1.1.0 was published in the WorkBuddy marketplace on December 18, 2026. Select **在 WorkBuddy 打开** on the listing, or search for **多木思维导图** in WorkBuddy and look for **H8AB**. The expert uses Chinese instructions. Try this example without downloading the ZIP or connecting a Mac.
+
+> Turn these meeting notes into a Markdown mind map with branches for tasks and open questions. Lin will prepare the demo. The rehearsal is on Friday. The venue is undecided. Keep the timing as written without guessing a calendar date.
 
 | Goal | What you need | Result |
 | --- | --- | --- |

@@ -2,15 +2,19 @@
 
 [English](README.en.md) · [下载专家 ZIP 1.1.0](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.1.0/Domu-WorkBuddy-Expert-zh-CN-1.1.0.zip) · [校验值和版本说明](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.1.0) · [Mac 应用](https://github.com/H8AB/Domu/releases/tag/v1.3.0) · [可选的本地 MCP 配置](domu-mindmap/mcp.json)
 
+## 在 WorkBuddy 里试用
+
+[多木思维导图](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) 1.1.0 已于 2026 年 12 月 18 日公开上架。点击详情页的「在 WorkBuddy 打开」，或在专家市场搜索「多木思维导图」，核对花名「多木」和开发者 **H8AB**。把下面的示例发给多木即可试用，无需下载 ZIP 或连接 Mac。
+
+> 请把会议记录整理成可导入的 Markdown 导图，分为任务和待确认事项。小林负责准备演示，周五试讲，场地待定。请保留原文里的时间，不要推测具体日期。
+
 ## 选择使用方式
 
-**整理文字和导图文件**　专家市场名称为“多木思维导图”，花名为“多木”。从 1.1.0 起，专家可直接整理用户提供的文本，文件操作使用技能附带的脚本，无需先连接 Mac。1.1.0 已于 2026 年 12 月 17 日提交市场复审，上架状态以 WorkBuddy 为准。专家包没有可执行的 Mac 程序、强制连接器、自动注册或下载步骤。
+**整理文字和导图文件**　专家可直接整理用户提供的文本，文件操作使用技能附带的脚本。专家包没有可执行的 Mac 程序、强制连接器、自动注册或下载步骤。
 
 **连接 Mac 上正在编辑的导图**　需要另装多木 1.3 或更高版本并手动配置 MCP。窗口模式才能看到实时选区、未保存的内容和实时编辑权限。请勿把文件快照的 SHA-256 当作窗口版本。
 
-## 试用
-
-> 把这段会议记录整理成可导入的导图。小林负责试讲，场地待定。不要猜测日期。
+## 处理已有导图
 
 > 在我提供的导图里跨画布查找“验收”，按同名主题分组。每组给出画布、父主题和主题 ID。
 

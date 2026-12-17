@@ -6,7 +6,7 @@
 
 A bilingual mind map editor for macOS. Sketch a plan, turn meeting notes into tasks, and review proposed changes directly on the canvas. Your maps live in local files. The editor works offline without an account.
 
-[Download Mac app 1.3.0](https://github.com/H8AB/Domu/releases/download/v1.3.0/Domu-1.3.0-macOS-universal.dmg) · [WorkBuddy expert 1.1.0](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.1.0/Domu-WorkBuddy-Expert-zh-CN-1.1.0.zip) · [WorkBuddy guide](WorkBuddy/README.en.md)
+[Download Mac app 1.3.0](https://github.com/H8AB/Domu/releases/download/v1.3.0/Domu-1.3.0-macOS-universal.dmg) · [Open in WorkBuddy](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) · [Expert ZIP 1.1.0](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.1.0/Domu-WorkBuddy-Expert-zh-CN-1.1.0.zip) · [WorkBuddy guide](WorkBuddy/README.en.md)
 
 ![Domu showing a weekend plan and three suggestions for review](docs/images/review-en.png)
 
@@ -21,6 +21,8 @@ This release is ad hoc signed and has not been notarized by Apple. If macOS bloc
 Select **Help → Create MCP Configuration** for WorkBuddy, Codex and other clients. Installed builds use `~/Library/Application Support/Domu` for maps, recovery and local IPC. Use **Help → Open Domu Data Folder**. Open existing maps with ⌘O. Nothing is migrated automatically.
 
 ## WorkBuddy
+
+**多木思维导图** (Domu Mind Maps) 1.1.0 is live in the WorkBuddy marketplace. Use the link above or search for **多木思维导图** in WorkBuddy and choose the expert by **H8AB**. You can start with meeting notes without downloading the ZIP.
 
 The [Chinese expert](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.1.0) can organize meeting notes into an outline. With Node.js 18+ its file helper can also find topics across sheets, check tasks and apply selected suggestions to a **new copy**. You can [try a sample](WorkBuddy/README.en.md) without an account, Mac or connected window.
 
