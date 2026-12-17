@@ -11,7 +11,14 @@ editor=app/'Contents/MacOS/Domu'
 source='domu-mindmap'
 with zipfile.ZipFile(sys.argv[2]) as z:
     assert z.testzip() is None
-    if '.codebuddy-plugin/plugin.json' in z.namelist():
+    if '.codebuddy-plugin/plugin.json' in z.namelist() and '.mcp.json' not in z.namelist():
+        # Offline-first experts work independently. Exercise their optional live path using
+        # the separate server config that a user can choose to connect explicitly.
+        meta=json.loads(z.read('.codebuddy-plugin/plugin.json'))
+        assert 'dependencies' not in meta and meta['profession']['zh']=='多木思维导图'
+        assert meta['skills']==['./skills/domu-mindmap'] and 'skills/domu-mindmap/scripts/domu.cjs' in z.namelist()
+        config=json.loads((root/'WorkBuddy/domu-mindmap/mcp.json').read_bytes())
+    elif '.codebuddy-plugin/plugin.json' in z.namelist():
         assert set(z.namelist())=={'.codebuddy-plugin/plugin.json','agents/domu-planner.md','avatars/domu.png','README.md','.mcp.json','skills/domu-mindmap/SKILL.md'}
         meta=json.loads(z.read('.codebuddy-plugin/plugin.json'))
         assert meta['dependencies']=={'mcpServers':'./.mcp.json'} and meta['skills']==['./skills/domu-mindmap']

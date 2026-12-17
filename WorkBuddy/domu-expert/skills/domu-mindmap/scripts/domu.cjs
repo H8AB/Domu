@@ -1,0 +1,247 @@
+'use strict'
+// One request, one explicit source, no directory enumeration, no network and no in-place updates.
+const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto')
+if (!globalThis.crypto) globalThis.crypto = crypto.webcrypto
+const B = require('./model.js'), O = require('./operations.js'), F = require('./exchange.cjs')
+const limit = 24 * 1024 * 1024
+const hash = x => crypto.createHash('sha256').update(x).digest('hex')
+const fail = msg => { throw Error(msg) }
+function requireOK(test, msg) { if (!test) fail(msg) }
+const text = b => new TextDecoder('utf-8', {fatal:true}).decode(b)
+const json = b => { try {return JSON.parse(text(b))} catch {fail('请提供 UTF-8 JSON。')} }
+function parts(name) {
+  requireOK(typeof name === 'string' && name.length < 520 && !path.isAbsolute(name),'仅接受任务目录内明确指定的相对路径。')
+  const list = name.split(/[\\/]/)
+  requireOK(list.every(x=>x && !/^[.]|[. ]$|[<>:"|?*\x00-\x1f]|^(?:con|prn|aux|nul|com\d|lpt\d)(?:\.|$)/i.test(x)), '不接受上级目录、隐藏文件或系统设备名。')
+  return list
+}
+function load(name, suffix) {
+  const list = parts(name)
+  requireOK(suffix.test(name),'文件类型不支持。')
+  let abs = process.cwd()
+  for (const [i,segment] of list.entries()) {
+    abs=path.join(abs,segment)
+    const stat=fs.lstatSync(abs)
+    requireOK(!stat.isSymbolicLink() && (i===list.length-1 ? stat.isFile() && stat.nlink===1 && stat.size<=limit : stat.isDirectory()),'仅接受普通文件，不能使用链接或超过 24 MiB。')
+  }
+  const fd=fs.openSync(abs,fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW||0))
+  try {
+    const st=fs.fstatSync(fd)
+    requireOK(st.isFile() && st.nlink===1 && st.size<=limit,'无法安全读取文件。')
+    const raw=fs.readFileSync(fd)
+    requireOK(raw.length===st.size,'读取期间文件已变化。')
+    return raw
+  } finally {fs.closeSync(fd)}
+}
+function writeNew(name,data,kind) {
+  requireOK(parts(name).length===1 && name.endsWith(kind),'请给出新文件名，后缀为 '+kind)
+  const bytes=Buffer.from(JSON.stringify(data))
+  requireOK(bytes.length<=limit,'输出超过 24 MiB。')
+  if(!fs.existsSync('output'))fs.mkdirSync('output',{mode:0o700})
+  const s=fs.lstatSync('output')
+  requireOK(s.isDirectory() && !s.isSymbolicLink(),'输出目录不能是链接。')
+  const output='output/'+name
+  fs.writeFileSync(output,bytes,{flag:'wx',mode:0o600})
+  const saved=load(output,/\.(?:branchmap|json)$/i)
+  requireOK(saved.equals(bytes),'校验不通过，请勿使用此文件。')
+  if(kind==='.branchmap') B.validate(json(saved))
+  return {output,sha256:hash(saved),verified:true}
+}
+function makePages(pages) {
+  requireOK(Array.isArray(pages) && pages.length>0 && pages.length<=200,'需要非空的画布数组。')
+  const data=B.book()
+  data.sheets=pages.map((page,i)=>{
+    const s=B.sheet(i+1,true)
+    s.name=page.name||s.name
+    s.id=page.id||'sheet-'+(i+1)
+    let count=0
+    function convert(item,depth) {
+      if(typeof item==='string') item={title:item}
+      requireOK(item && typeof item.title==='string' && item.title.trim() && depth<=160 && ++count<=30000,'主题需要非空标题且不能超出深度和数量限制。')
+      const n=B.node(item.title,{id:item.id||item.topicId||('s'+(i+1)+'-t'+count)})
+      for(const k of ['note','label','owner','todo','due','start','dependsOn','progress','hours','target','fold'])
+        if(item[k]!=null)n[k]=item[k]
+      if(n.todo==null && (n.owner || n.progress!=null))n.todo=n.progress===100
+      n.children=(item.children||[]).map(c=>convert(c,depth+1))
+      return n
+    }
+    s.root=convert(page.root,0)
+    s.free=(page.free||[]).map(o=>convert(o,1))
+    s.root.children.forEach((n,j)=>{n.side=j%2?-1:1;n.hue=j%8})
+    return s
+  })
+  return B.validate(data)
+}
+async function source(a) {
+  requireOK(['source','pages','outline','snapshot'].filter(k=>a[k]!=null).length===1,'请明确提供一份导图文件、选区快照、大纲或画布。没有读取窗口，也没有执行修改。')
+  const raw=a.source!=null ? load(a.source,/\.(branchmap|xmind|json|md|markdown|txt)$/i) :
+    Buffer.from(a.outline!=null ? a.outline : JSON.stringify(a.snapshot??{pages:a.pages}))
+  const ext=a.source!=null ? path.extname(a.source).slice(1).toLowerCase() : a.outline!=null?'md':'json'
+  const revision='sha256:'+hash(raw)
+  let data,selected,originRevision,originAccess,partial=false
+  if(ext==='xmind') {
+    data=await F.read(raw,'xmind',revision)
+  } else if(['md','markdown','txt'].includes(ext)) {
+    const chunks=text(raw).split(/^---[ \t]*\r?$/m).filter(x=>x.trim())
+    data=makePages(chunks.map((x,i)=>{
+      const sheet=F.markdown(x,'画布 '+(i+1)).sheets[0]
+      const drop=n=>{delete n.id;n.children.forEach(drop)}
+      drop(sheet.root)
+      return {root:sheet.root,name:sheet.root.title}
+    }))
+  } else {
+    const obj=json(raw)
+    if(obj?.format==='BranchMap') data=B.validate(obj)
+    else if(obj?.pages) data=makePages(obj.pages)
+    else if(obj?.tree || obj?.root) {
+      const sheet=obj.sheets?.find(x=>x.sheetId===obj.sheetId)
+      data=makePages([{id:obj.sheetId,name:sheet?.name||'快照',root:obj.tree||obj.root,free:obj.free}])
+      selected=obj.selectedTopicIds?.[0]||obj.tree?.topicId
+      originRevision=obj.revision
+      originAccess=obj.access
+      partial=Boolean(obj.tree||obj.clipped||obj.sheets?.length>1)
+      function incomplete(n){return n.childCount>(n.children||[]).length || (n.children||[]).some(incomplete)}
+      partial=partial||incomplete(obj.tree||obj.root)||Boolean(obj.root && sheet && sheet.rootId!==obj.root.topicId)
+    } else fail('无法识别导图或快照格式。')
+  }
+  const topicId=a.topicId??(a.sheetId && data.sheets[0].id!==a.sheetId ? undefined : selected)
+  const s=a.sheetId!=null ? O.sheetOf(data,a.sheetId) : topicId!=null ? data.sheets.find(x=>B.index(x).has(topicId)) : data.sheets[0]
+  requireOK(s,'未找到指定主题。')
+  const node=topicId!=null ? O.nodeOf(s,topicId) : s.root
+  const meta={mode:'snapshot',revision,access:'read-only',live:false,canEditOriginal:false,
+    source:a.source??'inline',originRevision,originAccess,partial,sheets:O.sheets(data),sheetId:s.id,topicId:node.id,
+    selection:a.topicId?'requested':selected?'snapshot':'root'}
+  return {data,s,node,meta}
+}
+const norm=x=>String(x).normalize('NFKC').toLowerCase().replace(/\s+/g,'')
+function search(data,q) {
+  requireOK(typeof q==='string' && norm(q) && q.length<=256,'请提供非空查询。')
+  const grouped=new Map(),needle=norm(q)
+  let count=0
+  for(const s of data.sheets) {
+    const idx=B.index(s)
+    for(const {n,p} of idx.values()){
+      const fields=['title','note','label','owner'].filter(k=>typeof n[k]==='string' && norm(n[k]).includes(needle))
+      if(!fields.length)continue
+      const key=norm(n.title)
+      if(!grouped.has(key))grouped.set(key,{title:n.title,rows:[]})
+      grouped.get(key).rows.push({sheet:s.name,sheetId:s.id,kind:p?'topic':n===s.root?'root':'free',parent:p?.title??null,parentId:p?.id??null,topicId:n.id,matched:fields})
+      count++
+    }
+  }
+  return {total:count,groups:[...grouped.values()]}
+}
+function review(data,scope,sheetId) {
+  const tasks=[],issues=[]
+  const ids=new Set(data.sheets.flatMap(B.list).map(n=>n.id))
+  const date=x=>/^\d{4}-\d\d-\d\d$/.test(x) && Number.isFinite(Date.parse(x)) && new Date(x).toISOString().startsWith(x+'T')
+  for(const s of data.sheets){
+    if(sheetId && s.id!==sheetId)continue
+    const idx=B.index(s), schedule=B.schedule(s)
+    for(const {n,p} of idx.values()){
+      if(scope && n!==scope && !B.ancestors(idx,n.id).includes(scope))continue
+      const at={sheet:s.name,parent:p?.title??null,title:n.title,topicId:n.id}
+      const names=new Map()
+      for(const c of n.children){
+        const key=norm(c.title)
+        if(names.has(key)) issues.push({...at,reason:'同级重名',ids:[names.get(key),c.id]})
+        else names.set(key,c.id)
+      }
+      if(n.target && !ids.has(n.target))issues.push({...at,reason:'跳转目标缺失'})
+      if(!B.isTask(n) && !n.owner && n.progress==null) continue
+      const missing=[],errors=[]
+      if(!n.owner?.trim())missing.push('负责人')
+      if(!n.due)missing.push('截止日')
+      for(const key of ['start','due'])if(n[key] && !date(n[key]))errors.push(key+' 日期无效')
+      if(n.start && n.due && n.start>n.due) errors.push('开始晚于截止')
+      if(schedule.conflicts.has(n.id))errors.push('前置日期冲突')
+      if(n.progress!=null && (n.progress<0||n.progress>100||n.todo!=null && n.todo!==(n.progress===100))) errors.push('进度与完成状态冲突')
+      const status=errors.length?'冲突':missing.length?'缺失':'完整'
+      tasks.push({...at,status,done:n.todo===true,owner:n.owner,due:n.due,missing,errors})
+    }
+  }
+  return {tasks,issues,counts:Object.fromEntries(['完整','缺失','冲突'].map(k=>[k,tasks.filter(x=>x.status===k).length]))}
+}
+
+function verifyPlan(ctx,plan) {
+  const {data,s,meta}=ctx
+  requireOK(plan.revision===meta.revision && plan.sheetId===s.id, '导图版本或画布已变化，请重新读取。')
+  const {title,suggestions,revision}=plan
+  O.validate({title,suggestions,revision},O.liveSchemas.propose_current_changes)
+  requireOK(suggestions.length>0,'不能提交空提案。')
+  const index=B.index(s)
+  const ops=suggestions.map(({operation:o})=>{
+    requireOK(['add_topic','move_topic','update_topic','add_relation'].includes(o.action) && (!o.sheetId||o.sheetId===s.id),'只允许在指定画布上新增、更新、移动或建立联系。')
+    requireOK(!(o.title && o.fields?.title),'不要重复设置标题。')
+    if(o.action==='add_topic')requireOK(index.has(o.parentId),'新增项需要已有的父主题 ID。')
+    for(const ref of [o.topicId,o.targetId,o.parentId].filter(Boolean))requireOK(index.has(ref),'引用的主题不存在。')
+    O.batch(B.clone(data),[o],s.id)
+    return o
+  })
+  O.batch(B.clone(data),ops,s.id)
+  return ops
+}
+const proposalId=p=>'local-'+hash(JSON.stringify([p.revision,p.sheetId,p.title,p.suggestions])).slice(0,32)
+async function run(a) {
+  const ctx=await source(a),{data,s,node,meta}=ctx
+  if(a.action==='create') {
+    requireOK(a.pages || a.outline,'新建需要 pages 或 outline。')
+    return {...meta,state:'created_copy',...writeNew(a.output,data,'.branchmap')}
+  }
+  if(a.action==='read') {
+    const args={sheetId:s.id,depth:a.depth??4}
+    if(a.topicId||meta.selection!=='root')args.topicId=node.id
+    O.validate(args,O.liveSchemas.read_current_map)
+    const {root,free}=O.read(args,{data,revision:meta.revision})
+    let clipped=false
+    function strip(n){
+      if(!a.includeNotes)delete n.note
+      if(n.childCount>(n.children||[]).length)clipped=true
+      n.children?.forEach(strip)
+    }
+    strip(root);free?.forEach(strip)
+    return {...meta,path:[...B.ancestors(B.index(s),node.id).reverse(),node].map(n=>n.title),tree:root,free,clipped}
+  }
+  if(a.action==='search')return {...meta,...search(data,a.query)}
+  if(a.action==='review')return {...meta,...review(data,a.topicId || meta.selection==='snapshot' ? node : null,a.sheetId)}
+  if(a.action==='propose'){
+    requireOK(a.sheetId===s.id,'需明确指定画布。')
+    const plan={format:'DomuProposal',version:1,sheetId:s.id,revision:a.revision,title:a.title,suggestions:a.suggestions}
+    verifyPlan(ctx,plan)
+    plan.proposalId=proposalId(plan)
+    return {...meta,state:'pending_local',proposalId:plan.proposalId,items:plan.suggestions.length,
+      ...writeNew(a.output,plan,'.proposal.json')}
+  }
+  if(a.action==='accept'){
+    const plan=json(load(a.proposal,/\.proposal\.json$/i))
+    requireOK(plan.format==='DomuProposal'&&plan.version===1&&plan.proposalId===a.proposalId&&proposalId(plan)===a.proposalId,'提案与上次审核内容不符。')
+    const ops=verifyPlan(ctx,plan)
+    requireOK(Array.isArray(a.accepted)&&a.accepted.length && new Set(a.accepted).size===a.accepted.length &&
+      a.accepted.every(n=>Number.isInteger(n)&&n>0&&n<=ops.length),'须明确提供用户确认的建议编号，从 1 开始。')
+    const copy=B.clone(data)
+    const results=O.batch(copy,ops.filter((op,i)=>a.accepted.includes(i+1)),s.id)
+    requireOK(JSON.stringify(copy)!==JSON.stringify(data),'未产生修改。')
+    return {...meta,state:'created_copy',proposalId:plan.proposalId,accepted:a.accepted,results,...writeNew(a.output,copy,'.branchmap')}
+  }
+  fail('未知操作。')
+}
+async function main(){
+  const arg=process.argv[2]
+  requireOK(arg && process.argv.length===3,'请提供一个请求 JSON 文件或用 - 从标准输入读取。')
+  let raw
+  if(arg==='-'){
+    const chunks=[]
+    let n=0
+    for await (const b of process.stdin){requireOK((n+=b.length)<=limit,'请求过大。');chunks.push(b)}
+    raw=Buffer.concat(chunks)
+  }else raw=load(arg,/\.json$/i)
+  const result=await run(json(raw))
+  const out=JSON.stringify(result)
+  requireOK(out.length<2e6,'结果过大，请指定更小范围。')
+  process.stdout.write(out+'\n')
+}
+main().catch(e=>{
+  const msg=({EEXIST:'输出文件已存在，请更换文件名。',ENOENT:'没有找到指定的文件。',EACCES:'没有访问权限。',EPERM:'没有访问权限。'})[e.code]
+  console.log(JSON.stringify({state:'error',live:false,verified:false,error:msg||e.message||'无法验证结果。'}))
+  process.exitCode=1
+})

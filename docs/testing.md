@@ -50,3 +50,11 @@ DOMU_TEST_APP="$app" ./test.sh --codex
 The 303 checks above also run against the app copy and its native MCP executable. Seven additional checkpoints cover the WorkBuddy ZIP, the relocated command, two connection checks with the CLI bundled in WorkBuddy 5.12.3, restricted discovery and access, partial review, and all eight window tools. The last three use a separate protocol client. Omit `--client` to skip the two checks requiring WorkBuddy. No marketplace review or hosted AI conversation is part of this test.
 
 安装版复用上述 303 项检查，另外验证 7 项连接器行为。WorkBuddy 5.12.3 随附的命令行客户端在临时目录执行 `mcp list` 和 `mcp get`。独立协议客户端调用全部 8 个窗口工具，验证未授权拒绝、建议审核、实时编辑、撤销和断开。省略 `--client` 可跳过需要 WorkBuddy 的两项检查。没有使用在线模型或市场账号。Intel 架构仅在 Rosetta 下运行英文自检与配置生成，未在 Intel 实机验证。
+
+## WorkBuddy expert 1.1.0 / 中文专家补充验收
+
+The 1.1.0 ZIP removes the automatic dependency on a macOS-only stdio server. The portable checks execute its included script under Node.js with temporary files. The optional live suite runs separately with the installed Mac application's server configuration. See [commands](../WorkBuddy/README.md).
+
+- 24 项离线检查覆盖压缩包依赖、模型一致性、含中文及空格的文件名、读取范围、版本、重名分组、任务冲突、现代 Xmind 读取、离线提案、部分采纳、新副本、越界及异常拒绝。
+- 另有 7 项可选实时接入检查，包括随附 WorkBuddy CLI 的两项连接检查和独立客户端的窗口操作。独立连接器也重新运行了同一套检查。
+- 在 Apple 芯片 Mac 上测试。没有使用 Windows 或 Linux 实机、平台私有审核沙箱或线上大模型。用例不保证第三方智能体遵照提示词，也不能替代平台复审。

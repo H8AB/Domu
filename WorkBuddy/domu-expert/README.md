@@ -1,18 +1,13 @@
 # 多木思维导图
 
-适合会议复盘、项目拆解和检查行动项。通过本地 MCP 操作当前窗口，在多木里查看建议、修改、采纳或撤销。此专家包不含可执行程序。
+将会议记录整理成导图，跨画布检索，检查任务，审核离线修改。免费。文字整理可直接进行，已有 Node.js 18 或更高版本时可以在 Windows、macOS 和 Linux 用技能中的脚本处理文件。无需安装依赖或登录额外服务。
 
-## 使用
+- 提供会议记录，让多木输出可导入的 Markdown 大纲或新的 .branchmap 文件。
+- 提供一份 .branchmap、现代 .xmind、Markdown 或 JSON 快照，指定需要查找的词或分支。结果标明资料范围和版本。旧版 XML Xmind 和加密文档不受支持。
+- 需要修改时先生成 .proposal.json 提案，回复同意的条目编号后再另存一份 .branchmap。版本不匹配时重新审核。原件保持不变。
+- 没有提供导图时不能判断实时选区或版本。仅在已经配置并授权多木 Mac 版窗口 MCP 时，才可使用实时读写。此专家不注册服务，不自带需要连接的服务器。
+- 脚本按请求读取指定材料，输出到任务目录的 output 子目录。脚本不联网。客户端和模型的数据处理由各自的设置决定，请只提供允许处理的资料。
 
-1. 需要 macOS 14 及以上。先将 [Domu 1.3 或更新版](https://github.com/H8AB/Domu/releases/latest) 安装到“应用程序”。本应用采用临时签名，未经 Apple 公证，请核对来源和 SHA-256。
-2. 在多木里打开未加密导图，选中需要整理的主题，点击工具栏 MCP，选“只提建议”。在 WorkBuddy 召唤专家，按引导确认连接。无需令牌。
-3. 试着说「请把下面的记录整理到选中分支。验收由小林负责，场地还没定。发给我审核」。在多木的 AI 工作台选择要采纳的改动。直接编辑需额外在目标窗口授权。
-4. 用 ⌘Z 撤销，⌘S 保存，点 MCP 断开。同一用户的其他本地进程也可能读取已连接的窗口。模型或客户端可能传输工具读取的内容，请只连接允许处理的文档。
+## Domu Mind Maps
 
-仅提供八个当前窗口工具，不开放目录读写。若客户端不支持内置的本地 stdio 配置，可在多木的“帮助 → 生成 MCP 配置”手动选择 WorkBuddy 和“仅当前窗口”，配置已有的同名服务，避免重复接入。
-
-## English
-
-Requires Domu 1.3+ in Applications on macOS 14+. Connect one unencrypted map using the MCP toolbar, review proposed changes and disconnect when done. Clients and models may process the selected content off device. This expert includes configuration and instructions only, without any executable code.
-
-[MIT](https://github.com/H8AB/Domu/blob/main/LICENSE) · [使用与反馈](https://github.com/H8AB/Domu/issues)
+Turn notes into an outline or an editable mind map. Search across sheets, check tasks and approve a local proposal before saving a separate copy. File tools use Node.js 18+ without third-party packages. A live Domu Mac connection is optional. Access to a snapshot never grants access to a live document.

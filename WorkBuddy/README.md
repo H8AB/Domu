@@ -1,40 +1,56 @@
-# 多木思维导图 · WorkBuddy 中文专家与连接器
+# 多木思维导图 · WorkBuddy
 
-用选中的一段导图做会议复盘、检查任务遗漏、拆分计划或调整分支。可以只收建议，查看修改前后的画布，再逐项采纳。
+[中文专家 1.1.0](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.1.0) · [Mac 应用](https://github.com/H8AB/Domu/releases/tag/v1.3.0) · [可选的本地 MCP 配置](domu-mindmap/mcp.json)
 
-## 选用哪一个包
+## 选择使用方式
 
-- [中文专家 1.0.0](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.0.0) 按 [WorkBuddy 专家规范](https://open.workbuddy.cn/docs/expert) 组合导图规划专家、中文技能和内置 MCP 声明。适合用自然语言整理会议、梳理计划和核对任务。专家市场展示职称为“导图规划与任务梳理专家”，花名为“多木思维导图”。如能在市场中找到它，可在 Mac 上安装多木后召唤并确认连接。是否可用以市场实际状态为准。
-- [独立连接器 1.0.0](https://github.com/H8AB/Domu/releases/download/v1.3.0/Domu-WorkBuddy-zh-CN-1.0.0.zip) 是单独的配置包，包含同一组工具和技能。两个包均使用 `domu-mindmap` 这个服务名。只配置一次。二者都不含 Mac 应用或安装脚本。
-- 想直接使用 MCP 或客户端无法识别专家内置的本地 stdio 时，按下文手动接入即可。
+**整理文字和导图文件**　专家市场名称为“多木思维导图”，花名为“多木”。从 1.1.0 起，专家可直接整理用户提供的文本，文件操作使用技能附带的脚本，无需先连接 Mac。平台分发状态以 WorkBuddy 为准。专家包没有可执行的 Mac 程序、强制连接器、自动注册或下载步骤。
 
-The [Chinese expert](domu-expert/README.md) packages a planner, a skill and a local MCP declaration. Both ZIPs require the [Mac app](https://github.com/H8AB/Domu/releases/tag/v1.3.0). For manual setup use **Help → Create MCP Configuration → WorkBuddy → Window only**. Activate MCP on the map and start with proposals. Keep only one service named `domu-mindmap`. Marketplace availability and hosted model behavior are separate from local checks.
+**连接 Mac 上正在编辑的导图**　需要另装多木 1.3 或更高版本并手动配置 MCP。窗口模式才能看到实时选区、未保存的内容和实时编辑权限。请勿把文件快照的 SHA-256 当作窗口版本。
 
-## 在 Mac 上使用
+The [Chinese expert](domu-expert/README.md) turns notes into outlines, works with explicitly supplied maps and creates reviewable changes. Its local file helper uses an existing Node.js 18+ runtime without third-party packages. A user-connected Mac window is optional. For live editing use **Help → Create MCP Configuration → WorkBuddy → Window only**. Enable MCP on the map and start with suggestions. Marketplace availability and hosted model behavior are separate from local checks.
 
-1. 从 [Domu 发布页](https://github.com/H8AB/Domu/releases/latest) 获取 Mac 安装包，拖到“应用程序”并启动。需要 macOS 14 及以上。安装包包含 MCP，无需 Node.js、Python、编译器或 API 密钥。
-2. 连接器包按 [WorkBuddy 开放平台规范](https://open.workbuddy.cn/docs/connector) 设计。若在市场中尚未看到此连接器，可以在多木的“帮助 → 生成 MCP 配置”中选择 WorkBuddy，选择“仅当前窗口”，将内容手动合并到 WorkBuddy 的自定义 MCP 配置。不要同时启用市场条目和同名自定义条目。
-3. 打开或新建目标导图，在工具栏点 MCP，选择“只提建议”或“允许直接编辑”。同一用户的其他本地进程也可能读到这份文档。智能体如何处理内容取决于客户端和模型设置。
-4. 在 WorkBuddy 发出请求。建议会出现在多木的 AI 工作台，直接编辑则实时显示。修改可以 ⌘Z 撤销，按 ⌘S 保存。完成后再次点击工具栏 MCP 断开。
+## 试用
 
-> 读取我选中的分支，把下面的会议记录整理成行动项。只填写记录里明确提到的负责人和日期，先给我审核。
+> 把这段会议记录整理成可导入的导图。小林负责试讲，场地待定。不要猜测日期。
 
-> 检查当前画布的同级重名、失效跳转和前置任务冲突，列出需要确认的问题。
+> 在我提供的导图里跨画布查找“验收”，按同名主题分组。每组给出画布、父主题和主题 ID。
 
-## 范围和维护
+> 请检查任务日期和负责人，给我一个本地提案。先不要改动导图。
 
-两个包都使用 `/Applications/Domu.app/Contents/MacOS/domu-mcp --lang zh --window-only`。使用自定义安装路径时，改用多木生成的实际路径。授权限制在当前连接的未加密窗口。连接器没有目录读写工具，不会自动保存。若需要独立文件模式，可另行参考 [MCP 指南](../MCP/README.zh-CN.md)。
+可用已有的 Node.js 18+ 运行脚本处理 .branchmap、现代 .xmind、Markdown、纯文本和 JSON 快照。只处理任务目录内的授权文件。没有脚本运行环境时可直接整理文字和可见 JSON。缺少资料时应先取得输入，不能根据示例猜测原图。旧版 XML Xmind、加密文档及完整的第三方样式往返不在离线脚本的支持范围内。
 
-`domu-mindmap` 中的四个文件组成连接器。修改配置或技能时同步增加版本号，再在项目根目录运行 `./package.sh`。市场上架以开放平台实际审核和发布状态为准。GitHub 中的连接器 ZIP 供审查和分发，手动配置只需其中的 `mcp.json`。
+本地提案保留来源版本、画布、具体建议和理由。给出同意的条目编号后，脚本核对版本及提案，再生成新的 .branchmap 文件。原文件不变。离线提案不会进入 Mac 实时窗口。具体参数见[技能说明](domu-expert/skills/domu-mindmap/SKILL.md)。
 
-`Tests/workbuddy_e2e.py` 验证清单、配置与当前窗口的八项工具。可选 `--client` 使用已安装 WorkBuddy 5.12.3 的随附 CLI，通过临时测试配置执行健康检查。它不会改动日常配置，也不向模型提交对话。
+## 可选的实时 MCP
 
-## 构建与验证专家
+1. 把 [Mac 版多木](https://github.com/H8AB/Domu/releases/tag/v1.3.0) 拖到“应用程序”，需要 macOS 14 或更高版本。应用未经 Apple 公证，请核对下载来源和校验值。
+2. 在多木的“帮助 → 生成 MCP 配置”中选择 WorkBuddy 和“仅当前窗口”。把生成的内容手动合并到客户端。只配置一次 `domu-mindmap`。标准安装路径为 `/Applications/Domu.app/Contents/MacOS/domu-mcp`，参数为 `--lang zh --window-only`。
+3. 在多木打开目标导图，点击工具栏 MCP，选择“只提建议”或“允许直接编辑”。只能连接一个未加密窗口。开启期间同一用户下的其他本地进程也可能读取窗口。客户端和模型可能传输内容。
+4. 窗口工具支持选区、读取、搜索、检查、提案、查询采纳状态、定位与编辑。用 ⌘Z 撤销、⌘S 保存，用完点击 MCP 断开。更多选项见 [MCP 指南](../MCP/README.zh-CN.md)。
+
+[独立连接器 1.0.0](https://github.com/H8AB/Domu/releases/download/v1.3.0/Domu-WorkBuddy-zh-CN-1.0.0.zip) 仍是独立的 Mac 配置和技能。专家包 1.1.0 已移除 1.0.0 所需的内置 .mcp.json。不要同时启用两个同名服务。
+
+## 从源码构建及验收
+
+在 Mac 上运行构建脚本生成图标和可选的原生 MCP。
 
 ```sh
 ./build.sh --standalone
 /usr/bin/python3 -B WorkBuddy/package-expert.py
-/usr/bin/python3 -B Tests/workbuddy_e2e.py "$PWD/work/Domu.app" dist/Domu-WorkBuddy-Expert-zh-CN-1.0.0.zip --client
+expert="dist/Domu-WorkBuddy-Expert-zh-CN-1.1.0.zip"
+/usr/bin/python3 -B Tests/workbuddy_expert.py "$expert"
+/usr/bin/python3 -B Tests/workbuddy_e2e.py "$PWD/work/Domu.app" "$expert" --client
 ```
 
-脚本从多木图标生成的 512×512 PNG、`domu-expert` 下的角色和展示文件，以及 `domu-mindmap` 的技能与服务配置组装专家包。它仅为 MCP 加入 WorkBuddy 连接卡片信息。测试会剥离展示字段，核对命令与应用生成的配置一致，再把标准安装路径替换为临时应用路径。省略 `--client` 可跳过要求安装 WorkBuddy 的两项检查。此测试不覆盖平台审核、市场分发、内置依赖引导卡或云模型输出。
+首套测试只运行解压出的技能，无需打开多木。第二套测试使用独立的窗口配置与原生应用。省略 `--client` 可跳过 WorkBuddy 随附 CLI 的连接检查。实际调用八个窗口工具的是独立协议客户端。详细记录见[测试说明](../docs/testing.md)。
+
+## 在独立任务目录使用离线脚本
+
+先将专家 ZIP 解压。在包含授权导图的任务目录用文本编辑器创建 `request.json`，例如 `{"action":"search","source":"项目.branchmap","query":"验收"}`，然后调用实际解压位置的脚本。
+
+```sh
+node "<解压目录>/skills/domu-mindmap/scripts/domu.cjs" request.json
+```
+
+脚本从标准输出返回 JSON，出错时退出码非零。写入只允许在当前工作目录的 output 子目录中新建文件。运行时不需要 WorkBuddy 或 Apple 框架。
