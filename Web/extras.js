@@ -114,7 +114,7 @@ async function exportAll(){
      document.body.classList.add('printing');$('print').innerHTML=svg;$('print').hidden=false
      $('print').style.width=w+'px';$('print').style.height=h+'px'
      await document.fonts.ready;await new Promise(done=>setTimeout(done,90))
-     await new Promise((resolve,reject)=>{pageCallback={resolve,reject};post('render','page',{w,h})})
+     await new Promise((resolve,reject)=>{pageCallback={resolve,reject};post('render','page',{w,h,labels:printCharacters()})})
    }
    post('finishPDF')
  }catch(e){post('problem',e.message)}

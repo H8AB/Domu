@@ -1,6 +1,6 @@
 {
   "name": "domu-mindmap-expert",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Brainstorm ideas, organize notes and plan projects with editable mind maps. Search across sheets, review tasks and suggest changes.",
   "author": {
     "name": "H8AB",
@@ -66,8 +66,8 @@
       "en": "Turn my notes into a mind map showing the key ideas and how they connect."
     },
     {
-      "zh": "帮我把目标拆成几个步骤，画成思维导图，标出第一步。",
-      "en": "Map out the steps toward my goal and highlight where to start."
+      "zh": "我想从一个想法出发，看看能画出什么，也想知道可以从哪里开始。",
+      "en": "Help me explore an idea on a mind map and find a place to start."
     }
   ],
   "defaultInitPrompt": {

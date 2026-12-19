@@ -61,6 +61,11 @@ function makePages(pages) {
       const n=B.node(item.title,{id:item.id||item.topicId||('s'+(i+1)+'-t'+count)})
       for(const k of ['note','label','owner','todo','due','start','dependsOn','progress','hours','target','fold'])
         if(item[k]!=null)n[k]=item[k]
+      for(const k of ['fill','color','ink','bold','italic','underline','shape','fontSize','marker']){
+        if(item[k]==null)continue
+        O.validate(item[k],O.operation.properties.fields.properties[k],k)
+        n[k]=item[k]
+      }
       if(n.todo==null && (n.owner || n.progress!=null))n.todo=n.progress===100
       n.children=(item.children||[]).map(c=>convert(c,depth+1))
       return n
@@ -182,12 +187,67 @@ function verifyPlan(ctx,plan) {
   return ops
 }
 const proposalId=p=>'local-'+hash(JSON.stringify([p.revision,p.sheetId,p.title,p.suggestions])).slice(0,32)
-async function run(a) {
-  const ctx=await source(a),{data,s,node,meta}=ctx
-  if(a.action==='create') {
-    requireOK(a.pages || a.outline,'新建需要 pages 或 outline。')
-    return {...meta,state:'created_copy',...writeNew(a.output,data,'.branchmap')}
+// Optional, local second opinion. The agent interprets the full conversation.
+// Never inspect attachments or infer file access from a phrase.
+function intent({latestRequest,previousIntent}) {
+  requireOK(typeof latestRequest==='string' && latestRequest.trim() && latestRequest.length<=4096,'请给出本轮任务句，最多 4096 个字符。')
+  const request=latestRequest.normalize('NFKC').trim().toLowerCase()
+  const positive=request.split(/[，,。;；！!？?\n]|(?:改为|改成|而是|只要|直接|instead\b)/u)
+    .map(x=>x.trim()).filter(x=>x && !/^(?:请)?(?:别|不要|不用|不必|无需|不需要|不是|不要再|先别|don['’]t|do not|no\b|skip\b)/u.test(x)).join(' ')
+  const result=(intent,reason)=>({intent,reason,advisory:true,live:false})
+  if(/(?:当前|选中|选区|跨画布|这张图|图中|这份导图|\.branchmap|\.xmind|current (?:map|selection)|selected (?:topic|branch))/u.test(positive))
+    return result('map','按指定来源和权限操作')
+  if(/(?:整理|提炼|归纳|总结|梳理|根据|按照|以下|下面).{0,16}(?:笔记|会议|记录|原文|材料|讲义)|^(?:会议纪要|笔记|原文)\s*:|(?:my|these|meeting) notes\b/u.test(positive))
+    return result('notes','按所给资料组织')
+  if(/^(?:请|帮我|好|再|继续|\s)*(?:展开|细化|补充|修改|删掉|改一下)?(?:第[一二三四五六七八九十\d]+[步个条点项]|刚才|上述|上面|这个分支|它)|^(?:继续|接着|就这个|好|可以|继续展开|go on|continue)$/u.test(positive))
+    return result('followup','沿用被指明的分支或上文')
+  // An action verb in a noun phrase ("城市规划") is not an instruction.
+  const action=/(?:^|请|帮我|我想|我要|想要|需要|给我|给|再|并|先|开始|\s)(?:规划|制定|安排|策划|拆解|分解|设计路线|做.{0,5}(?:计划|攻略|路线|行程))|(?:规划|安排)一下/u
+  const plan=/(?:如何|怎么|怎样)(?:去|做|写|准备|制作|开展|组织|规划|安排|开始|实现|完成|举办|策划)|(?:拆|分)(?:成|为).{0,8}(?:步|阶段|行动)|(?:行动|执行|出行|旅行|学习)计划|给.{0,12}(?:方案|计划)|\b(?:plan (?:a|an|my|our)|how (?:do i|to)|step.by.step)\b/u
+  const content=/(?:介绍|列举|说说|讲讲|讲解|比较|对比|科普|解释|了解|概览|是什么|有什么|有哪些|有何|有什么区别|推荐|分析)|\b(?:introduce|overview|explain|describe|compare|what is|tell me about)\b/u
+  const asksPlan=x=>action.test(x)||plan.test(x)
+  const parts=positive.split(/(?:然后|再请|再帮我|再|并且|并|同时|以及|\band then\b)/u)
+  if (parts.some(x=>content.test(x) && !asksPlan(x)) && parts.some(asksPlan))
+    return result('both','分别呈现主题内容与行动计划')
+  if (/^(?:请|帮我|想|我想|能否|先|给我|简单|\s)*(?:介绍|讲讲|解释|科普|对比|比较|列举|说说)/u.test(positive) && !/(?:如何|怎么|怎样)(?:准备|写|制作|策划)/u.test(positive))
+    return result('content','直接介绍对象及特点')
+  if (asksPlan(positive))return result('plan','按用户给出的目标安排可执行的步骤')
+  if (content.test(positive))return result('content','围绕主题给出实质内容和例子')
+  if (/^(?:我想|我要|打算|准备|希望|想要|i want to )?(?:学(?!校|院|科|术|生|费|历|期)|办(?!公|法)|开设|组织|举办|达成|完成|掌握|搭建|做出|learn |organize )/u.test(positive) && previousIntent==='plan')
+    return result('plan','目标可承接上文的计划请求')
+  if (!positive || /^(?:画张图|帮我整理|随便|帮我|那个)$/u.test(positive))return result('unclear','只询问缺少的信息')
+  return result('content','按主题展开，结合语义复核')
+}
+
+function create(a,{data,s,meta}) {
+  requireOK(a.pages || a.outline,'新建需要 pages 或 outline。')
+  const route=a.latestRequest==null ? null : intent(a)
+  const children=s.root.children
+  if(route?.intent==='content' && data.sheets.length===1){
+    const writing=children.filter(n=>/(?:明确|确定|分析).{0,8}(?:定位|受众)|(?:查找|收集|搜集|整理).{0,5}资料|撰写.{0,6}(?:文|稿)|校对|审稿|润色|定稿/u.test(n.title))
+    requireOK(writing.length<2 || writing.length*2<children.length || /(?:写作|文稿|校对|编辑|写文章|撰稿|写稿|流程|步骤|方法|技巧)/u.test(a.latestRequest),
+      '用户要了解主题本身，当前分支却集中在写稿流程。请按本轮要求检查并改用具体内容。')
   }
+  requireOK(a.highlightFirst==null || typeof a.highlightFirst==='boolean','highlightFirst 只能是布尔值。')
+  if(a.highlightFirst){
+    requireOK(children.length,'需要一个一级主题才能突出第一步。')
+    Object.assign(children[0],{color:'#2164C4',fill:'#2164C4',ink:'#FFFFFF',bold:true,shape:'round'})
+  }
+  B.validate(data)
+  const saved=writeNew(a.output,data,'.branchmap')
+  let highlight
+  if(a.highlightFirst){
+    const stored=O.sheetOf(json(load(saved.output,/\.branchmap$/)),s.id).root.children[0]
+    const {id,title,color,fill,ink,bold,shape}=stored
+    highlight={sheetId:s.id,topicId:id,title,color,fill,ink,bold,shape}
+  }
+  return {...meta,state:'created_copy',...saved,highlight,intent:route?.intent}
+}
+
+async function run(a) {
+  if(a.action==='intent')return intent(a)
+  const ctx=await source(a),{data,s,node,meta}=ctx
+  if(a.action==='create')return create(a,ctx)
   if(a.action==='read') {
     const args={sheetId:s.id,depth:a.depth??4}
     if(a.topicId||meta.selection!=='root')args.topicId=node.id

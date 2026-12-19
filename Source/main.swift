@@ -40,6 +40,7 @@ final class Document:NSObject,WKScriptMessageHandler,WKNavigationDelegate,NSWind
     var failedRecovery=false
     var audio:AVAudioPlayer?
     var pdfBook=PDFDocument()
+    var pdfCharacters=Set<UInt16>()
     init(_ initial:URL?,tab:NSWindow?=nil){
         pending=initial
         let config=WKWebViewConfiguration()
@@ -169,6 +170,9 @@ final class Document:NSObject,WKScriptMessageHandler,WKNavigationDelegate,NSWind
             do {
                 var data=try result.get()
                 self.send("endPrint")
+                let labels = Set((args["labels"] as? String ?? "").utf16)
+                if type=="page" { self.pdfCharacters.formUnion(labels) }
+                if type=="pdf" || type=="wide" { data=PDFText.repair(data,visible:labels) }
                 if testing && type=="exhibit" {
                     let png=try Storage.bitmap(data,jpeg:false)
                     try Storage.write(png,testDir.appendingPathComponent("exhibit.png"));self.send("exported","exhibit");return
@@ -241,10 +245,11 @@ final class Document:NSObject,WKScriptMessageHandler,WKNavigationDelegate,NSWind
                 }
             case "template":let d=controller.create();d.lastText=value;d.changed=true
             case "new","open","tab","draft","maps","reload":controller.perform(what)
-            case "beginPDF":pdfBook=PDFDocument()
+            case "beginPDF":pdfBook=PDFDocument();pdfCharacters.removeAll()
             case "finishPDF":
                 guard let data=pdfBook.dataRepresentation() else{throw Failure(L("未能生成完整 PDF。"))}
-                try output(data,"pdf",window.title+L("-全部画布"))
+                try output(PDFText.repair(data,visible:pdfCharacters),"pdf",window.title+L("-全部画布"))
+                pdfCharacters.removeAll()
                 pdfBook=PDFDocument()
             case "listen":
                 if let bytes=Data(base64Encoded:value) {

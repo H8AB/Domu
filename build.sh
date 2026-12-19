@@ -21,13 +21,13 @@ if [[ "${1:-}" == "--standalone" ]]; then
   cp MCP/README*.md "$dest/Contents/Resources/Help/MCP/"
   cp docs/limitations*.md docs/testing.md "$dest/Contents/Resources/Help/docs/"
   for doc in "$dest/Contents/Resources/Help/"{MCP,docs}/*.md; do
-    sed -i '' 's|](\.\./README|](https://github.com/H8AB/Domu/blob/v1.3.0/README|g' "$doc"
+    sed -i '' 's|](\.\./README|](https://github.com/H8AB/Domu/blob/v1.3.1/README|g' "$doc"
   done
   cp LICENSE "$dest/Contents/Resources/Help/"
   cp Packaging/Install.txt "$dest/Contents/Resources/Help/"
   for cpu in arm64 x86_64; do
     flags=(-target "$cpu-apple-macosx14.0" -O -swift-version 5 -module-cache-path "$PWD/work/cache" -file-prefix-map "$PWD=.")
-    swiftc "${flags[@]}" -D STANDALONE Source/{Files,Menus,Semantic,Live,main}.swift -o "$stage/Domu.$cpu"
+    swiftc "${flags[@]}" -D STANDALONE Source/{Files,Menus,Semantic,Live,PDFText,main}.swift -o "$stage/Domu.$cpu"
     swiftc "${flags[@]}" -parse-as-library Source/Agent.swift -o "$stage/domu-mcp.$cpu"
   done
   for name in Domu domu-mcp; do
@@ -37,7 +37,7 @@ if [[ "${1:-}" == "--standalone" ]]; then
   done
   codesign --force --sign - --identifier io.github.H8AB.Domu.mcp "$dest/Contents/MacOS/domu-mcp"
 else
-  swiftc -target "$(uname -m)-apple-macosx14.0" -module-cache-path "$PWD/work/cache" -swift-version 5 -O Source/{Files,Menus,Semantic,Live,main}.swift -o work/Domu
+  swiftc -target "$(uname -m)-apple-macosx14.0" -module-cache-path "$PWD/work/cache" -swift-version 5 -O Source/{Files,Menus,Semantic,Live,PDFText,main}.swift -o work/Domu
   cp work/Domu "$dest/Contents/MacOS/"
 fi
 cp Source/Info.plist "$dest/Contents/"

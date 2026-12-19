@@ -304,7 +304,7 @@ const XmindIO=(()=>{
      return sheet
    })
    files['content.json']=JSON.stringify(data)
-   files['metadata.json']=JSON.stringify({creator:{name:'Domu',version:'1.3.0'},activeSheetId:data[0].id})
+   files['metadata.json']=JSON.stringify({creator:{name:'Domu',version:'1.3.1'},activeSheetId:data[0].id})
    files['domu.json']=JSON.stringify({version:1,sheets})
    files['manifest.json']=JSON.stringify({'file-entries':Object.fromEntries(Object.keys(files).map(k=>[k,{}]))})
    return Formats.zip(files)

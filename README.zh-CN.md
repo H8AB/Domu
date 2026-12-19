@@ -6,13 +6,13 @@
 
 一款中英双语的 macOS 思维导图编辑器。打开就能画图，保存到本地文件。按 ⌘J 可查找相关分支、把记录整理成行动项，或在画布上逐条审核 AI 客户端的建议。编辑器可独立离线运行，使用时无需账号。
 
-[下载 Mac 应用 1.3.0](https://github.com/H8AB/Domu/releases/download/v1.3.0/Domu-1.3.0-macOS-universal.dmg) · [在 WorkBuddy 打开多木](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) · [下载专家 ZIP 1.1.1](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.1.1/Domu-WorkBuddy-Expert-zh-CN-1.1.1.zip) · [WorkBuddy 使用指南](WorkBuddy/README.md)
+[下载 Mac 应用 1.3.1](https://github.com/H8AB/Domu/releases/download/v1.3.1/Domu-1.3.1-macOS-universal.dmg) · [在 WorkBuddy 打开多木](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) · [下载专家 ZIP 1.1.2](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.1.2/Domu-WorkBuddy-Expert-zh-CN-1.1.2.zip) · [WorkBuddy 使用指南](WorkBuddy/README.md)
 
 ![多木中文界面与提案审核](docs/images/review-zh.png)
 
 ## 直接下载安装
 
-[Mac 备用 ZIP](https://github.com/H8AB/Domu/releases/download/v1.3.0/Domu-1.3.0-macOS-universal.zip) · [SHA-256 校验值](https://github.com/H8AB/Domu/releases/download/v1.3.0/SHA256SUMS.txt) · [版本说明](https://github.com/H8AB/Domu/releases/tag/v1.3.0)
+[Mac 备用 ZIP](https://github.com/H8AB/Domu/releases/download/v1.3.1/Domu-1.3.1-macOS-universal.zip) · [SHA-256 校验值](https://github.com/H8AB/Domu/releases/download/v1.3.1/SHA256SUMS.txt) · [版本说明](https://github.com/H8AB/Domu/releases/tag/v1.3.1)
 
 适用于 macOS 14 及以上，支持 Apple 芯片和 Intel。打开 DMG，把 Domu 拖进「应用程序」，推出磁盘映像，再从「应用程序」启动。安装包已包含中英文应用和本地 MCP，不需要安装开发工具或 Node.js。
 
@@ -22,9 +22,11 @@
 
 ## 在 WorkBuddy 中使用多木
 
-[多木思维导图专家](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.1.1)能帮你把想法和笔记整理成可编辑的思维导图。你可以给出一个主题探索不同方向，粘贴笔记梳理知识，或把目标拆成具体步骤。
+[多木思维导图专家](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.1.2)能帮你把想法和笔记整理成可编辑的思维导图。你可以给出一个主题探索不同方向，粘贴笔记梳理知识，或把目标拆成具体步骤。
 
 **[多木思维导图 1.1.1](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) 已于 2026 年 12 月 20 日在 WorkBuddy 公开上架。** 可在专家市场搜索「多木思维导图」，选择开发者 **H8AB**，直接开始对话，无需下载 ZIP。
+
+**1.1.2 正在等待 WorkBuddy 审核。** 可以随时换话题。比如刚聊到计划，接着说“介绍茶文化”，多木会围绕茶种、产区和品饮作图。说“如何准备茶文化分享”才会拆解准备步骤。要求突出第一步时，新文件会保存蓝底白字的样式。
 
 **整理导图文件**　已有 Node.js 18 或更高版本时，随包脚本还可跨画布查找主题、核对任务，并把选中的建议应用到新副本。可以先用[两个示例](WorkBuddy/README.md)体验文件功能，无需 Mac 应用或账号。
 

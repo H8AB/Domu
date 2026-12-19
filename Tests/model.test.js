@@ -145,3 +145,22 @@ test('本地模型拒绝异常分组、失效图片、畸形坐标或列数',()=
  for(const fn of [s=>s.columns=-4,s=>s.root.groups=[null],s=>s.root.image='file:///tmp/example',s=>s.relations.push({from:'a',to:'b',title:'z',dx:'1'})])assert.throws(()=>h.edit(fn))
  assert(!h.dirty)
 })
+test('中英文换行保留文本，避开行首标点、行尾左括号和单字尾行',()=>{
+ const s=B.sheet(),n=s.root.children[0]
+ for(const title of ['① 明确介绍定位与受众（第一步·先做）','浏览当地历史与特色文化：了解当地人文。','检查各项主要事项（城市文化与山海风光）','Collect useful project notes and examples']){
+  n.title=title
+  const lines=D.layout(s).byId.get(n.id).title
+  assert.equal(lines.join(''),title)
+  assert.ok(lines.length>=2 && lines.at(-1).length>=2,JSON.stringify(lines))
+  for(const line of lines)assert.doesNotMatch(line,/^[）。，：！？、]|（$/)
+  if(title.startsWith('①'))assert.equal(lines[1],'（第一步·先做）')
+  if(title.startsWith('Collect'))assert.ok(lines[0].endsWith(' '))
+ }
+})
+test('换行不拆分组合字符、表情和显式空行',()=>{
+ const s=B.sheet(),n=s.root.children[0]
+ n.width=107;n.title='目标👨‍👩‍👧‍👦测试\n\ne\u0301quipe计划'
+ const lines=D.layout(s).byId.get(n.id).title
+ assert.ok(lines.some(x=>x.includes('👨‍👩‍👧‍👦')) && lines.some(x=>x.includes('e\u0301')) && lines.includes(''))
+ assert.equal(lines.join(''),n.title.replaceAll('\n',''))
+})

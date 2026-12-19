@@ -74,7 +74,7 @@ def exercise(directory):
                 if reply.get('id')!=serial: continue
                 if reply.get('error'):raise RuntimeError(reply['error'])
                 return reply['result']
-        rpc('initialize',{'clientInfo':{'name':'domu_test','title':'Domu test','version':'1.3.0'},'capabilities':{'experimentalApi':True}})
+        rpc('initialize',{'clientInfo':{'name':'domu_test','title':'Domu test','version':'1.3.1'},'capabilities':{'experimentalApi':True}})
         rpc('initialized',{},True)
         start=rpc('thread/start',{'cwd':str(box),'ephemeral':True,'sandbox':'read-only','approvalPolicy':'never'})
         thread=start['thread']['id']

@@ -1,16 +1,18 @@
 # Domu Mind Maps for WorkBuddy
 
-[简体中文](README.md) · [Expert ZIP 1.1.1](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.1.1/Domu-WorkBuddy-Expert-zh-CN-1.1.1.zip) · [Checksums and release notes](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.1.1) · [Domu for Mac](https://github.com/H8AB/Domu/releases/tag/v1.3.0)
+[简体中文](README.md) · [Expert ZIP 1.1.2](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.1.2/Domu-WorkBuddy-Expert-zh-CN-1.1.2.zip) · [Checksums and release notes](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.1.2) · [Domu for Mac](https://github.com/H8AB/Domu/releases/tag/v1.3.1)
 
 ## Try the expert in WorkBuddy
 
 [Domu Mind Maps (多木思维导图)](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) 1.1.1 went live in WorkBuddy on December 20, 2026. Select **在 WorkBuddy 打开** or search for **多木思维导图** by **H8AB**.
 
-### Conversation starters in 1.1.1
+**Version 1.1.2 is awaiting WorkBuddy review.** You can change direction after a starter. Ask for an overview of tea culture to map varieties, regions and tasting. Ask how to prepare a talk to get a plan. Request a first-step highlight to save it in blue with white text in the editable file.
+
+### Conversation starters in 1.1.2
 
 - Help me make a mind map. Start by asking what I want to explore.
 - Turn my notes into a mind map showing the key ideas and how they connect.
-- Map out the steps toward my goal and highlight where to start.
+- Help me explore an idea on a mind map and find a place to start.
 
 You can also share a specific topic, such as “I want to start a neighborhood book club. Map out three ways to run our first meeting.” You can chat without downloading the ZIP or connecting a Mac.
 
@@ -44,12 +46,12 @@ The file helper accepts explicit relative paths inside the task directory and fi
 
 ## Connect an open Mac window
 
-1. Install the [Mac app](https://github.com/H8AB/Domu/releases/tag/v1.3.0) in Applications. Review its signing notes before first launch. The native server does not need Node.js.
+1. Install the [Mac app](https://github.com/H8AB/Domu/releases/tag/v1.3.1) in Applications. Review its signing notes before first launch. The native server does not need Node.js.
 2. Use **Help → Create MCP Configuration → WorkBuddy → Window only** and merge the generated entry into the client. A standard install uses [this configuration](domu-mindmap/mcp.json). Keep a single `domu-mindmap` entry.
 3. Open the target unencrypted map, select a branch and click **MCP → Suggestions only**. Ask “Find missing owners on this branch and propose the changes for review.” Inspect the suggestions in Domu before accepting them.
 4. Direct editing requires additional permission in the window. Use ⌘Z to undo, ⌘S to save and the MCP button to disconnect.
 
-Other processes running as the same local user may read the connected window. Clients and models may send data off device. Only connect maps you are allowed to share. The [standalone connector 1.0.0](https://github.com/H8AB/Domu/releases/download/v1.3.0/Domu-WorkBuddy-zh-CN-1.0.0.zip) is the optional Mac integration. The [expert](domu-expert/README.md) has independent version numbers and no required connection.
+Other processes running as the same local user may read the connected window. Clients and models may send data off device. Only connect maps you are allowed to share. The [standalone connector 1.0.0](https://github.com/H8AB/Domu/releases/download/v1.3.1/Domu-WorkBuddy-zh-CN-1.0.0.zip) is the optional Mac integration. The [expert](domu-expert/README.md) has independent version numbers and no required connection.
 
 ## Build and verify from a source checkout
 
@@ -57,8 +59,8 @@ From the repository root, use an existing Python 3.9+ and Node.js 18+. On Window
 
 ```sh
 python3 WorkBuddy/package-expert.py
-python3 Tests/workbuddy_expert.py dist/Domu-WorkBuddy-Expert-zh-CN-1.1.1.zip
-python3 Tests/workbuddy_starters.py dist/Domu-WorkBuddy-Expert-zh-CN-1.1.1.zip
+python3 Tests/workbuddy_expert.py dist/Domu-WorkBuddy-Expert-zh-CN-1.1.2.zip
+python3 Tests/workbuddy_starters.py dist/Domu-WorkBuddy-Expert-zh-CN-1.1.2.zip
 ```
 
 The builder uses the committed icon and shared document model. It writes the ZIP and SHA-256 file to `dist` without building the Mac app. See [verification](../docs/testing.md) for the optional live tests and environments tested.

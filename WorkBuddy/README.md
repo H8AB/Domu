@@ -1,16 +1,18 @@
 # 多木思维导图 · WorkBuddy
 
-[English](README.en.md) · [下载专家 ZIP 1.1.1](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.1.1/Domu-WorkBuddy-Expert-zh-CN-1.1.1.zip) · [校验值和版本说明](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.1.1) · [Mac 应用](https://github.com/H8AB/Domu/releases/tag/v1.3.0) · [可选的本地 MCP 配置](domu-mindmap/mcp.json)
+[English](README.en.md) · [下载专家 ZIP 1.1.2](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.1.2/Domu-WorkBuddy-Expert-zh-CN-1.1.2.zip) · [校验值和版本说明](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.1.2) · [Mac 应用](https://github.com/H8AB/Domu/releases/tag/v1.3.1) · [可选的本地 MCP 配置](domu-mindmap/mcp.json)
 
 ## 在 WorkBuddy 里试用
 
 [多木思维导图](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) 1.1.1 已于 2026 年 12 月 20 日在 WorkBuddy 公开上架。点击详情页的「在 WorkBuddy 打开」，或在专家市场搜索「多木思维导图」，核对花名「多木」和开发者 **H8AB**。
 
-### 1.1.1 的三种开场
+**1.1.2 正在等待 WorkBuddy 审核。** 可以随时换话题。比如刚聊到计划，接着说“介绍茶文化”，多木会围绕茶种、产区和品饮作图。说“如何准备茶文化分享”才会拆解准备步骤。要求突出第一步时，新文件会保存蓝底白字的样式。
+
+### 1.1.2 的三种开场
 
 - 和我一起做张思维导图吧，先问我想梳理什么。
 - 帮我把笔记整理成知识导图，突出重点和它们之间的联系。
-- 帮我把目标拆成几个步骤，画成思维导图，标出第一步。
+- 我想从一个想法出发，看看能画出什么，也想知道可以从哪里开始。
 
 也可以直接给出主题，例如「我想组织一次社区读书会，帮我画出三种不同的活动方案」。有了具体材料就可以直接整理，无需下载 ZIP 或连接 Mac。
 
@@ -43,12 +45,12 @@ node skills/domu-mindmap/scripts/domu.cjs tasks.json
 
 ## 可选的实时 MCP
 
-1. 把 [Mac 版多木](https://github.com/H8AB/Domu/releases/tag/v1.3.0) 拖到“应用程序”，需要 macOS 14 或更高版本。应用未经 Apple 公证，请核对下载来源和校验值。
+1. 把 [Mac 版多木](https://github.com/H8AB/Domu/releases/tag/v1.3.1) 拖到“应用程序”，需要 macOS 14 或更高版本。应用未经 Apple 公证，请核对下载来源和校验值。
 2. 在多木的“帮助 → 生成 MCP 配置”中选择 WorkBuddy 和“仅当前窗口”。把生成的内容手动合并到客户端。只配置一次 `domu-mindmap`。标准安装路径为 `/Applications/Domu.app/Contents/MacOS/domu-mcp`，参数为 `--lang zh --window-only`。
 3. 在多木打开目标导图，点击工具栏 MCP，选择“只提建议”或“允许直接编辑”。只能连接一个未加密窗口。开启期间同一用户下的其他本地进程也可能读取窗口。客户端和模型可能传输内容。
 4. 窗口工具支持选区、读取、搜索、检查、提案、查询采纳状态、定位与编辑。用 ⌘Z 撤销、⌘S 保存，用完点击 MCP 断开。更多选项见 [MCP 指南](../MCP/README.zh-CN.md)。
 
-[独立连接器 1.0.0](https://github.com/H8AB/Domu/releases/download/v1.3.0/Domu-WorkBuddy-zh-CN-1.0.0.zip) 仍是独立的 Mac 配置和技能。专家包 1.1.0 已移除 1.0.0 所需的内置 .mcp.json。不要同时启用两个同名服务。
+[独立连接器 1.0.0](https://github.com/H8AB/Domu/releases/download/v1.3.1/Domu-WorkBuddy-zh-CN-1.0.0.zip) 仍是独立的 Mac 配置和技能。专家包 1.1.0 已移除 1.0.0 所需的内置 .mcp.json。不要同时启用两个同名服务。
 
 ## 从源码构建及验收
 
@@ -56,15 +58,15 @@ node skills/domu-mindmap/scripts/domu.cjs tasks.json
 
 ```sh
 python3 WorkBuddy/package-expert.py
-python3 Tests/workbuddy_expert.py dist/Domu-WorkBuddy-Expert-zh-CN-1.1.1.zip
-python3 Tests/workbuddy_starters.py dist/Domu-WorkBuddy-Expert-zh-CN-1.1.1.zip
+python3 Tests/workbuddy_expert.py dist/Domu-WorkBuddy-Expert-zh-CN-1.1.2.zip
+python3 Tests/workbuddy_starters.py dist/Domu-WorkBuddy-Expert-zh-CN-1.1.2.zip
 ```
 
 可选的 Mac 实时接入测试还需要本机开发工具及已有的客户端。
 
 ```sh
 ./build.sh --standalone
-python3 -B Tests/workbuddy_e2e.py "$PWD/work/Domu.app" dist/Domu-WorkBuddy-Expert-zh-CN-1.1.1.zip --client
+python3 -B Tests/workbuddy_e2e.py "$PWD/work/Domu.app" dist/Domu-WorkBuddy-Expert-zh-CN-1.1.2.zip --client
 ```
 
 两项离线测试读取专家包并运行解压出的脚本，无需打开多木。实时测试使用独立的窗口配置与原生应用。省略 `--client` 可跳过 WorkBuddy 随附 CLI 的连接检查。实际调用八个窗口工具的是独立协议客户端。详细记录见[测试说明](../docs/testing.md)。

@@ -1,5 +1,9 @@
 'use strict'
 let verified=null,exportReady=null
+// Keep literal radicals distinct from ordinary Han words during PDF extraction.
+function printCharacters(){
+ return [...new Set($('print').textContent)].join('')
+}
 async function exportFile(ext,id=focusId,rect=null){
  try{
    finish()
@@ -13,7 +17,7 @@ async function exportFile(ext,id=focusId,rect=null){
      $('print').style.width=w+'px';$('print').style.height=h+'px'
      await document.fonts.ready
      await new Promise(done=>setTimeout(done,90))
-     post('render',ext,{w,h});return
+     post('render',ext,{w,h,labels:printCharacters()});return
    }
    let raw=Formats.write(H.data,s,ext)
    post('export',Formats.base64(raw),{ext:ext==='tasks'?'xlsx':ext,name:ext==='tasks'?lastTitle+L('-任务'):lastTitle})

@@ -1,4 +1,4 @@
-# Domu 1.3.0 · Verification / 发布验收
+# Domu 1.3.1 · Verification / 发布验收
 
 [English guide](../README.md) · [中文说明](../README.zh-CN.md)
 
@@ -15,19 +15,19 @@ The second command includes the first suite. The release run used macOS 26.6.2 o
 
 第二条命令已包含第一套测试。需系统已有中英文句向量模型。表格用标准库验证，若已有 openpyxl 则额外交叉检查。Codex 测试需要现有 CLI 支持 `app-server` 的 `mcpServer/tool/call`。详细日志保存到 `work/tests.log`。
 
-## 2026-12-16 · Test results / 实测结果
+## 2026-12-20 · Test results / 实测结果
 
 | Suite / 范围 | Passed / 通过 | Examples / 检查内容 |
 | --- | ---: | --- |
-| Node model and configurations / 模型与配置 | 21 | Random tree edits, 380 mixed-layout trees, cycles, JSON launchers and translation coverage |
+| Node model and configurations / 模型与配置 | 23 | Random tree edits, 380 mixed-layout trees, cycles, JSON launchers and translation coverage |
 | Chinese editor / 中文编辑器 | 130 | Keyboard and IME composition events, selection, drag, formatting, undo, views, all layouts, imports, exports, drafts, merging, offline semantic features and proposals |
 | English editor / 英文编辑器 | 28 | Templates, task view, creation, deletion, sheets, save/reopen, Xmind, older Chinese files, proposal preview, config dialog |
 | Live MCP / 窗口 | 35 | Real SVG changes, undo, stale writes, window isolation, busy editor, opt-in, partial approval, bilingual access |
 | File MCP and protocol / 文件及协议 | 37 | Stdio lifecycle, restart, rollback, file boundaries, revisions, hard links and exchanges with the app |
-| Native storage and graphics / 原生存储与图形 | 15 | Encryption, wrong passwords, corruption, replacement, raster decoding and PDF text and pagination |
+| Native storage and graphics / 原生存储与图形 | 18 | Encryption, wrong passwords, corruption, replacement, raster decoding and PDF text and pagination |
 | Export structure / 文件结构 | 23 | Archive integrity, internal references, XLSX cells, attachments, DOCX text, Xmind IDs and metadata |
 | Codex app-server / 客户端直调 | 14 | Generated TOML in an isolated temporary home. All 13 tools called through Codex without a model turn |
-| **Total / 合计** | **303** | **289** in the base suite plus **14** Codex checks |
+| **Total / 合计** | **308** | **294** in the base suite plus **14** Codex checks |
 
 Counts combine test cases and explicit checkpoints. The first MCP pass prepares fixtures and is not counted again. The Codex test starts a local, ephemeral client thread without a model conversation. Client JSON snippets are parsed and their commands invoked. Claude Desktop, Cursor and VS Code themselves have not been exercised. The suite does not verify third-party AI output quality, physical printing, full Office fidelity, every historical Xmind archive, power loss, Intel Macs, Gatekeeper distribution or notarization.
 
@@ -47,9 +47,9 @@ DOMU_TEST_APP="$app" ./test.sh --codex
 /usr/bin/python3 -B Tests/workbuddy_e2e.py "$app" dist/Domu-WorkBuddy-zh-CN-1.0.0.zip --client
 ```
 
-The 303 checks above also run against the app copy and its native MCP executable. Seven additional checkpoints cover the WorkBuddy ZIP, the relocated command, two connection checks with the CLI bundled in WorkBuddy 5.12.3, restricted discovery and access, partial review, and all eight window tools. The last three use a separate protocol client. Omit `--client` to skip the two checks requiring WorkBuddy. No marketplace review or hosted AI conversation is part of this test.
+The 308 checks above also run against the app copy and its native MCP executable. Seven additional checkpoints cover the WorkBuddy ZIP, the relocated command, two connection checks with the CLI bundled in WorkBuddy 5.12.3, restricted discovery and access, partial review, and all eight window tools. The last three use a separate protocol client. Omit `--client` to skip the two checks requiring WorkBuddy. No marketplace review or hosted AI conversation is part of this test.
 
-安装版复用上述 303 项检查，另外验证 7 项连接器行为。WorkBuddy 5.12.3 随附的命令行客户端在临时目录执行 `mcp list` 和 `mcp get`。独立协议客户端调用全部 8 个窗口工具，验证未授权拒绝、建议审核、实时编辑、撤销和断开。省略 `--client` 可跳过需要 WorkBuddy 的两项检查。没有使用在线模型或市场账号。Intel 架构仅在 Rosetta 下运行英文自检与配置生成，未在 Intel 实机验证。
+安装版复用上述 308 项检查，另外验证 7 项连接器行为。WorkBuddy 5.12.3 随附的命令行客户端在临时目录执行 `mcp list` 和 `mcp get`。独立协议客户端调用全部 8 个窗口工具，验证未授权拒绝、建议审核、实时编辑、撤销和断开。省略 `--client` 可跳过需要 WorkBuddy 的两项检查。没有使用在线模型或市场账号。Intel 架构仅在 Rosetta 下运行英文自检与配置生成，未在 Intel 实机验证。
 
 ## WorkBuddy expert 1.1.0 / 中文专家补充验收
 
@@ -70,3 +70,9 @@ The [offline build](../WorkBuddy/README.en.md) uses `Branding/Domu-512.png` and 
 The [starter checks](../Tests/workbuddy_starters.py) verify the bilingual defaults, descriptions and tags, then create and reopen three editable maps from sample outlines covering brainstorming, learning and planning. The 24 offline checks, two file examples and seven optional live checks also passed on macOS. These checks do not exercise a hosted model or the marketplace chat UI.
 
 [新增的 6 项检查](../Tests/workbuddy_starters.py)核对中英文开场语、简介、标签和版本，并用社区读书会、植物笔记、摄影展三个样例生成可编辑导图，重新读取后核对层级。macOS 上另通过 24 项离线检查、两个文件示例和 7 项可选实时接入检查。未在 Windows 或 Linux 实机验证，也未测试市场客户端内的实际 AI 对话。
+
+## Domu 1.3.1 and WorkBuddy 1.1.2
+
+The app tests above include two line wrapping cases and three PDFKit checks for unmodified Chinese text extracted from single and multi-page exports. The [expert tests](../Tests/workbuddy_starters.py) run the actual packaged script on 24 turns including a switch from planning to a subject overview, explicit negations, follow-ups and mixed requests. They also check that a writing workflow cannot silently replace an overview in the sample, and that saved styles, target sheet and read-back receipt agree. The agent receives the full conversation. The offline hint is advisory and cannot predict hosted model behavior.
+
+上表包含新增的两项换行检查和三项 PDF 中文提取检查。用 PDFKit 直接读单页和多页文字，不做偏旁替换或兼容归一化。专家包另测 24 组本轮意图，涵盖换题、否定、指代和同时要内容与计划。验证写作步骤错配、指定画布、首步高亮、自定义颜色、回读和异常输入。测试使用本机脚本及已安装的 WorkBuddy 命令行接入，线上模型仍可能有不同表现。运行方法见[WorkBuddy 指南](../WorkBuddy/README.md)。

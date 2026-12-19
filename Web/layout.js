@@ -6,17 +6,53 @@ const Diagram=(()=>{
   const col=(v,d)=>/^#[0-9a-f]{6}$/i.test(v)?v:d
   const limit=(n,l,h)=>Math.min(h,Math.max(l,n))
   const ctx=typeof document==='undefined'?null:document.createElement('canvas').getContext('2d')
+  const graphemes=typeof Intl.Segmenter==='function'?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null
+  const closing=/^[，。、！？：；）》】〕〉」』”’…％,.!?:;%)\]}]/u
+  const opening=/^[（《【〔〈「『“‘(\[{]/u
+  const word=/^[\p{Script=Latin}\d_]/u
   function wrap(text,font,size,max){
     if(ctx)ctx.font=font
     const lines=[];let w=0
     for(const para of text.split('\n')){
-      let t='',len=0
-      for(const c of para){
-        const width=ctx?ctx.measureText(c).width:(c.charCodeAt(0)>255?size:size*.6)
-        if(len+width>max&&t){lines.push(t);w=Math.max(w,len);len=0;t=''}
-        t+=c;len+=width
+      if(!para){lines.push('');continue}
+      // Keep emoji and combining characters intact. Offsets for styled runs are
+      // reconstructed by render.js, so no whitespace may be trimmed or inserted.
+      const units=graphemes?Array.from(graphemes.segment(para),x=>x.segment):Array.from(para)
+      const width=[0],n=units.length
+      for(const c of units)width.push(width.at(-1)+(ctx?ctx.measureText(c).width:(c.charCodeAt(0)>255?size:size*.6)))
+      let i=0
+      while(i<n){
+        let end=i+1
+        while(end<n && width[end+1]-width[i]<=max)end++
+        if(end<n){
+          // Back up to a natural boundary. Give a very short last line a few
+          // more characters without forcing an extra line or splitting a word.
+          const valid=j=>!opening.test(units[j-1])&&!closing.test(units[j])&&!/^\s/u.test(units[j])
+          const whole=j=>!word.test(units[j-1])||!word.test(units[j])
+          let cut=0,fallback=0
+          const tail=width[n]-width[end],short=tail<Math.min(3*size,max*.26)
+          for(let j=end;j>i;j--){
+            if(!valid(j))continue
+            if(!fallback)fallback=j
+            if(!whole(j))continue
+            if(!cut)cut=j
+            if(!short||width[n]-width[j]>max)break
+            if(width[j]-width[i]<max*.45)break
+            cut=j
+            if(width[n]-width[j]>=Math.min(4*size,max*.38))break
+          }
+          end=cut||fallback||end
+          // A short parenthetical phrase reads better as a unit on the last line.
+          if (width[n]-width[end]<=max) {
+            for(let j=end-1;j>i && width[j]-width[i]>=max*.45;j--){
+              if(width[n]-width[j]>max || closing.test(units[j]))break
+              if(opening.test(units[j]) && valid(j)){end=j;break}
+            }
+          }
+        }
+        lines.push(units.slice(i,end).join(''))
+        w=Math.max(w,width[end]-width[i]);i=end
       }
-      lines.push(t);w=Math.max(w,len)
     }
     return {lines,w:Math.ceil(w)}
   }

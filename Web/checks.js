@@ -48,6 +48,8 @@ async function runChecks(fixture){
     s.root.children.forEach((n,i)=>n.title=['目标与受众','渠道安排','复盘指标','人员分工','发布前检查'][i])
     s.root.children[0].children.push(B.node('内容审核',{label:'重点'}))
     s.relations.push({from:s.root.children[0].id,to:s.root.children[1].id,title:'确定渠道'})
+    s.root.label='滨海风光与市民文化'
+    H.data.sheets[1].root.label='长门食鸟与一只马'
     H.data.sheets[1].layout='time'
    })
    for(const l of Object.keys(B.structures)){

@@ -29,7 +29,9 @@ struct Verify {
     for (name,pages) in [("sample.pdf",1),("all.pdf",2)]{
       let document=PDFDocument(data:try read(name))!
       try check(document.pageCount==pages,"\(name) 页数为 \(pages)")
-      let text=(document.string ?? "").precomposedStringWithCompatibilityMapping.replacingOccurrences(of:" ",with:"").replacingOccurrences(of:"\n",with:"")
+      let text=(document.string ?? "").filter { !$0.isWhitespace }
+      try check(text.contains("滨海风光与市民文化"),"直接复制汉字，不需要兼容归一化")
+      if pages==2 {try check(text.contains("长门食鸟与一只马"),"第二页汉字保留原始编码")}
       try check(text.contains("产品发布计划")&&text.contains("核实数量")&&text.contains("确定渠道"),"\(name) 可提取中文标题、叶子与联系说明")
       try check(!text.contains("sample") && !text.contains("未命名") && !text.contains("主题:") && !text.contains("100%"),"\(name) 无编辑控件文字")
       if pages==2{let last = (document.page(at:1)?.string ?? "").precomposedStringWithCompatibilityMapping; try check(last.contains("中心主题") && !last.contains("复盘"),"第二页独立内容")}
