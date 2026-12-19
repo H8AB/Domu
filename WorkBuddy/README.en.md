@@ -4,7 +4,7 @@
 
 ## Try the expert in WorkBuddy
 
-[Domu Mind Maps (多木思维导图)](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) 1.1.0 is live in WorkBuddy. Version 1.1.1 was submitted for marketplace review on December 19, 2026. The same ZIP is available on GitHub. Select **在 WorkBuddy 打开** or search for **多木思维导图** by **H8AB**.
+[Domu Mind Maps (多木思维导图)](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) 1.1.1 went live in WorkBuddy on December 20, 2026. Select **在 WorkBuddy 打开** or search for **多木思维导图** by **H8AB**.
 
 ### Conversation starters in 1.1.1
 

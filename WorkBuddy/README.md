@@ -4,7 +4,7 @@
 
 ## 在 WorkBuddy 里试用
 
-[多木思维导图](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) 的 1.1.0 版已上架。1.1.1 于 2026 年 12 月 19 日提交 WorkBuddy 审核，GitHub 提供同版 ZIP。点击详情页的「在 WorkBuddy 打开」，或在专家市场搜索「多木思维导图」，核对花名「多木」和开发者 **H8AB**。
+[多木思维导图](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) 1.1.1 已于 2026 年 12 月 20 日在 WorkBuddy 公开上架。点击详情页的「在 WorkBuddy 打开」，或在专家市场搜索「多木思维导图」，核对花名「多木」和开发者 **H8AB**。
 
 ### 1.1.1 的三种开场
 

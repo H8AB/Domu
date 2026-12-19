@@ -24,7 +24,7 @@
 
 [多木思维导图专家](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.1.1)能帮你把想法和笔记整理成可编辑的思维导图。你可以给出一个主题探索不同方向，粘贴笔记梳理知识，或把目标拆成具体步骤。
 
-**市场进度**　WorkBuddy 已于 2026 年 12 月 18 日上架 1.1.0。新版 1.1.1 已在 GitHub 提供下载，正在接受 WorkBuddy 审核。可在专家市场搜索「多木思维导图」，选择开发者 **H8AB**，直接开始对话，无需下载 ZIP。
+**[多木思维导图 1.1.1](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) 已于 2026 年 12 月 20 日在 WorkBuddy 公开上架。** 可在专家市场搜索「多木思维导图」，选择开发者 **H8AB**，直接开始对话，无需下载 ZIP。
 
 **整理导图文件**　已有 Node.js 18 或更高版本时，随包脚本还可跨画布查找主题、核对任务，并把选中的建议应用到新副本。可以先用[两个示例](WorkBuddy/README.md)体验文件功能，无需 Mac 应用或账号。
 
