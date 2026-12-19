@@ -4,9 +4,9 @@
 
 ## Try the expert in WorkBuddy
 
-[Domu Mind Maps (多木思维导图)](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) 1.1.1 went live in WorkBuddy on December 20, 2026. Select **在 WorkBuddy 打开** or search for **多木思维导图** by **H8AB**.
+[Domu Mind Maps (多木思维导图)](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) 1.1.2 went live in WorkBuddy on December 20, 2026 and is free to use. Select **在 WorkBuddy 打开** or search for **多木思维导图** by **H8AB**.
 
-**Version 1.1.2 is awaiting WorkBuddy review.** You can change direction after a starter. Ask for an overview of tea culture to map varieties, regions and tasting. Ask how to prepare a talk to get a plan. Request a first-step highlight to save it in blue with white text in the editable file.
+You can change direction after a starter. Ask for an overview of tea culture to map varieties, regions and tasting. Ask how to prepare a talk to get a plan. Request a first-step highlight to save it in blue with white text in the editable file.
 
 ### Conversation starters in 1.1.2
 

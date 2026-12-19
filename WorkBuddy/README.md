@@ -4,9 +4,9 @@
 
 ## 在 WorkBuddy 里试用
 
-[多木思维导图](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) 1.1.1 已于 2026 年 12 月 20 日在 WorkBuddy 公开上架。点击详情页的「在 WorkBuddy 打开」，或在专家市场搜索「多木思维导图」，核对花名「多木」和开发者 **H8AB**。
+[多木思维导图](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) 1.1.2 已于 2026 年 12 月 20 日在 WorkBuddy 免费公开上架。点击详情页的「在 WorkBuddy 打开」，或在专家市场搜索「多木思维导图」，核对花名「多木」和开发者 **H8AB**。
 
-**1.1.2 正在等待 WorkBuddy 审核。** 可以随时换话题。比如刚聊到计划，接着说“介绍茶文化”，多木会围绕茶种、产区和品饮作图。说“如何准备茶文化分享”才会拆解准备步骤。要求突出第一步时，新文件会保存蓝底白字的样式。
+可以随时换话题。比如刚聊到计划，接着说“介绍茶文化”，多木会围绕茶种、产区和品饮作图。说“如何准备茶文化分享”才会拆解准备步骤。要求突出第一步时，新文件会保存蓝底白字的样式。
 
 ### 1.1.2 的三种开场
 

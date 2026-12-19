@@ -24,9 +24,9 @@ Select **Help → Create MCP Configuration** for WorkBuddy, Codex and other clie
 
 The [Chinese WorkBuddy expert](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.1.2) turns ideas, notes and goals into editable mind maps. Start with a topic, paste your notes or ask for the first steps toward a goal.
 
-**[Open Domu 1.1.1 in WorkBuddy](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf)** · Published on December 20, 2026. Search for **多木思维导图** by **H8AB**. You can start a conversation without downloading the ZIP.
+**[Open Domu 1.1.2 in WorkBuddy](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf)** · Free in the marketplace since December 20, 2026. Search for **多木思维导图** by **H8AB**. You can start a conversation without downloading the ZIP.
 
-**Version 1.1.2 is awaiting WorkBuddy review.** You can change direction after a starter. Ask for an overview of tea culture to map varieties, regions and tasting. Ask how to prepare a talk to get a plan. Request a first-step highlight to save it in blue with white text in the editable file.
+You can change direction after a starter. Ask for an overview of tea culture to map varieties, regions and tasting. Ask how to prepare a talk to get a plan. Request a first-step highlight to save it in blue with white text in the editable file.
 
 With Node.js 18+, the file helper can search topics across sheets, check tasks and apply selected suggestions to a **new copy**. [Try the examples](WorkBuddy/README.en.md) without an account, Mac or connected window.
 
