@@ -1,16 +1,22 @@
 # Domu Mind Maps for WorkBuddy
 
-[简体中文](README.md) · [Expert ZIP 1.1.0](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.1.0/Domu-WorkBuddy-Expert-zh-CN-1.1.0.zip) · [Checksums and release notes](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.1.0) · [Domu for Mac](https://github.com/H8AB/Domu/releases/tag/v1.3.0)
+[简体中文](README.md) · [Expert ZIP 1.1.1](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.1.1/Domu-WorkBuddy-Expert-zh-CN-1.1.1.zip) · [Checksums and release notes](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.1.1) · [Domu for Mac](https://github.com/H8AB/Domu/releases/tag/v1.3.0)
 
 ## Try the expert in WorkBuddy
 
-[Domu Mind Maps (多木思维导图)](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) 1.1.0 was published in the WorkBuddy marketplace on December 18, 2026. Select **在 WorkBuddy 打开** on the listing, or search for **多木思维导图** in WorkBuddy and look for **H8AB**. The expert uses Chinese instructions. Try this example without downloading the ZIP or connecting a Mac.
+[Domu Mind Maps (多木思维导图)](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) 1.1.0 is live in WorkBuddy. Version 1.1.1 was submitted for marketplace review on December 19, 2026. The same ZIP is available on GitHub. Select **在 WorkBuddy 打开** or search for **多木思维导图** by **H8AB**.
 
-> Turn these meeting notes into a Markdown mind map with branches for tasks and open questions. Lin will prepare the demo. The rehearsal is on Friday. The venue is undecided. Keep the timing as written without guessing a calendar date.
+### Conversation starters in 1.1.1
+
+- Help me make a mind map. Start by asking what I want to explore.
+- Turn my notes into a mind map showing the key ideas and how they connect.
+- Map out the steps toward my goal and highlight where to start.
+
+You can also share a specific topic, such as “I want to start a neighborhood book club. Map out three ways to run our first meeting.” You can chat without downloading the ZIP or connecting a Mac.
 
 | Goal | What you need | Result |
 | --- | --- | --- |
-| Turn notes into a plan | A conversation with the expert and your notes | A Markdown outline |
+| Brainstorm, organize notes or plan a project | A conversation with the expert and your notes | A Markdown outline |
 | Search sheets or review tasks | Expert ZIP, existing Node.js 18+ and a supplied map | A JSON report based on the file |
 | Review changes to a file | The same helper and your selection of suggested changes | A proposal followed by a separate `.branchmap` copy |
 | Work with the current window | Domu 1.3+ on macOS 14+ and an explicitly connected MCP client | Changes in the open window, with undo and manual save |
@@ -51,7 +57,8 @@ From the repository root, use an existing Python 3.9+ and Node.js 18+. On Window
 
 ```sh
 python3 WorkBuddy/package-expert.py
-python3 Tests/workbuddy_expert.py dist/Domu-WorkBuddy-Expert-zh-CN-1.1.0.zip
+python3 Tests/workbuddy_expert.py dist/Domu-WorkBuddy-Expert-zh-CN-1.1.1.zip
+python3 Tests/workbuddy_starters.py dist/Domu-WorkBuddy-Expert-zh-CN-1.1.1.zip
 ```
 
 The builder uses the committed icon and shared document model. It writes the ZIP and SHA-256 file to `dist` without building the Mac app. See [verification](../docs/testing.md) for the optional live tests and environments tested.

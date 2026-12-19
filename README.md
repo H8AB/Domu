@@ -6,7 +6,7 @@
 
 A bilingual mind map editor for macOS. Sketch a plan, turn meeting notes into tasks, and review proposed changes directly on the canvas. Your maps live in local files. The editor works offline without an account.
 
-[Download Mac app 1.3.0](https://github.com/H8AB/Domu/releases/download/v1.3.0/Domu-1.3.0-macOS-universal.dmg) · [Open in WorkBuddy](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) · [Expert ZIP 1.1.0](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.1.0/Domu-WorkBuddy-Expert-zh-CN-1.1.0.zip) · [WorkBuddy guide](WorkBuddy/README.en.md)
+[Download Mac app 1.3.0](https://github.com/H8AB/Domu/releases/download/v1.3.0/Domu-1.3.0-macOS-universal.dmg) · [Open in WorkBuddy](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) · [Expert ZIP 1.1.1](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.1.1/Domu-WorkBuddy-Expert-zh-CN-1.1.1.zip) · [WorkBuddy guide](WorkBuddy/README.en.md)
 
 ![Domu showing a weekend plan and three suggestions for review](docs/images/review-en.png)
 
@@ -22,9 +22,11 @@ Select **Help → Create MCP Configuration** for WorkBuddy, Codex and other clie
 
 ## WorkBuddy
 
-**多木思维导图** (Domu Mind Maps) 1.1.0 is live in the WorkBuddy marketplace. Use the link above or search for **多木思维导图** in WorkBuddy and choose the expert by **H8AB**. You can start with meeting notes without downloading the ZIP.
+The [Chinese WorkBuddy expert](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.1.1) turns ideas, notes and goals into editable mind maps. Start with a topic, paste your notes or ask for the first steps toward a goal.
 
-The [Chinese expert](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.1.0) can organize meeting notes into an outline. With Node.js 18+ its file helper can also find topics across sheets, check tasks and apply selected suggestions to a **new copy**. You can [try a sample](WorkBuddy/README.en.md) without an account, Mac or connected window.
+**Marketplace status** · WorkBuddy published 1.1.0 on December 18, 2026. Version 1.1.1 is available on GitHub and under review in WorkBuddy. Search for **多木思维导图** by **H8AB**. You can start a conversation without downloading the ZIP.
+
+With Node.js 18+, the file helper can search topics across sheets, check tasks and apply selected suggestions to a **new copy**. [Try the examples](WorkBuddy/README.en.md) without an account, Mac or connected window.
 
 To change an **open map**, use the Mac app's MCP configuration for WorkBuddy. Enable MCP on the target window and choose **Suggestions only** to review each change first. The expert ZIP and the optional [Mac connector](WorkBuddy/domu-mindmap/mcp.json) serve different purposes. [See the setup guide](WorkBuddy/README.en.md).
 

@@ -1,12 +1,18 @@
 # 多木思维导图 · WorkBuddy
 
-[English](README.en.md) · [下载专家 ZIP 1.1.0](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.1.0/Domu-WorkBuddy-Expert-zh-CN-1.1.0.zip) · [校验值和版本说明](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.1.0) · [Mac 应用](https://github.com/H8AB/Domu/releases/tag/v1.3.0) · [可选的本地 MCP 配置](domu-mindmap/mcp.json)
+[English](README.en.md) · [下载专家 ZIP 1.1.1](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.1.1/Domu-WorkBuddy-Expert-zh-CN-1.1.1.zip) · [校验值和版本说明](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.1.1) · [Mac 应用](https://github.com/H8AB/Domu/releases/tag/v1.3.0) · [可选的本地 MCP 配置](domu-mindmap/mcp.json)
 
 ## 在 WorkBuddy 里试用
 
-[多木思维导图](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) 1.1.0 已于 2026 年 12 月 18 日公开上架。点击详情页的「在 WorkBuddy 打开」，或在专家市场搜索「多木思维导图」，核对花名「多木」和开发者 **H8AB**。把下面的示例发给多木即可试用，无需下载 ZIP 或连接 Mac。
+[多木思维导图](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) 的 1.1.0 版已上架。1.1.1 于 2026 年 12 月 19 日提交 WorkBuddy 审核，GitHub 提供同版 ZIP。点击详情页的「在 WorkBuddy 打开」，或在专家市场搜索「多木思维导图」，核对花名「多木」和开发者 **H8AB**。
 
-> 请把会议记录整理成可导入的 Markdown 导图，分为任务和待确认事项。小林负责准备演示，周五试讲，场地待定。请保留原文里的时间，不要推测具体日期。
+### 1.1.1 的三种开场
+
+- 和我一起做张思维导图吧，先问我想梳理什么。
+- 帮我把笔记整理成知识导图，突出重点和它们之间的联系。
+- 帮我把目标拆成几个步骤，画成思维导图，标出第一步。
+
+也可以直接给出主题，例如「我想组织一次社区读书会，帮我画出三种不同的活动方案」。有了具体材料就可以直接整理，无需下载 ZIP 或连接 Mac。
 
 ## 选择使用方式
 
@@ -50,17 +56,18 @@ node skills/domu-mindmap/scripts/domu.cjs tasks.json
 
 ```sh
 python3 WorkBuddy/package-expert.py
-python3 Tests/workbuddy_expert.py dist/Domu-WorkBuddy-Expert-zh-CN-1.1.0.zip
+python3 Tests/workbuddy_expert.py dist/Domu-WorkBuddy-Expert-zh-CN-1.1.1.zip
+python3 Tests/workbuddy_starters.py dist/Domu-WorkBuddy-Expert-zh-CN-1.1.1.zip
 ```
 
 可选的 Mac 实时接入测试还需要本机开发工具及已有的客户端。
 
 ```sh
 ./build.sh --standalone
-python3 -B Tests/workbuddy_e2e.py "$PWD/work/Domu.app" dist/Domu-WorkBuddy-Expert-zh-CN-1.1.0.zip --client
+python3 -B Tests/workbuddy_e2e.py "$PWD/work/Domu.app" dist/Domu-WorkBuddy-Expert-zh-CN-1.1.1.zip --client
 ```
 
-首套测试只运行解压出的技能，无需打开多木。第二套测试使用独立的窗口配置与原生应用。省略 `--client` 可跳过 WorkBuddy 随附 CLI 的连接检查。实际调用八个窗口工具的是独立协议客户端。详细记录见[测试说明](../docs/testing.md)。
+两项离线测试读取专家包并运行解压出的脚本，无需打开多木。实时测试使用独立的窗口配置与原生应用。省略 `--client` 可跳过 WorkBuddy 随附 CLI 的连接检查。实际调用八个窗口工具的是独立协议客户端。详细记录见[测试说明](../docs/testing.md)。
 
 ## 处理自己的文件
 

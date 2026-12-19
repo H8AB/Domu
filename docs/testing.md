@@ -64,3 +64,9 @@ The 1.1.0 ZIP removes the automatic dependency on a macOS-only stdio server. The
 The [offline build](../WorkBuddy/README.en.md) uses `Branding/Domu-512.png` and the shared JavaScript model. It needs Python 3.9+ to package the ZIP and Node.js 18+ to run the file tests. The 24 checks above are followed by two examples that exercise the published search and task request files. Only the optional live tests need a Mac app. The clean checkout was tested on macOS, without a prior app build.
 
 [独立构建](../WorkBuddy/README.md)使用仓库内的图标与共用模型，无需预先编译 App。除 24 项离线检查外，还会执行两个快速上手示例，核对跨画布检索的主题 ID 和三条任务的分类。仅在 macOS 实测，尚未在 Windows 或 Linux 实机验证。
+
+## WorkBuddy 1.1.1
+
+The [starter checks](../Tests/workbuddy_starters.py) verify the bilingual defaults, descriptions and tags, then create and reopen three editable maps from sample outlines covering brainstorming, learning and planning. The 24 offline checks, two file examples and seven optional live checks also passed on macOS. These checks do not exercise a hosted model or the marketplace chat UI.
+
+[新增的 6 项检查](../Tests/workbuddy_starters.py)核对中英文开场语、简介、标签和版本，并用社区读书会、植物笔记、摄影展三个样例生成可编辑导图，重新读取后核对层级。macOS 上另通过 24 项离线检查、两个文件示例和 7 项可选实时接入检查。未在 Windows 或 Linux 实机验证，也未测试市场客户端内的实际 AI 对话。
