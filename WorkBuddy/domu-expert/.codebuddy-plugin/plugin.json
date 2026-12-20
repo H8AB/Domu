@@ -1,6 +1,6 @@
 {
   "name": "domu-mindmap-expert",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "description": "Brainstorm ideas, organize notes and plan projects with editable mind maps. Search across sheets, review tasks and suggest changes.",
   "author": {
     "name": "H8AB",
@@ -36,8 +36,8 @@
     "en": "Domu Mind Maps"
   },
   "displayDescription": {
-    "zh": "把零散的想法和笔记变成可编辑的思维导图。和多木一起拓展思路、梳理知识，把目标拆成行动计划。",
-    "en": "Turn scattered ideas and notes into editable mind maps. Explore new directions, connect concepts and turn goals into action plans with Domu."
+    "zh": "把想法、笔记和目标画成思维导图。多木会按内容选择布局，生成的导图可直接用浏览器打开和编辑。",
+    "en": "Map ideas, notes and plans with layouts matched to your content. Open and edit the result in your browser, even offline."
   },
   "avatar": "avatars/domu.png",
   "categoryId": "04-DataAI",
@@ -62,8 +62,8 @@
       "en": "Help me make a mind map. Start by asking what I want to explore."
     },
     {
-      "zh": "帮我把笔记整理成知识导图，突出重点和它们之间的联系。",
-      "en": "Turn my notes into a mind map showing the key ideas and how they connect."
+      "zh": "我会把笔记贴在这里，请先等我发来内容，再帮我画出重点和联系。",
+      "en": "Wait for me to paste my notes here, then map the key ideas and connections."
     },
     {
       "zh": "我想从一个想法出发，看看能画出什么，也想知道可以从哪里开始。",

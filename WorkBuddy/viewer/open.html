@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>多木思维导图 · Domu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#182742;font:14px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+button,select,input{font:inherit;color:inherit;background:white;border:1px solid #dce3ed;border-radius:9px;padding:7px 11px;cursor:pointer;min-height:36px}
+button:disabled{opacity:.35;cursor:default}button:hover:enabled,select:hover{background:#ecf3ff;color:#205abd}button:focus-visible,select:focus-visible,input:focus{outline:2px solid #4881ea}
+.primary{background:#245bd2;color:white;border-color:#245bd2}.primary:hover:enabled{background:#1748ad;color:white}
+#editor{height:100vh;height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto}
+[hidden]{display:none!important}header,nav,footer,.row{display:flex;align-items:center;gap:7px;white-space:nowrap}
+header,nav,footer{padding:11px 18px;border-bottom:1px solid #e7ebf1;overflow-x:auto}
+header b{font-size:18px;letter-spacing:1px}header small{color:#63809b;margin:0 auto 0 5px}
+nav{background:#f8faff;padding-block:7px}nav button,footer button{background:transparent;border-color:transparent}
+nav i{height:20px;border-right:1px solid #ced8e5;margin-inline:5px}#layout{margin-left:auto}
+main{position:relative;overflow:hidden;touch-action:none;user-select:none;cursor:grab}
+main:active{cursor:grabbing}main svg{position:absolute;top:0;left:0;transform-origin:0 0;overflow:visible}
+[data-node]{cursor:pointer}[data-node] text{pointer-events:none}[data-node] rect{pointer-events:all}
+[data-node].selected>:first-child{stroke:#2878ee;stroke-width:2.5;stroke-dasharray:5 3}
+footer{border-top:1px solid #e7ebf1;gap:5px}footer select{max-width:29vw}#count{color:#536987;margin-right:auto}
+#status{background:#f5f8fd;padding:7px 18px;font-size:13px;color:#486180;white-space:pre-wrap;overflow:auto;max-height:17vh}
+dialog{border:1px solid #dbe2ed;border-radius:18px;padding:22px;width:min(440px,93vw);box-shadow:0 16px 60px #12284b22}
+dialog::backdrop{background:#1c2b4530}dialog input{width:100%;cursor:text;margin:14px 0}.row{justify-content:flex-end}
+article{max-width:900px;margin:36px auto;padding:0 24px;overflow-wrap:anywhere}article li{margin-block:5px}article ul{padding-left:20px}
+@media(max-width:700px){header small,header b,#count{display:none}header,footer,nav{padding:7px;gap:3px}button,select{font-size:13px;padding:6px 8px}header svg{margin-right:auto}}
+@media print{header,nav,footer,#status{display:none}#editor{display:block;height:auto}main{overflow:visible}main svg{position:static;transform:none!important;width:100%;height:auto;max-height:94vh} [data-node].selected>:first-child{stroke:none}}
+</style>
+</head>
+<body>
+<article id="fallback"><h1>多木思维导图</h1>__OUTLINE__</article>
+<section id="editor" hidden>
+<header>
+<svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><g fill="none" stroke-width="3" stroke-linecap="round"><path stroke="#20b7a6" d="M18 28 6 16V9"/><path stroke="#ff9d22" d="M18 28V5"/><path stroke="#f86482" d="m18 24 11-10V9"/><path stroke="#507af0" d="m7 24 11 5 12-6"/></g><circle fill="#203565" cx="18" cy="29" r="5"/></svg>
+<b>多木</b><small>离线编辑 · 文件保存在你的设备上</small>
+<button id="open">打开导图</button><input type="file" accept=".branchmap" id="file" hidden>
+<button id="native" title="保存为多木文档">导出 .branchmap</button><button class="primary" id="save">另存为 HTML</button>
+</header>
+<nav aria-label="编辑">
+<button id="child">＋ 子主题</button><button id="peer">＋ 同级</button><button id="rename">改名</button><button id="fold">折叠</button><button id="remove">删除</button>
+<i></i><button id="undo">撤销</button><button id="redo">重做</button>
+<select id="layout" aria-label="布局"></select><button id="numbers">编号</button>
+</nav>
+<main id="canvas" aria-label="导图画布"></main>
+<footer><select id="sheet" aria-label="画布"></select><span id="count"></span>
+<button id="less" aria-label="缩小">−</button><button id="fit" title="适合窗口">适合窗口</button><button id="more" aria-label="放大">＋</button>
+<button id="print">打印</button></footer>
+<div id="status" role="status"></div>
+</section>
+<dialog id="dialog"><strong id="prompt"></strong><input id="value" aria-label="主题名称"><div class="row"><button id="cancel">取消</button><button class="primary" id="ok">确定</button></div></dialog>
+<script type="application/json" id="book">__BOOK__</script>
+<script>__SCRIPT__</script>
+</body></html>

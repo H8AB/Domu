@@ -3,6 +3,7 @@
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto')
 if (!globalThis.crypto) globalThis.crypto = crypto.webcrypto
 const B = require('./model.js'), O = require('./operations.js'), F = require('./exchange.cjs')
+const {prepare}=require('./delivery.cjs'), viewer=require('./viewer.cjs')
 const limit = 24 * 1024 * 1024
 const hash = x => crypto.createHash('sha256').update(x).digest('hex')
 const fail = msg => { throw Error(msg) }
@@ -33,19 +34,59 @@ function load(name, suffix) {
     return raw
   } finally {fs.closeSync(fd)}
 }
-function writeNew(name,data,kind) {
-  requireOK(parts(name).length===1 && name.endsWith(kind),'请给出新文件名，后缀为 '+kind)
-  const bytes=Buffer.from(JSON.stringify(data))
-  requireOK(bytes.length<=limit,'输出超过 24 MiB。')
+function embedded(raw) {
+  const payload=text(raw).match(/<script type="application\/json" id="book">([^<]+)<\/script>/)
+  requireOK(payload,'浏览器文件缺少导图。')
+  return B.validate(JSON.parse(payload[1]))
+}
+function saveFiles(files) {
+  for(const f of files){
+    requireOK(parts(f.name).length===1 && f.name.endsWith(f.kind),'请给出新文件名，后缀为 '+f.kind)
+    f.output='output/'+f.name
+    f.bytes=Buffer.from(f.kind==='.html'?viewer(f.data):JSON.stringify(f.data))
+    requireOK(f.bytes.length<=limit,'输出超过 24 MiB。请缩小范围或只导出原生文件。')
+  }
   if(!fs.existsSync('output'))fs.mkdirSync('output',{mode:0o700})
   const s=fs.lstatSync('output')
   requireOK(s.isDirectory() && !s.isSymbolicLink(),'输出目录不能是链接。')
-  const output='output/'+name
-  fs.writeFileSync(output,bytes,{flag:'wx',mode:0o600})
-  const saved=load(output,/\.(?:branchmap|json)$/i)
-  requireOK(saved.equals(bytes),'校验不通过，请勿使用此文件。')
-  if(kind==='.branchmap') B.validate(json(saved))
-  return {output,sha256:hash(saved),verified:true}
+  // Reserve both names exclusively before writing. Never replace an existing file.
+  try{
+    for(const f of files){
+      f.fd=fs.openSync(f.output,'wx',0o600)
+      f.stat=fs.fstatSync(f.fd)
+    }
+    return files.map(f=>{
+      fs.writeFileSync(f.fd,f.bytes)
+      const saved=load(f.output,/\.(?:html|branchmap|json)$/i)
+      requireOK(saved.equals(f.bytes),'校验不通过，请勿使用此文件。')
+      if(f.kind==='.branchmap') B.validate(json(saved))
+      if(f.kind==='.html'){
+        requireOK(JSON.stringify(embedded(saved))===JSON.stringify(f.data),'浏览器文件与导图不一致。')
+      }
+      return {output:f.output,sha256:hash(saved),verified:true}
+    })
+  }catch(error){
+    for(const f of files)if(f.stat){
+      try{
+        const now=fs.lstatSync(f.output)
+        if(now.dev===f.stat.dev && now.ino===f.stat.ino)fs.unlinkSync(f.output)
+      }catch{}
+    }
+    throw error
+  }finally{for(const f of files)if(f.fd!=null)fs.closeSync(f.fd)}
+}
+function writeNew(name,data,kind){return saveFiles([{name,data,kind}])[0]}
+function deliver(a,data) {
+  requireOK(a.browser==null||typeof a.browser==='boolean','browser 只能是布尔值。')
+  if(typeof a.output==='string' && a.output.endsWith('.html')){
+    requireOK(a.browser!==false,'仅原生模式请指定 .branchmap 文件名。')
+    const browser=writeNew(a.output,data,'.html')
+    return {...browser,browser}
+  }
+  const files=[{name:a.output,data,kind:'.branchmap'}]
+  if(a.browser!==false)files.push({name:String(a.output).replace(/\.branchmap$/,'.html'),data,kind:'.html'})
+  const [native,browser]=saveFiles(files)
+  return {...native,browser}
 }
 function makePages(pages) {
   requireOK(Array.isArray(pages) && pages.length>0 && pages.length<=200,'需要非空的画布数组。')
@@ -195,7 +236,7 @@ function intent({latestRequest,previousIntent}) {
   const positive=request.split(/[，,。;；！!？?\n]|(?:改为|改成|而是|只要|直接|instead\b)/u)
     .map(x=>x.trim()).filter(x=>x && !/^(?:请)?(?:别|不要|不用|不必|无需|不需要|不是|不要再|先别|don['’]t|do not|no\b|skip\b)/u.test(x)).join(' ')
   const result=(intent,reason)=>({intent,reason,advisory:true,live:false})
-  if(/(?:当前|选中|选区|跨画布|这张图|图中|这份导图|\.branchmap|\.xmind|current (?:map|selection)|selected (?:topic|branch))/u.test(positive))
+  if(/(?:当前(?:导图|窗口|选区|画布)|选中|选区|跨画布|这张图|图中|这份导图|(?:搜索|查找|打开|读取|修改|编辑已有).{0,40}\.(?:branchmap|xmind)|current (?:map|selection)|selected (?:topic|branch))/u.test(positive))
     return result('map','按指定来源和权限操作')
   if(/(?:整理|提炼|归纳|总结|梳理|根据|按照|以下|下面).{0,16}(?:笔记|会议|记录|原文|材料|讲义)|^(?:会议纪要|笔记|原文)\s*:|(?:my|these|meeting) notes\b/u.test(positive))
     return result('notes','按所给资料组织')
@@ -233,21 +274,27 @@ function create(a,{data,s,meta}) {
     requireOK(children.length,'需要一个一级主题才能突出第一步。')
     Object.assign(children[0],{color:'#2164C4',fill:'#2164C4',ink:'#FFFFFF',bold:true,shape:'round'})
   }
+  const review=prepare(a,data,route,s)
   B.validate(data)
-  const saved=writeNew(a.output,data,'.branchmap')
+  const saved=deliver(a,data)
   let highlight
   if(a.highlightFirst){
-    const stored=O.sheetOf(json(load(saved.output,/\.branchmap$/)),s.id).root.children[0]
+    const content=saved.output.endsWith('.html')?embedded(load(saved.output,/\.html$/)):json(load(saved.output,/\.branchmap$/))
+    const stored=O.sheetOf(content,s.id).root.children[0]
     const {id,title,color,fill,ink,bold,shape}=stored
     highlight={sheetId:s.id,topicId:id,title,color,fill,ink,bold,shape}
   }
-  return {...meta,state:'created_copy',...saved,highlight,intent:route?.intent}
+  return {...meta,sheets:O.sheets(data),state:'created_copy',...saved,...review,highlight,intent:route?.intent}
 }
 
 async function run(a) {
   if(a.action==='intent')return intent(a)
   const ctx=await source(a),{data,s,node,meta}=ctx
   if(a.action==='create')return create(a,ctx)
+  if(a.action==='preview'){
+    requireOK(a.source && /\.(branchmap|xmind)$/i.test(a.source),'请指定一个导图文件。')
+    return {...meta,state:'created_preview',...writeNew(a.output,data,'.html')}
+  }
   if(a.action==='read') {
     const args={sheetId:s.id,depth:a.depth??4}
     if(a.topicId||meta.selection!=='root')args.topicId=node.id
@@ -260,7 +307,7 @@ async function run(a) {
       n.children?.forEach(strip)
     }
     strip(root);free?.forEach(strip)
-    return {...meta,path:[...B.ancestors(B.index(s),node.id).reverse(),node].map(n=>n.title),tree:root,free,clipped}
+    return {...meta,layout:s.layout,numbers:!!s.numbers,path:[...B.ancestors(B.index(s),node.id).reverse(),node].map(n=>n.title),tree:root,free,clipped}
   }
   if(a.action==='search')return {...meta,...search(data,a.query)}
   if(a.action==='review')return {...meta,...review(data,a.topicId || meta.selection==='snapshot' ? node : null,a.sheetId)}
@@ -281,7 +328,7 @@ async function run(a) {
     const copy=B.clone(data)
     const results=O.batch(copy,ops.filter((op,i)=>a.accepted.includes(i+1)),s.id)
     requireOK(JSON.stringify(copy)!==JSON.stringify(data),'未产生修改。')
-    return {...meta,state:'created_copy',proposalId:plan.proposalId,accepted:a.accepted,results,...writeNew(a.output,copy,'.branchmap')}
+    return {...meta,sheets:O.sheets(copy),state:'created_copy',proposalId:plan.proposalId,accepted:a.accepted,results,...deliver(a,copy)}
   }
   fail('未知操作。')
 }

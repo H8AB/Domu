@@ -1,6 +1,6 @@
 # 多木思维导图 · WorkBuddy
 
-[English](README.en.md) · [下载专家 ZIP 1.1.2](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.1.2/Domu-WorkBuddy-Expert-zh-CN-1.1.2.zip) · [校验值和版本说明](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.1.2) · [Mac 应用](https://github.com/H8AB/Domu/releases/tag/v1.3.1) · [可选的本地 MCP 配置](domu-mindmap/mcp.json)
+[English](README.en.md) · [下载免安装浏览器版](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.0/Domu-Open-zh-CN-1.2.0.html) · [下载专家 ZIP 1.2.0](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.0/Domu-WorkBuddy-Expert-zh-CN-1.2.0.zip) · [校验值和版本说明](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.2.0) · [Mac 应用](https://github.com/H8AB/Domu/releases/tag/v1.3.1) · [可选的本地 MCP 配置](domu-mindmap/mcp.json)
 
 ## 在 WorkBuddy 里试用
 
@@ -8,10 +8,22 @@
 
 可以随时换话题。比如刚聊到计划，接着说“介绍茶文化”，多木会围绕茶种、产区和品饮作图。说“如何准备茶文化分享”才会拆解准备步骤。要求突出第一步时，新文件会保存蓝底白字的样式。
 
-### 1.1.2 的三种开场
+**1.2.0 已提交 WorkBuddy 审核。** GitHub 包已提供免安装导图。拿到 HTML 后下载到本地，用新版浏览器直接打开即可看图、修改主题和另存。只有旧的 .branchmap 时，先打开[离线浏览器版](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.0/Domu-Open-zh-CN-1.2.0.html)，再点「打开导图」选择文件。接收方无需多木 App、Node.js 或账号。
+
+### 直接打开和分享
+
+1. 让多木按内容画图，例如「把这段笔记画成一张能用浏览器打开的导图，保留先后顺序」。生成文件需要任务环境可运行随附脚本。只有对话能力时可以先得到文字大纲。
+2. 默认先打开 HTML。若聊天窗口只显示文字或附件，先下载再用浏览器打开。双击主题改名，选中后按 Tab 添加子主题。工具栏可切换布局和编号，底部可切换画布、缩放和打印。
+3. 改好点「另存为 HTML」，在浏览器下载列表确认新文件。需要在 Mac App 中继续工作时点「导出 .branchmap」。两份文件独立保存，不会同步。分享前检查全部画布、折叠分支、笔记和附件，文件内包含整份导图。只打开可信文件。
+
+专家会分别判断每张画布的内容。短流程横排，长计划纵排，已有序号时避免重复。知识与创意从中心发散，对比、原因、组织关系、目录、清单分别选用合适的布局。只说稍后发笔记时先等待，脚本不枚举工作目录。价格、开放时间等会触发启发式提示，仍需逐项核对信息来源。
+
+脚本 create 和 accept 默认生成两份文件。仅需 HTML 时把 output 写成新文件名如 旅行.html。仅需原生文档时用 .branchmap 文件名并传 browser 为 false。可用 `{"action":"preview","source":"原图.branchmap","output":"分享.html"}` 从现有导图生成浏览器副本。
+
+### 1.2.0 的三种开场
 
 - 和我一起做张思维导图吧，先问我想梳理什么。
-- 帮我把笔记整理成知识导图，突出重点和它们之间的联系。
+- 我会把笔记贴在这里，请先等我发来内容，再帮我画出重点和联系。
 - 我想从一个想法出发，看看能画出什么，也想知道可以从哪里开始。
 
 也可以直接给出主题，例如「我想组织一次社区读书会，帮我画出三种不同的活动方案」。有了具体材料就可以直接整理，无需下载 ZIP 或连接 Mac。
@@ -58,18 +70,19 @@ node skills/domu-mindmap/scripts/domu.cjs tasks.json
 
 ```sh
 python3 WorkBuddy/package-expert.py
-python3 Tests/workbuddy_expert.py dist/Domu-WorkBuddy-Expert-zh-CN-1.1.2.zip
-python3 Tests/workbuddy_starters.py dist/Domu-WorkBuddy-Expert-zh-CN-1.1.2.zip
+python3 Tests/workbuddy_expert.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.0.zip
+python3 Tests/workbuddy_starters.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.0.zip
+python3 Tests/workbuddy_delivery.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.0.zip
 ```
 
 可选的 Mac 实时接入测试还需要本机开发工具及已有的客户端。
 
 ```sh
 ./build.sh --standalone
-python3 -B Tests/workbuddy_e2e.py "$PWD/work/Domu.app" dist/Domu-WorkBuddy-Expert-zh-CN-1.1.2.zip --client
+python3 -B Tests/workbuddy_e2e.py "$PWD/work/Domu.app" dist/Domu-WorkBuddy-Expert-zh-CN-1.2.0.zip --client
 ```
 
-两项离线测试读取专家包并运行解压出的脚本，无需打开多木。实时测试使用独立的窗口配置与原生应用。省略 `--client` 可跳过 WorkBuddy 随附 CLI 的连接检查。实际调用八个窗口工具的是独立协议客户端。详细记录见[测试说明](../docs/testing.md)。
+三项离线测试读取专家包并运行解压出的脚本，无需打开多木。实时测试使用独立的窗口配置与原生应用。省略 `--client` 可跳过 WorkBuddy 随附 CLI 的连接检查。实际调用八个窗口工具的是独立协议客户端。详细记录见[测试说明](../docs/testing.md)。
 
 ## 处理自己的文件
 

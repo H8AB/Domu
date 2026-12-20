@@ -1,6 +1,6 @@
 # Domu Mind Maps for WorkBuddy
 
-[简体中文](README.md) · [Expert ZIP 1.1.2](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.1.2/Domu-WorkBuddy-Expert-zh-CN-1.1.2.zip) · [Checksums and release notes](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.1.2) · [Domu for Mac](https://github.com/H8AB/Domu/releases/tag/v1.3.1)
+[简体中文](README.md) · [Download the offline browser editor (Chinese UI)](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.0/Domu-Open-zh-CN-1.2.0.html) · [Expert ZIP 1.2.0](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.0/Domu-WorkBuddy-Expert-zh-CN-1.2.0.zip) · [Checksums and release notes](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.2.0) · [Domu for Mac](https://github.com/H8AB/Domu/releases/tag/v1.3.1)
 
 ## Try the expert in WorkBuddy
 
@@ -8,19 +8,31 @@
 
 You can change direction after a starter. Ask for an overview of tea culture to map varieties, regions and tasting. Ask how to prepare a talk to get a plan. Request a first-step highlight to save it in blue with white text in the editable file.
 
-### Conversation starters in 1.1.2
+**1.2.0 has been submitted for WorkBuddy review.** The GitHub package can already deliver self-contained HTML maps. Download the HTML and open it in a modern browser to view, edit and save a copy offline. For an older .branchmap file, open the [browser editor](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.0/Domu-Open-zh-CN-1.2.0.html) and choose 打开导图. Recipients need no Domu installation, Node.js or account.
+
+### Opening and sharing maps
+
+1. Ask for an HTML map with the order of your notes preserved. The task environment must be able to run the file helper. Text-only environments can return an outline.
+2. If a preview shows text or an attachment, download the HTML and open it locally. Double-click a topic to rename it. Select it and press Tab to add a child. Switch layouts, sheets and numbering in the toolbar and footer.
+3. Use 另存为 HTML and check the download list for your new copy. Use 导出 .branchmap to continue editing in the Mac app. Copies are independent. Only open trusted files. Review all sheets, hidden branches, notes and attachments before sharing the full document.
+
+Each new sheet gets its own layout. Short sequences run horizontally and longer plans vertically. Comparisons, causes, hierarchies, outlines and checklists use different structures. The notes starter asks the expert to wait for input. The helper never lists the workspace. Flags for prices and opening hours are heuristics. Check the original sources.
+
+The create and accept actions generate both files by default. Use an HTML output filename for HTML alone. For native output only, use a .branchmap filename and set browser to false. Convert an existing map with `{"action":"preview","source":"map.branchmap","output":"share.html"}`.
+
+### Conversation starters in 1.2.0
 
 - Help me make a mind map. Start by asking what I want to explore.
-- Turn my notes into a mind map showing the key ideas and how they connect.
+- Wait for me to paste my notes here, then map the key ideas and connections.
 - Help me explore an idea on a mind map and find a place to start.
 
 You can also share a specific topic, such as “I want to start a neighborhood book club. Map out three ways to run our first meeting.” You can chat without downloading the ZIP or connecting a Mac.
 
 | Goal | What you need | Result |
 | --- | --- | --- |
-| Brainstorm, organize notes or plan a project | A conversation with the expert and your notes | A Markdown outline |
+| Brainstorm, organize notes or plan a project | A conversation with the expert and your notes | A Markdown outline or editable HTML and native files with the helper |
 | Search sheets or review tasks | Expert ZIP, existing Node.js 18+ and a supplied map | A JSON report based on the file |
-| Review changes to a file | The same helper and your selection of suggested changes | A proposal followed by a separate `.branchmap` copy |
+| Review changes to a file | The same helper and your selection of suggested changes | A proposal followed by HTML and native copies |
 | Work with the current window | Domu 1.3+ on macOS 14+ and an explicitly connected MCP client | Changes in the open window, with undo and manual save |
 
 ## Try the file tools
@@ -59,8 +71,9 @@ From the repository root, use an existing Python 3.9+ and Node.js 18+. On Window
 
 ```sh
 python3 WorkBuddy/package-expert.py
-python3 Tests/workbuddy_expert.py dist/Domu-WorkBuddy-Expert-zh-CN-1.1.2.zip
-python3 Tests/workbuddy_starters.py dist/Domu-WorkBuddy-Expert-zh-CN-1.1.2.zip
+python3 Tests/workbuddy_expert.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.0.zip
+python3 Tests/workbuddy_starters.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.0.zip
+python3 Tests/workbuddy_delivery.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.0.zip
 ```
 
 The builder uses the committed icon and shared document model. It writes the ZIP and SHA-256 file to `dist` without building the Mac app. See [verification](../docs/testing.md) for the optional live tests and environments tested.

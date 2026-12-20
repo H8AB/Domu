@@ -76,3 +76,16 @@ The [starter checks](../Tests/workbuddy_starters.py) verify the bilingual defaul
 The app tests above include two line wrapping cases and three PDFKit checks for unmodified Chinese text extracted from single and multi-page exports. The [expert tests](../Tests/workbuddy_starters.py) run the actual packaged script on 24 turns including a switch from planning to a subject overview, explicit negations, follow-ups and mixed requests. They also check that a writing workflow cannot silently replace an overview in the sample, and that saved styles, target sheet and read-back receipt agree. The agent receives the full conversation. The offline hint is advisory and cannot predict hosted model behavior.
 
 上表包含新增的两项换行检查和三项 PDF 中文提取检查。用 PDFKit 直接读单页和多页文字，不做偏旁替换或兼容归一化。专家包另测 24 组本轮意图，涵盖换题、否定、指代和同时要内容与计划。验证写作步骤错配、指定画布、首步高亮、自定义颜色、回读和异常输入。测试使用本机脚本及已安装的 WorkBuddy 命令行接入，线上模型仍可能有不同表现。运行方法见[WorkBuddy 指南](../WorkBuddy/README.md)。
+
+## WorkBuddy 1.2.0 and the standalone HTML editor
+
+The packaged helper is tested with 14 sheets, independent layout choices, order and numbering, file conflicts, explicit input, HTML escaping, matching document payloads, and source-specific warnings. The WebKit test loads a local file, exercises the editor, captures the two download blobs, imports the native copy and reloads the saved HTML offline. The test uses a new output path for each run.
+
+在 macOS 上用下列命令测试浏览器编辑。每次请使用新的输出路径。另用 Chrome 打开短流程、七步计划和分类介绍样例，在多木 1.3.1 中验证三张导图的布局、编辑、保存重开、导出以及本地 MCP 回读。脚本测试只能检查专家提示、文件和工具的实际行为。平台模型的工具选择、交付方式与事实准确性需要另行实测。
+
+```sh
+python3 WorkBuddy/package-expert.py
+python3 Tests/workbuddy_delivery.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.0.zip work/multi.html
+swiftc -swift-version 5 Tests/workbuddy_browser.swift -o work/browser
+work/browser work/multi.html work/saved.html
+```

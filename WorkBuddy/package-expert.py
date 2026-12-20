@@ -1,7 +1,7 @@
 """Build the offline-first expert without an implicit connection or a platform-specific executable."""
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED, ZipInfo
-import hashlib, json, struct
+import hashlib, json, struct, base64, subprocess
 root=Path(__file__).resolve().parent.parent
 source=root/'WorkBuddy/domu-expert'
 skill='skills/domu-mindmap/'
@@ -53,8 +53,33 @@ xmind=xmind.replace('function id(v){const key=localId(v)&&!used.has(v)?v:B.id();
 assert 'let serial=0' in xmind
 formats=formats.replace('XmindIO.read(await unzip(data),parseXML,hash)','XmindIO.read(await unzip(data),parseXML,hash,name)')
 files[scripts+'exchange.cjs']=("const Branch=require('./model.js'),L=require('./locale.js')\n"+xmind+formats+"module.exports=Formats\n").encode()
-target=root/'dist'/('Domu-WorkBuddy-Expert-zh-CN-'+meta['version']+'.zip')
+# Build one offline HTML shell using the desktop SVG renderer. Only the fixed
+# program is executable. The embedded document is escaped inert JSON.
+viewer=root/'WorkBuddy/viewer'
+def read(path):return path.read_text(encoding='utf-8')
+interactions=read(root/'Web/interactions.js')
+spans=interactions[interactions.index('function spansFor('):interactions.index('function toggleMarker(')]
+program=';\n'.join(["'use strict';globalThis.domuLabel=x=>x",read(root/'Web/model.js'),
+    read(root/'Web/layout.js'),'const D=Diagram,esc=D.xml',spans,read(root/'Web/render.js'),read(viewer/'open.js')])
+assert '</script' not in program.lower()
+checksum=base64.b64encode(hashlib.sha256(program.encode()).digest()).decode()
+shell=read(viewer/'open.html').replace('__SCRIPT__',program).replace('__HASH__',checksum)
+assert shell.count('__BOOK__')==shell.count('__OUTLINE__')==1
+files[scripts+'viewer.cjs']=read(viewer/'template.cjs').replace('__SHELL__',json.dumps(shell,ensure_ascii=False)).encode()
+files[scripts+'delivery.cjs']=(source/scripts/'delivery.cjs').read_bytes()
+target=root/'dist' /('Domu-WorkBuddy-Expert-zh-CN-'+meta['version']+'.zip')
 target.parent.mkdir(exist_ok=True)
+# A ready-to-open file also lets recipients load an older .branchmap on its own.
+welcome=target.parent/('Domu-Open-zh-CN-'+meta['version']+'.html')
+demo={'format':'BranchMap','version':1,'sheets':[dict(id='guide',name='快速上手',theme='晨光',layout='map',
+    bg='#ffffff',free=[],relations=[],root=dict(id='root',title='多木思维导图',children=[
+        dict(id='open',title='打开已有导图',side=1,hue=4,children=[dict(id='choose',title='点「打开导图」选择 .branchmap 文件',children=[])]),
+        dict(id='edit',title='从这里开始',side=-1,hue=2,children=[dict(id='title',title='双击主题改名，按 Tab 添加子主题',children=[])]),
+        dict(id='save',title='把导图发给朋友',side=1,hue=1,children=[dict(id='copy',title='另存为 HTML，接收方用浏览器打开',children=[])]),
+        dict(id='privacy',title='离线编辑',side=-1,hue=5,children=[dict(id='local',title='所有内容都保留在文件里',children=[])])]))]}
+welcome.write_bytes(subprocess.check_output(['node','-'],input=files[scripts+'viewer.cjs']+
+    ('\nprocess.stdout.write(module.exports('+json.dumps(demo)+'))').encode()))
+welcome.with_suffix('.html.sha256').write_bytes((hashlib.sha256(welcome.read_bytes()).hexdigest()+'  '+welcome.name+'\n').encode())
 with ZipFile(target,'w') as z:
     for path,data in files.items():
         info=ZipInfo(path)

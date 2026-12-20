@@ -37,7 +37,7 @@ with ZipFile(sys.argv[1]) as archive, tempfile.TemporaryDirectory(dir=root / 'wo
     base = Path(temp)
     tools = base / 'scripts'
     tools.mkdir()
-    for name in ('domu.cjs', 'operations.js', 'model.js', 'locale.js', 'exchange.cjs'):
+    for name in ('domu.cjs', 'operations.js', 'model.js', 'locale.js', 'exchange.cjs', 'delivery.cjs', 'viewer.cjs'):
         (tools / name).write_bytes(archive.read('skills/domu-mindmap/scripts/' + name))
 
     def request(**body):

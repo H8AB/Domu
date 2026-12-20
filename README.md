@@ -22,9 +22,11 @@ Select **Help → Create MCP Configuration** for WorkBuddy, Codex and other clie
 
 ## WorkBuddy
 
-The [Chinese WorkBuddy expert](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.1.2) turns ideas, notes and goals into editable mind maps. Start with a topic, paste your notes or ask for the first steps toward a goal.
+The [Chinese WorkBuddy expert](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.2.0) turns ideas, notes and goals into editable mind maps. Start with a topic, paste your notes or ask for the first steps toward a goal.
 
 **[Open Domu 1.1.2 in WorkBuddy](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf)** · Free in the marketplace since December 20, 2026. Search for **多木思维导图** by **H8AB**. You can start a conversation without downloading the ZIP.
+
+**1.2.0 has been submitted for WorkBuddy review.** The GitHub package can already deliver self-contained HTML maps. Download the HTML and open it in a modern browser to view, edit and save a copy offline. For an older .branchmap file, open the [browser editor](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.0/Domu-Open-zh-CN-1.2.0.html) and choose 打开导图. Recipients need no Domu installation, Node.js or account.
 
 You can change direction after a starter. Ask for an overview of tea culture to map varieties, regions and tasting. Ask how to prepare a talk to get a plan. Request a first-step highlight to save it in blue with white text in the editable file.
 
