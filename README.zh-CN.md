@@ -12,9 +12,9 @@
 
 ## 直接下载安装
 
-[Mac 备用 ZIP](https://github.com/H8AB/Domu/releases/download/v1.3.1/Domu-1.3.1-macOS-universal.zip) · [SHA-256 校验值](https://github.com/H8AB/Domu/releases/download/v1.3.1/SHA256SUMS.txt) · [版本说明](https://github.com/H8AB/Domu/releases/tag/v1.3.1)
+[Mac DMG](https://github.com/H8AB/Domu/releases/download/v1.3.1/Domu-1.3.1-macOS-universal.dmg) · [Mac 备用 ZIP](https://github.com/H8AB/Domu/releases/download/v1.3.1/Domu-1.3.1-macOS-universal.zip) · [SHA-256 校验值](https://github.com/H8AB/Domu/releases/download/v1.3.1/SHA256SUMS.txt) · [版本说明](https://github.com/H8AB/Domu/releases/tag/v1.3.1)
 
-适用于 macOS 14 及以上，支持 Apple 芯片和 Intel。打开 DMG，把 Domu 拖进「应用程序」，推出磁盘映像，再从「应用程序」启动。安装包已包含中英文应用和本地 MCP，不需要安装开发工具或 Node.js。
+适用于 macOS 14 及以上，支持 Apple 芯片和 Intel。打开 DMG，把 Domu 拖进「应用程序」，推出磁盘映像，再从「应用程序」启动。也可解压备用 ZIP，将 Domu 拖进「应用程序」后启动。安装包已包含中英文应用和本地 MCP，不需要安装开发工具或 Node.js。
 
 **首次启动**　此版本使用本地签名，未经 Apple 公证。若 macOS 拦截，请核对来源与 SHA-256，再参考 [Apple 安全说明](https://support.apple.com/zh-cn/102445)。无需关闭系统安全功能。
 
