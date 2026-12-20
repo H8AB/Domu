@@ -12,9 +12,9 @@ A bilingual mind map editor for macOS. Sketch a plan, turn meeting notes into ta
 
 ## Download for Mac
 
-[Mac ZIP](https://github.com/H8AB/Domu/releases/download/v1.3.1/Domu-1.3.1-macOS-universal.zip) · [SHA-256 checksums](https://github.com/H8AB/Domu/releases/download/v1.3.1/SHA256SUMS.txt) · [Release notes](https://github.com/H8AB/Domu/releases/tag/v1.3.1)
+[Mac DMG](https://github.com/H8AB/Domu/releases/download/v1.3.1/Domu-1.3.1-macOS-universal.dmg) · [Mac ZIP](https://github.com/H8AB/Domu/releases/download/v1.3.1/Domu-1.3.1-macOS-universal.zip) · [SHA-256 checksums](https://github.com/H8AB/Domu/releases/download/v1.3.1/SHA256SUMS.txt) · [Release notes](https://github.com/H8AB/Domu/releases/tag/v1.3.1)
 
-On macOS 14 or newer, drag Domu to Applications, eject the disk image and launch Domu. Both Apple silicon and Intel are included. The app includes a native MCP helper. No compiler, Node.js or package manager is required.
+On macOS 14 or newer, open the DMG, drag Domu to Applications, eject the disk image and launch Domu. Alternatively, unzip the ZIP and drag Domu to Applications. Both Apple silicon and Intel are included. The app includes a native MCP helper. No compiler, Node.js or package manager is required.
 
 This release is ad hoc signed and has not been notarized by Apple. If macOS blocks the app, verify its source and checksum and review [Apple’s guidance](https://support.apple.com/en-us/102445). Keep system security features enabled.
 
