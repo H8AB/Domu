@@ -1,12 +1,10 @@
 {
   "name": "domu-mindmap-expert",
-  "version": "1.2.0",
+  "version": "1.2.2",
   "description": "Brainstorm ideas, organize notes and plan projects with editable mind maps. Search across sheets, review tasks and suggest changes.",
   "author": {
-    "name": "H8AB",
-    "email": "128619885+H8AB@users.noreply.github.com"
+    "name": "Domu"
   },
-  "homepage": "https://github.com/H8AB/Domu",
   "license": "MIT",
   "keywords": [
     "多木",

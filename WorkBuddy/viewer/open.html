@@ -17,7 +17,7 @@ header b{font-size:18px;letter-spacing:1px}header small{color:#63809b;margin:0 a
 nav{background:#f8faff;padding-block:7px}nav button,footer button{background:transparent;border-color:transparent}
 nav i{height:20px;border-right:1px solid #ced8e5;margin-inline:5px}#layout{margin-left:auto}
 main{position:relative;overflow:hidden;touch-action:none;user-select:none;cursor:grab}
-main:active{cursor:grabbing}main svg{position:absolute;top:0;left:0;transform-origin:0 0;overflow:visible}
+main:focus{outline:none}main:active{cursor:grabbing}main svg{position:absolute;top:0;left:0;transform-origin:0 0;overflow:visible}
 [data-node]{cursor:pointer}[data-node] text{pointer-events:none}[data-node] rect{pointer-events:all}
 [data-node].selected>:first-child{stroke:#2878ee;stroke-width:2.5;stroke-dasharray:5 3}
 footer{border-top:1px solid #e7ebf1;gap:5px}footer select{max-width:29vw}#count{color:#536987;margin-right:auto}
@@ -27,6 +27,11 @@ dialog::backdrop{background:#1c2b4530}dialog input{width:100%;cursor:text;margin
 article{max-width:900px;margin:36px auto;padding:0 24px;overflow-wrap:anywhere}article li{margin-block:5px}article ul{padding-left:20px}
 @media(max-width:700px){header small,header b,#count{display:none}header,footer,nav{padding:7px;gap:3px}button,select{font-size:13px;padding:6px 8px}header svg{margin-right:auto}}
 @media print{header,nav,footer,#status{display:none}#editor{display:block;height:auto}main{overflow:visible}main svg{position:static;transform:none!important;width:100%;height:auto;max-height:94vh} [data-node].selected>:first-child{stroke:none}}
+
+#state{color:#965417;font-size:13px}
+#fieldError{color:#a72b26;margin-bottom:10px;font-size:13px}
+#fieldError:empty{display:none}
+@media(max-width:455px){header svg{display:none}header button{font-size:12px;padding:4px 6px}footer{flex-wrap:wrap}#state:not(:empty){order:1;width:100%}}
 </style>
 </head>
 <body>
@@ -35,7 +40,7 @@ article{max-width:900px;margin:36px auto;padding:0 24px;overflow-wrap:anywhere}a
 <header>
 <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><g fill="none" stroke-width="3" stroke-linecap="round"><path stroke="#20b7a6" d="M18 28 6 16V9"/><path stroke="#ff9d22" d="M18 28V5"/><path stroke="#f86482" d="m18 24 11-10V9"/><path stroke="#507af0" d="m7 24 11 5 12-6"/></g><circle fill="#203565" cx="18" cy="29" r="5"/></svg>
 <b>多木</b><small>离线编辑 · 文件保存在你的设备上</small>
-<button id="open">打开导图</button><input type="file" accept=".branchmap" id="file" hidden>
+<button id="new">新建</button><button id="open">打开导图</button><input type="file" accept=".branchmap" id="file" hidden>
 <button id="native" title="保存为多木文档">导出 .branchmap</button><button class="primary" id="save">另存为 HTML</button>
 </header>
 <nav aria-label="编辑">
@@ -43,13 +48,13 @@ article{max-width:900px;margin:36px auto;padding:0 24px;overflow-wrap:anywhere}a
 <i></i><button id="undo">撤销</button><button id="redo">重做</button>
 <select id="layout" aria-label="布局"></select><button id="numbers">编号</button>
 </nav>
-<main id="canvas" aria-label="导图画布"></main>
-<footer><select id="sheet" aria-label="画布"></select><span id="count"></span>
+<main tabindex="-1" id="canvas" aria-label="导图画布"></main>
+<footer><select id="sheet" aria-label="画布"></select><span id="count"></span><span id="state" role="status"></span>
 <button id="less" aria-label="缩小">−</button><button id="fit" title="适合窗口">适合窗口</button><button id="more" aria-label="放大">＋</button>
 <button id="print">打印</button></footer>
 <div id="status" role="status"></div>
 </section>
-<dialog id="dialog"><strong id="prompt"></strong><input id="value" aria-label="主题名称"><div class="row"><button id="cancel">取消</button><button class="primary" id="ok">确定</button></div></dialog>
+<dialog id="dialog"><strong id="prompt"></strong><input id="value" aria-label="主题名称" aria-describedby="fieldError"><div id="fieldError" role="alert"></div><div class="row"><button id="cancel">取消</button><button class="primary" id="ok">确定</button></div></dialog>
 <script type="application/json" id="book">__BOOK__</script>
 <script>__SCRIPT__</script>
 </body></html>

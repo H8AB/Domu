@@ -6,7 +6,7 @@
 
 一款中英双语的 macOS 思维导图编辑器。打开就能画图，保存到本地文件。按 ⌘J 可查找相关分支、把记录整理成行动项，或在画布上逐条审核 AI 客户端的建议。编辑器可独立离线运行，使用时无需账号。
 
-[下载 Mac 应用 1.3.1](https://github.com/H8AB/Domu/releases/download/v1.3.1/Domu-1.3.1-macOS-universal.dmg) · [在 WorkBuddy 打开多木](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) · [下载专家 ZIP 1.1.2](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.1.2/Domu-WorkBuddy-Expert-zh-CN-1.1.2.zip) · [WorkBuddy 使用指南](WorkBuddy/README.md)
+[下载 Mac 应用 1.3.1](https://github.com/H8AB/Domu/releases/download/v1.3.1/Domu-1.3.1-macOS-universal.dmg) · [在 WorkBuddy 打开多木](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) · [下载专家 ZIP 1.2.2](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.2/Domu-WorkBuddy-Expert-zh-CN-1.2.2.zip) · [WorkBuddy 使用指南](WorkBuddy/README.md)
 
 ![多木中文界面与提案审核](docs/images/review-zh.png)
 
@@ -22,11 +22,11 @@
 
 ## 在 WorkBuddy 中使用多木
 
-[多木思维导图专家](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.2.0)能帮你把想法和笔记整理成可编辑的思维导图。你可以给出一个主题探索不同方向，粘贴笔记梳理知识，或把目标拆成具体步骤。
+[多木思维导图专家](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.2.2)能帮你把想法和笔记整理成可编辑的思维导图。你可以给出一个主题探索不同方向，粘贴笔记梳理知识，或把目标拆成具体步骤。
 
 **[多木思维导图 1.1.2](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) 已于 2026 年 12 月 20 日在 WorkBuddy 免费公开上架。** 可在专家市场搜索「多木思维导图」，选择开发者 **H8AB**，直接开始对话，无需下载 ZIP。
 
-**1.2.0 已提交 WorkBuddy 审核。** GitHub 包已提供免安装导图。拿到 HTML 后下载到本地，用新版浏览器直接打开即可看图、修改主题和另存。只有旧的 .branchmap 时，先打开[离线浏览器版](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.0/Domu-Open-zh-CN-1.2.0.html)，再点「打开导图」选择文件。接收方无需多木 App、Node.js 或账号。
+**GitHub 专家版为 1.2.2，WorkBuddy 1.2.0 仍待发布。** GitHub 包已提供免安装导图。拿到 HTML 后下载到本地，用新版浏览器直接打开即可看图、修改主题和另存。只有旧的 .branchmap 时，先打开[离线浏览器版](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.2/Domu-Open-zh-CN-1.2.2.html)，再点「打开导图」选择文件。接收方无需多木 App、Node.js 或账号。
 
 可以随时换话题。比如刚聊到计划，接着说“介绍茶文化”，多木会围绕茶种、产区和品饮作图。说“如何准备茶文化分享”才会拆解准备步骤。要求突出第一步时，新文件会保存蓝底白字的样式。
 

@@ -1,14 +1,14 @@
 # Domu Mind Maps for WorkBuddy
 
-[简体中文](README.md) · [Download the offline browser editor (Chinese UI)](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.0/Domu-Open-zh-CN-1.2.0.html) · [Expert ZIP 1.2.0](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.0/Domu-WorkBuddy-Expert-zh-CN-1.2.0.zip) · [Checksums and release notes](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.2.0) · [Domu for Mac](https://github.com/H8AB/Domu/releases/tag/v1.3.1)
+[简体中文](README.md) · [Download the offline browser editor (Chinese UI)](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.2/Domu-Open-zh-CN-1.2.2.html) · [Expert ZIP 1.2.2](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.2/Domu-WorkBuddy-Expert-zh-CN-1.2.2.zip) · [Checksums and release notes](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.2.2) · [Domu for Mac](https://github.com/H8AB/Domu/releases/tag/v1.3.1)
 
 ## Try the expert in WorkBuddy
 
-[Domu Mind Maps (多木思维导图)](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) 1.1.2 went live in WorkBuddy on December 20, 2026 and is free to use. Select **在 WorkBuddy 打开** or search for **多木思维导图** by **H8AB**.
+[Domu Mind Maps (多木思维导图)](https://www.workbuddy.cn/) 1.1.2 went live in WorkBuddy on December 20, 2026 and is free to use. Search the expert marketplace for **多木思维导图**.
 
 You can change direction after a starter. Ask for an overview of tea culture to map varieties, regions and tasting. Ask how to prepare a talk to get a plan. Request a first-step highlight to save it in blue with white text in the editable file.
 
-**1.2.0 has been submitted for WorkBuddy review.** The GitHub package can already deliver self-contained HTML maps. Download the HTML and open it in a modern browser to view, edit and save a copy offline. For an older .branchmap file, open the [browser editor](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.0/Domu-Open-zh-CN-1.2.0.html) and choose 打开导图. Recipients need no Domu installation, Node.js or account.
+**Local review on December 20, 2026** · Version 1.2.0 was awaiting publication. The public page showed 1.1.2. This checkout contains the GitHub edition 1.2.2. The GitHub package can already deliver self-contained HTML maps. Download the HTML and open it in a modern browser to view, edit and save a copy offline. For an older .branchmap file, open the [browser editor](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.2/Domu-Open-zh-CN-1.2.2.html) and choose 打开导图. Recipients need no Domu installation, Node.js or account.
 
 ### Opening and sharing maps
 
@@ -71,9 +71,9 @@ From the repository root, use an existing Python 3.9+ and Node.js 18+. On Window
 
 ```sh
 python3 WorkBuddy/package-expert.py
-python3 Tests/workbuddy_expert.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.0.zip
-python3 Tests/workbuddy_starters.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.0.zip
-python3 Tests/workbuddy_delivery.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.0.zip
+python3 Tests/workbuddy_expert.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.2.zip
+python3 Tests/workbuddy_starters.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.2.zip
+python3 Tests/workbuddy_delivery.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.2.zip
 ```
 
 The builder uses the committed icon and shared document model. It writes the ZIP and SHA-256 file to `dist` without building the Mac app. See [verification](../docs/testing.md) for the optional live tests and environments tested.

@@ -6,7 +6,10 @@ const B = require('./model.js'), O = require('./operations.js'), F = require('./
 const {prepare}=require('./delivery.cjs'), viewer=require('./viewer.cjs')
 const limit = 24 * 1024 * 1024
 const hash = x => crypto.createHash('sha256').update(x).digest('hex')
-const fail = msg => { throw Error(msg) }
+// Only messages constructed here from fixed text may reach the host.
+// System and parser errors can contain absolute paths, filenames or user input.
+class RequestError extends Error {}
+const fail = msg => { throw new RequestError(msg) }
 function requireOK(test, msg) { if (!test) fail(msg) }
 const text = b => new TextDecoder('utf-8', {fatal:true}).decode(b)
 const json = b => { try {return JSON.parse(text(b))} catch {fail('请提供 UTF-8 JSON。')} }
@@ -39,9 +42,32 @@ function embedded(raw) {
   requireOK(payload,'浏览器文件缺少导图。')
   return B.validate(JSON.parse(payload[1]))
 }
+// Accept only redundant spellings of a task-local destination. Never strip
+// arbitrary parents or let user-supplied folders determine the write root.
+function taskSpelling(value) {
+  requireOK(typeof value==='string' && value.length>0 && value.length<2048,'请填写任务目录中的新文件名。')
+  const cwd=process.cwd()
+  if(path.isAbsolute(value)){
+    const prefix=cwd+path.sep
+    requireOK(cwd!==path.parse(cwd).root && value.startsWith(prefix),'路径不在本次任务目录内。请用相对文件名。')
+    return value.slice(prefix.length)
+  }
+  return value.replace(/^\.([\\/])/,'')
+}
+function outputLeaf(value) {
+  const name=taskSpelling(value).replace(/^output[\\/]/,'')
+  requireOK(parts(name).length===1,'只填文件名，例如 导图.branchmap。脚本自动写入 output 文件夹。')
+  return name
+}
+function requestFile(value) {
+  const name=taskSpelling(value)
+  if(path.isAbsolute(value))requireOK(parts(name).length===1,'请求文件请放在任务目录顶层。')
+  return name
+}
 function saveFiles(files) {
   for(const f of files){
-    requireOK(parts(f.name).length===1 && f.name.endsWith(f.kind),'请给出新文件名，后缀为 '+f.kind)
+    f.name=outputLeaf(f.name)
+    requireOK(f.name.endsWith(f.kind),'请给出新文件名，后缀为 '+f.kind)
     f.output='output/'+f.name
     f.bytes=Buffer.from(f.kind==='.html'?viewer(f.data):JSON.stringify(f.data))
     requireOK(f.bytes.length<=limit,'输出超过 24 MiB。请缩小范围或只导出原生文件。')
@@ -76,17 +102,25 @@ function saveFiles(files) {
   }finally{for(const f of files)if(f.fd!=null)fs.closeSync(f.fd)}
 }
 function writeNew(name,data,kind){return saveFiles([{name,data,kind}])[0]}
+function opening(native,browser) {
+  const steps=[]
+  if(browser)steps.push('先下载 HTML，用浏览器打开即可编辑，无需安装多木。双击主题改名，点「撤销」可还原，编辑后点「另存为 HTML」。')
+  if(native)steps.push('若 WorkBuddy 无法预览 .branchmap，已安装并关联多木时，可在产物菜单选「在默认应用打开」。双击主题改名，⌘Z 撤销，⌘S 保存。')
+  if(native&&browser)steps.push('两份文件独立保存，不会自动同步。')
+  if(native&&!browser)steps.push('没有多木时可要求再生成可编辑 HTML。')
+  return {openFirst:(browser||native).output,openingSteps:steps}
+}
 function deliver(a,data) {
   requireOK(a.browser==null||typeof a.browser==='boolean','browser 只能是布尔值。')
   if(typeof a.output==='string' && a.output.endsWith('.html')){
     requireOK(a.browser!==false,'仅原生模式请指定 .branchmap 文件名。')
     const browser=writeNew(a.output,data,'.html')
-    return {...browser,browser}
+    return {...browser,browser,...opening(null,browser)}
   }
   const files=[{name:a.output,data,kind:'.branchmap'}]
   if(a.browser!==false)files.push({name:String(a.output).replace(/\.branchmap$/,'.html'),data,kind:'.html'})
   const [native,browser]=saveFiles(files)
-  return {...native,browser}
+  return {...native,browser,...opening(native,browser)}
 }
 function makePages(pages) {
   requireOK(Array.isArray(pages) && pages.length>0 && pages.length<=200,'需要非空的画布数组。')
@@ -260,6 +294,16 @@ function intent({latestRequest,previousIntent}) {
   return result('content','按主题展开，结合语义复核')
 }
 
+// Pick a neutral name without reading the output directory or reprocessing the map.
+// Atomic exclusive creation, including rollback of a partially reserved pair, is in saveFiles.
+function saveCreated(a,data) {
+  if(!a.autoOutput)return deliver(a,data)
+  for(let i=1;i<=30;i++){
+    const output='思维导图'+(i===1?'':'-'+i)+'.branchmap'
+    try{return deliver({...a,output},data)}
+    catch(e){if(e?.code!=='EEXIST'||i===30)throw e}
+  }
+}
 function create(a,{data,s,meta}) {
   requireOK(a.pages || a.outline,'新建需要 pages 或 outline。')
   const route=a.latestRequest==null ? null : intent(a)
@@ -276,7 +320,7 @@ function create(a,{data,s,meta}) {
   }
   const review=prepare(a,data,route,s)
   B.validate(data)
-  const saved=deliver(a,data)
+  const saved=saveCreated(a,data)
   let highlight
   if(a.highlightFirst){
     const content=saved.output.endsWith('.html')?embedded(load(saved.output,/\.html$/)):json(load(saved.output,/\.branchmap$/))
@@ -288,12 +332,23 @@ function create(a,{data,s,meta}) {
 }
 
 async function run(a) {
+  requireOK(a && typeof a==='object' && !Array.isArray(a),'请提供一个请求对象。')
   if(a.action==='intent')return intent(a)
+  requireOK(a.action==='create'||a.autoOutput==null,'自动命名只适用于新建导图。')
+  requireOK(a.outline==null || typeof a.outline==='string','请使用纯文本大纲。')
+  if(a.action==='create' && typeof a.outline==='string' && !a.outline.trim())
+    fail('请先提供一个主题或粘贴笔记。尚未生成文件。')
   const ctx=await source(a),{data,s,node,meta}=ctx
-  if(a.action==='create')return create(a,ctx)
+  if(a.action==='create'){
+    requireOK(a.autoOutput==null || typeof a.autoOutput==='boolean','自动命名选项应为布尔值。')
+    if(a.autoOutput)requireOK(!Object.hasOwn(a,'output'),'自动命名和指定文件名请只选一种。')
+    else requireOK(typeof a.output==='string' && a.output.trim(),'请填写新文件名，例如 导图.html 或 导图.branchmap。')
+    return create(a,ctx)
+  }
   if(a.action==='preview'){
     requireOK(a.source && /\.(branchmap|xmind)$/i.test(a.source),'请指定一个导图文件。')
-    return {...meta,state:'created_preview',...writeNew(a.output,data,'.html')}
+    const preview=writeNew(a.output,data,'.html')
+    return {...meta,state:'created_preview',...preview,...opening(null,preview)}
   }
   if(a.action==='read') {
     const args={sheetId:s.id,depth:a.depth??4}
@@ -341,14 +396,39 @@ async function main(){
     let n=0
     for await (const b of process.stdin){requireOK((n+=b.length)<=limit,'请求过大。');chunks.push(b)}
     raw=Buffer.concat(chunks)
-  }else raw=load(arg,/\.json$/i)
+  }else raw=load(requestFile(arg),/\.json$/i)
   const result=await run(json(raw))
   const out=JSON.stringify(result)
   requireOK(out.length<2e6,'结果过大，请指定更小范围。')
   process.stdout.write(out+'\n')
 }
+function publicError(e){
+  if(e instanceof RequestError)return e.message
+  switch(e?.code){
+    case 'EEXIST':return '输出文件已存在，请更换文件名。'
+    case 'ENOENT':return '没有找到指定的文件。'
+    case 'EACCES':case 'EPERM':return '没有访问权限。'
+    case 'ENAMETOOLONG':return '文件名或路径过长，请缩短后重试。'
+    case 'ENOSPC':case 'EDQUOT':return '可用空间不足，请检查存储空间。'
+    case 'EISDIR':case 'ENOTDIR':case 'ELOOP':return '请检查文件类型和目录。'
+  }
+  if(e instanceof SyntaxError)return '无法解析文档，请检查文件格式。'
+  // Keep actionable, static guidance from the shared validators.
+  switch(e?.message){
+    case '请检查 kind、layout 和 numbers。':
+    case 'evidence 应为数组。':
+    case '未识别的 ZIP 文档。':
+    case '无法导入加密的交换文件。':
+    case '仅支持现代 Xmind 文档。':
+    case '缺少导图数据。':
+    case '文件结构不完整或版本不受支持，原文档未更改。':
+    case '不能建立循环的任务依赖':
+    case '前置任务必须在同一画布中':
+    case '未找到指定主题。':return e.message
+  }
+  return '无法完成操作，请检查输入内容、导图格式和输出位置。'
+}
 main().catch(e=>{
-  const msg=({EEXIST:'输出文件已存在，请更换文件名。',ENOENT:'没有找到指定的文件。',EACCES:'没有访问权限。',EPERM:'没有访问权限。'})[e.code]
-  console.log(JSON.stringify({state:'error',live:false,verified:false,error:msg||e.message||'无法验证结果。'}))
+  console.log(JSON.stringify({state:'error',live:false,verified:false,error:publicError(e)}))
   process.exitCode=1
 })

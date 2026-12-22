@@ -2,7 +2,7 @@
 name: domu-mindmap
 description: 在 macOS 多木 Domu 的当前导图中整理会议记录、拆解任务、查找分支、检查遗漏、提交供用户审核的建议，或按用户授权实时编辑画布。
 version: "1.0.0"
-author: H8AB
+author: Domu
 ---
 
 # 多木思维导图

@@ -9,6 +9,8 @@ scripts=skill+'scripts/'
 manifest='.codebuddy-plugin/plugin.json'
 files={k:(source/k).read_bytes() for k in [manifest,'agents/domu-planner.md','README.md',skill+'SKILL.md',scripts+'domu.cjs']}
 meta=json.loads(files[manifest])
+# This package is distributed offline. Keep optional personal contact fields out.
+assert meta.get('author')=={'name':'Domu'} and 'homepage' not in meta
 assert meta['expertType']=='agent' and meta['name']==meta['plugin']=='domu-mindmap-expert'
 assert 'dependencies' not in meta and meta['skills']==['./'+skill.rstrip('/')]
 assert len(meta['tags'])==len(meta['quickPrompts'])==3 and meta['quickPrompts'][0]==meta['defaultInitPrompt']

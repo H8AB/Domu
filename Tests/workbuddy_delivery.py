@@ -43,8 +43,18 @@ with tempfile.TemporaryDirectory(dir=root/'work') as tmp, zipfile.ZipFile(sys.ar
     def sheet(title,children,**opts):
         return dict(name=title,root=dict(title=title,children=children),**opts)
     def node(title,*kids):return dict(title=title,children=kids)
+    assert meta['author']==dict(name='Domu')
+    for file in archive.infolist():
+        assert not file.extra and not file.comment
+        if file.filename.endswith(('.json','.md','.cjs','.js')):
+            raw=archive.read(file)
+            assert b'@users.noreply.github.com' not in raw and b'shareCode=' not in raw
     out=base/'output'
     run(output='no.branchmap',reject=True,latestRequest=meta['quickPrompts'][1]['zh'])
+    empty=run(outline='  \n  ',output='no.branchmap',reject=True)
+    assert '主题' in empty['error']
+    missing=run(outline='# 志愿活动',reject=True)
+    assert '文件名' in missing['error']
     for source in ('*','*.md','../../notes.md','./test.md'):
         run('read',source=source,reject=True)
     assert not out.exists()

@@ -4,17 +4,29 @@
   const shell=document.documentElement.cloneNode(true)
   shell.querySelector('#book').textContent=''
   shell.querySelector('#fallback').replaceChildren()
-  const book=new B.History(JSON.parse($('book').textContent))
+  let book=new B.History(JSON.parse($('book').textContent))
   $('book').textContent=''
   let scale=1,x=0,y=0,w,h,drag,svg,selected,action
   const status=t=>{$('status').textContent=t}
-  const hint='双击主题改名，Tab 加子主题，拖动画布平移。编辑后请另存为 HTML。'
+  let downloadRequested=null
+  function unsaved(){
+    return book.dirty && JSON.stringify(book.data)!==downloadRequested
+  }
+  function saveState(){
+    const pending=unsaved()
+    $('state').textContent=pending?'未保存':book.dirty?'请确认下载':''
+    document.title=(pending?'• ':'')+book.s.root.title+' · 多木思维导图'
+  }
+  window.addEventListener('beforeunload',e=>{
+    if(unsaved()){e.preventDefault();e.returnValue=''}
+  })
+  const hint='双击改名，可撤销。点「另存为 HTML」保存副本。分享前请检查所有画布、笔记和附件。'
   function outline(root,data){
     const head=document.createElement('h1')
     head.textContent='多木 · '+data.sheets[0].root.title
     root.replaceChildren(head)
     const tip=document.createElement('p')
-    tip.textContent='当前为文字预览。下载 HTML 后用浏览器打开，即可查看彩色导图和编辑。'
+    tip.textContent='当前为文字预览。下载 HTML 后用浏览器打开。双击主题改名，编辑后点「另存为 HTML」。'
     root.append(tip)
     function list(nodes){
       const ul=document.createElement('ul')
@@ -44,6 +56,8 @@
     a.href=URL.createObjectURL(blob)
     a.download=(book.s.root.title.replace(/[^\p{L}\p{N} _-]/gu,'_').trim().slice(0,54)||'Domu')+'.'+type
     a.click()
+    if(book.dirty)downloadRequested=JSON.stringify(book.data)
+    saveState()
     setTimeout(()=>URL.revokeObjectURL(a.href),60000)
     status('已请求下载新副本。请在浏览器下载列表中确认，原文件保持不变。')
   }
@@ -80,7 +94,7 @@
     svg=next;w=out.w;h=out.h
     canvas.replaceChildren(svg)
     canvas.style.background=Diagram.col(s.bg,'#ffffff')
-    document.title=s.root.title+' · 多木思维导图'
+    saveState()
     $('sheet').replaceChildren(...book.data.sheets.map((p,i)=>new Option(p.name,i)))
     $('sheet').value=book.page
     $('count').textContent=B.list(s).length+' 个主题'
@@ -93,25 +107,51 @@
   function change(fn){
     try{book.edit(fn);render()}catch(e){status(e.message)}
   }
+  function swap(data,created=false){
+    // Build a separate history so a failed import cannot erase undo/redo.
+    const next=new B.History(data)
+    if(created)next.saved=''
+    const previous=book, pending=downloadRequested
+    try{
+      book=next;downloadRequested=null;render()
+    }catch(error){
+      book=previous;downloadRequested=pending;render();throw error
+    }
+  }
+  const canSwitch=()=>!book.dirty||confirm('当前导图有修改。确认已另存或不需要保留，再继续。')
   function edit(mode){
     action=mode
-    $('prompt').textContent={rename:'修改主题',child:'添加子主题',peer:'添加同级主题'}[mode]
+    $('fieldError').textContent=''
+    $('value').removeAttribute('aria-invalid')
+    $('prompt').textContent={new:'新建导图 · 输入中心主题',rename:'修改主题',child:'添加子主题',peer:'添加同级主题'}[mode]
     $('value').value=mode==='rename'?selected.title:''
     $('dialog').showModal();$('value').select()
   }
   function commit(){
     const value=$('value').value.trim()
-    if(!value)return
+    if(!value){
+      $('fieldError').textContent='请输入主题名称，或点取消保留原图。'
+      $('value').setAttribute('aria-invalid','true');$('value').focus();return
+    }
+    if(action==='new'){
+      if(!canSwitch())return
+      const sheet=B.sheet(1,true);sheet.root.title=value
+      swap(B.book(sheet),true)
+      $('dialog').close();canvas.focus({preventScroll:true})
+      status('按 Tab 添加第一个分支，完成后另存为 HTML。');return
+    }
     $('dialog').close()
     change(s=>{
       if(action==='rename'){
         if(selected.title!==value){selected.title=value;delete selected.runs}
       }else book.sel=[B.add(s,selected.id,action,B.node(value)).id]
     })
+    canvas.focus({preventScroll:true})
   }
+  $('value').oninput=()=>{$('fieldError').textContent='';$('value').removeAttribute('aria-invalid')}
   $('value').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();commit()}}
   $('ok').onclick=commit;$('cancel').onclick=()=>$('dialog').close()
-  for(const key of ['rename','peer','child'])$(key).onclick=()=>edit(key)
+  for(const key of ['new','rename','peer','child'])$(key).onclick=()=>edit(key)
   $('remove').onclick=()=>change(s=>{
     if(selected.children.length&&!confirm('删除该主题和下级分支？可撤销。'))return
     book.sel=[B.index(s).get(selected.id).p?.id||s.root.id]
@@ -130,20 +170,23 @@
   $('open').onclick=()=>$('file').click()
   $('file').onchange=async e=>{
     const f=e.target.files[0];e.target.value=''
-    if(!f||book.dirty&&!confirm('切换文件会丢弃当前修改。已另存副本吗？'))return
-    const before=book.snap()
+    if(!f)return
+    if(!f.size||f.size>24*1024*1024||!/[.]branchmap$/i.test(f.name)){
+      status('请选择非空且不超过 24 MiB 的 .branchmap 文件。当前导图未更改。');return
+    }
     try{
-      if(f.size>24*1024*1024||!/[.]branchmap$/i.test(f.name))throw Error('请打开 24 MiB 以内的 .branchmap 文件。')
-      const data=B.validate(JSON.parse(await f.text()))
-      Diagram.layout(data.sheets[0])
-      book.reset(data);render()
-    }catch(err){book.restore(before);render();status('未打开文件。'+err.message)}
+      const raw=await f.text()
+      const data=B.validate(JSON.parse(raw))
+      if(canSwitch())swap(data)
+    }catch{
+      status('未打开文件，当前导图和撤销记录已保留。请检查文件是否完整。加密文档请用多木 App 打开。')
+    }
   }
   canvas.ondblclick=e=>{if(e.target.closest('[data-node]'))edit('rename')}
   canvas.onpointerdown=e=>{
     if(e.button!==0)return
     const g=e.target.closest('[data-node]')
-    if(g){document.activeElement?.blur();select(g.dataset.node);if(e.target.closest('[data-fold]'))$('fold').click();return}
+    if(g){canvas.focus({preventScroll:true});select(g.dataset.node);if(e.target.closest('[data-fold]'))$('fold').click();return}
     drag={id:e.pointerId,dx:e.clientX-x,dy:e.clientY-y};canvas.setPointerCapture(e.pointerId)
   }
   canvas.onpointermove=e=>{if(drag?.id===e.pointerId){x=e.clientX-drag.dx;y=e.clientY-drag.dy;transform()}}
@@ -156,9 +199,10 @@
   document.addEventListener('keydown',e=>{
     if(e.isComposing||$('dialog').open||e.target.matches('select,input'))return
     const k=e.key.toLowerCase(),cmd=e.ctrlKey||e.metaKey
+    const onMap=e.target===document.body||e.target===canvas
     const id=cmd?(k==='z'?(e.shiftKey?'redo':'undo'):k==='s'?'save':null):
-      k==='tab'&&!e.shiftKey&&e.target===document.body?'child':k==='f2'?'rename':
-      k==='enter'&&e.target===document.body?'peer':['delete','backspace'].includes(k)?'remove':null
+      k==='tab'&&!e.shiftKey&&onMap?'child':k==='f2'?'rename':
+      k==='enter'&&onMap?'peer':['delete','backspace'].includes(k)?'remove':null
     if(id){e.preventDefault();$(id).click()}
   })
   window.addEventListener('resize',fit)
