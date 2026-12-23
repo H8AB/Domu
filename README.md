@@ -24,9 +24,9 @@ Select **Help → Create MCP Configuration** for WorkBuddy, Codex and other clie
 
 The [Chinese WorkBuddy expert](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.2.2) turns ideas, notes and goals into editable mind maps. Start with a topic, paste your notes or ask for the first steps toward a goal.
 
-**[Open Domu 1.1.2 in WorkBuddy](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf)** · Free in the marketplace since December 20, 2026. Search for **多木思维导图** by **H8AB**. You can start a conversation without downloading the ZIP.
+**[Open Domu 1.2.2 in WorkBuddy](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf)** for free, or search the expert marketplace for **多木思维导图** by **H8AB**. No ZIP download is required.
 
-**GitHub offers 1.2.2. WorkBuddy 1.2.0 is awaiting publication.** The GitHub package can already deliver self-contained HTML maps. Download the HTML and open it in a modern browser to view, edit and save a copy offline. For an older .branchmap file, open the [browser editor](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.2/Domu-Open-zh-CN-1.2.2.html) and choose 打开导图. Recipients need no Domu installation, Node.js or account.
+**Open the HTML map first.** Download it, open it in a browser, double-click a topic to rename it and choose **另存为 HTML** (Save as HTML) to save an editable copy. You can work offline without installing Domu. If you only have a `.branchmap` file, download the [browser editor](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.2/Domu-Open-zh-CN-1.2.2.html), open it and choose **打开导图** (Open map).
 
 You can change direction after a starter. Ask for an overview of tea culture to map varieties, regions and tasting. Ask how to prepare a talk to get a plan. Request a first-step highlight to save it in blue with white text in the editable file.
 

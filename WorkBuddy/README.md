@@ -4,11 +4,11 @@
 
 ## 在 WorkBuddy 里试用
 
-[多木思维导图](https://www.workbuddy.cn/) 1.1.2 已于 2026 年 12 月 20 日在 WorkBuddy 免费公开上架。在 WorkBuddy 专家市场搜索「多木思维导图」，核对花名「多木」。
+**[在 WorkBuddy 打开多木思维导图 1.2.2](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf)**。专家已免费上架，也可在 WorkBuddy 专家市场搜索「多木思维导图」，选择 **H8AB** 发布的版本，无需下载 ZIP。
 
 可以随时换话题。比如刚聊到计划，接着说“介绍茶文化”，多木会围绕茶种、产区和品饮作图。说“如何准备茶文化分享”才会拆解准备步骤。要求突出第一步时，新文件会保存蓝底白字的样式。
 
-**本地核对记录 · 2026 年 12 月 20 日**　后台显示 1.2.0 待发布，市场公开页仍为 1.1.2。此目录提供 GitHub 版 1.2.2。 GitHub 包已提供免安装导图。拿到 HTML 后下载到本地，用新版浏览器直接打开即可看图、修改主题和另存。只有旧的 .branchmap 时，先打开[离线浏览器版](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.2/Domu-Open-zh-CN-1.2.2.html)，再点「打开导图」选择文件。接收方无需多木 App、Node.js 或账号。
+**先打开 HTML 导图。** 下载后用浏览器打开，双击主题改名，点「另存为 HTML」保存可继续编辑的副本。即使没有安装多木 App，也能离线编辑。如果只有 `.branchmap` 文件，先下载[离线浏览器版](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.2/Domu-Open-zh-CN-1.2.2.html)，打开后点「打开导图」选择文件。 如果 Mac 已将多木设为 `.branchmap` 的默认应用，也可在 WorkBuddy 产物菜单中选择「在默认应用打开」。
 
 ### 直接打开和分享
 
@@ -20,7 +20,7 @@
 
 脚本 create 和 accept 默认生成两份文件。仅需 HTML 时把 output 写成新文件名如 旅行.html。仅需原生文档时用 .branchmap 文件名并传 browser 为 false。可用 `{"action":"preview","source":"原图.branchmap","output":"分享.html"}` 从现有导图生成浏览器副本。
 
-### 1.2.0 的三种开场
+### 三种开场方式
 
 - 和我一起做张思维导图吧，先问我想梳理什么。
 - 我会把笔记贴在这里，请先等我发来内容，再帮我画出重点和联系。

@@ -24,9 +24,9 @@
 
 [多木思维导图专家](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.2.2)能帮你把想法和笔记整理成可编辑的思维导图。你可以给出一个主题探索不同方向，粘贴笔记梳理知识，或把目标拆成具体步骤。
 
-**[多木思维导图 1.1.2](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) 已于 2026 年 12 月 20 日在 WorkBuddy 免费公开上架。** 可在专家市场搜索「多木思维导图」，选择开发者 **H8AB**，直接开始对话，无需下载 ZIP。
+**[在 WorkBuddy 打开多木思维导图 1.2.2](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf)**。专家已免费上架，也可在 WorkBuddy 专家市场搜索「多木思维导图」，选择 **H8AB** 发布的版本，无需下载 ZIP。
 
-**GitHub 专家版为 1.2.2，WorkBuddy 1.2.0 仍待发布。** GitHub 包已提供免安装导图。拿到 HTML 后下载到本地，用新版浏览器直接打开即可看图、修改主题和另存。只有旧的 .branchmap 时，先打开[离线浏览器版](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.2/Domu-Open-zh-CN-1.2.2.html)，再点「打开导图」选择文件。接收方无需多木 App、Node.js 或账号。
+**先打开 HTML 导图。** 下载后用浏览器打开，双击主题改名，点「另存为 HTML」保存可继续编辑的副本。即使没有安装多木 App，也能离线编辑。如果只有 `.branchmap` 文件，先下载[离线浏览器版](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.2/Domu-Open-zh-CN-1.2.2.html)，打开后点「打开导图」选择文件。
 
 可以随时换话题。比如刚聊到计划，接着说“介绍茶文化”，多木会围绕茶种、产区和品饮作图。说“如何准备茶文化分享”才会拆解准备步骤。要求突出第一步时，新文件会保存蓝底白字的样式。
 
