@@ -104,7 +104,7 @@ function saveFiles(files) {
 function writeNew(name,data,kind){return saveFiles([{name,data,kind}])[0]}
 function opening(native,browser) {
   const steps=[]
-  if(browser)steps.push('先下载 HTML，用浏览器打开即可编辑，无需安装多木。双击主题改名，点「撤销」可还原，编辑后点「另存为 HTML」。')
+  if(browser)steps.push('用浏览器打开 HTML 就能改。要打印或交 PDF，点「保存导图 → 保存为 PDF」，核对范围再点「保存 PDF」。要图片，点「导出」选 PNG，右键点预览图选「图片另存为…」。要接着改，点「保存导图 → 另存为 HTML」。发给别人看，选中分支点「分享」，核对预览后复制图片或文字。')
   if(native)steps.push('若 WorkBuddy 无法预览 .branchmap，已安装并关联多木时，可在产物菜单选「在默认应用打开」。双击主题改名，⌘Z 撤销，⌘S 保存。')
   if(native&&browser)steps.push('两份文件独立保存，不会自动同步。')
   if(native&&!browser)steps.push('没有多木时可要求再生成可编辑 HTML。')

@@ -1,6 +1,6 @@
 {
   "name": "domu-mindmap-expert",
-  "version": "1.2.2",
+  "version": "1.2.9",
   "description": "Brainstorm ideas, organize notes and plan projects with editable mind maps. Search across sheets, review tasks and suggest changes.",
   "author": {
     "name": "Domu"
@@ -34,7 +34,7 @@
     "en": "Domu Mind Maps"
   },
   "displayDescription": {
-    "zh": "把想法、笔记和目标画成思维导图。多木会按内容选择布局，生成的导图可直接用浏览器打开和编辑。",
+    "zh": "把想法、笔记和计划画成导图。点主题就能改，整图或分支可导出为 PDF、图片和 Word 大纲。",
     "en": "Map ideas, notes and plans with layouts matched to your content. Open and edit the result in your browser, even offline."
   },
   "avatar": "avatars/domu.png",
@@ -56,20 +56,20 @@
   ],
   "quickPrompts": [
     {
-      "zh": "和我一起做张思维导图吧，先问我想梳理什么。",
-      "en": "Help me make a mind map. Start by asking what I want to explore."
+      "zh": "下周店里要上架一款便携咖啡机，帮我把上架前、当天和后三天的任务画成导图，我想打印出来跟团队核对。",
+      "en": "Our store is launching a portable coffee maker next week. Map what to do before launch, on launch day and in the three days after so I can print it for our team."
     },
     {
-      "zh": "我会把笔记贴在这里，请先等我发来内容，再帮我画出重点和联系。",
-      "en": "Wait for me to paste my notes here, then map the key ideas and connections."
+      "zh": "拿铁、美式和卡布奇诺有什么区别？帮我画张对比图，我想发给朋友。",
+      "en": "How do lattes, Americanos and cappuccinos differ? Make a comparison map I can share with friends."
     },
     {
-      "zh": "我想从一个想法出发，看看能画出什么，也想知道可以从哪里开始。",
-      "en": "Help me explore an idea on a mind map and find a place to start."
+      "zh": "刚开完会，小陈写文案，我做海报，周五交稿，发布时间还没定。帮我画张分工图。",
+      "en": "Our meeting just ended. Chen writes the copy and I design the poster. Drafts are due Friday. Map our roles and flag the undecided launch date."
     }
   ],
   "defaultInitPrompt": {
-    "zh": "和我一起做张思维导图吧，先问我想梳理什么。",
-    "en": "Help me make a mind map. Start by asking what I want to explore."
+    "zh": "下周店里要上架一款便携咖啡机，帮我把上架前、当天和后三天的任务画成导图，我想打印出来跟团队核对。",
+    "en": "Our store is launching a portable coffee maker next week. Map what to do before launch, on launch day and in the three days after so I can print it for our team."
   }
 }

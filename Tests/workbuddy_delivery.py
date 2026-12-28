@@ -16,7 +16,12 @@ with tempfile.TemporaryDirectory(dir=root/'work') as tmp, zipfile.ZipFile(sys.ar
     archive.extractall(base/'package')
     cli = base/'package/skills/domu-mindmap/scripts/domu.cjs'
     meta = json.loads(archive.read('.codebuddy-plugin/plugin.json'))
-    assert '等我' in meta['quickPrompts'][1]['zh'] and 'Wait' in meta['quickPrompts'][1]['en']
+    assert len(meta['quickPrompts']) == 3
+    for prompt, key in zip(meta['quickPrompts'], ['便携咖啡机','拿铁','周五']):
+        assert key in prompt['zh'] and '我' in prompt['zh'] and prompt['en'].strip()
+        assert not any(t in prompt['zh'] for t in ['等我', '先问我', '请等待', '我会贴'])
+        assert 'Wait' not in prompt['en']
+    assert meta['defaultInitPrompt']==meta['quickPrompts'][0]
     for name in ('agents/domu-planner.md', 'skills/domu-mindmap/SKILL.md'):
         doc = archive.read(name).decode()
         assert '零工具调用' in doc and 'pendingFacts' in doc and 'browser.output' in doc

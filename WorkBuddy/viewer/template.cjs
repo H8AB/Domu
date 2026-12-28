@@ -6,7 +6,7 @@ function list(nodes){
     (n.children.length?list(n.children):'')+'</li>').join('')+'</ul>'
 }
 module.exports=data=>{
-  const outline='<p>当前为文字预览。下载 HTML 后用浏览器打开。双击主题改名，编辑后点「另存为 HTML」。</p>'+
+  const outline='<p>当前为文字预览。请下载 HTML 后用浏览器打开，或在 WorkBuddy 里选「更多操作 → 在外部浏览器打开」。改好后点「保存导图」。</p>'+
     data.sheets.map(s=>'<h2>'+esc(s.name)+'</h2>'+list([s.root,...s.free])).join('')
   const payload=JSON.stringify(data).replace(/</g,'\\u003c')
   return shell.replace(/__BOOK__|__OUTLINE__/g,token=>token==='__BOOK__'?payload:outline)

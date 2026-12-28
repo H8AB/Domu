@@ -1,30 +1,32 @@
 # Domu Mind Maps for WorkBuddy
 
-[简体中文](README.md) · [Download the offline browser editor (Chinese UI)](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.2/Domu-Open-zh-CN-1.2.2.html) · [Expert ZIP 1.2.2](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.2/Domu-WorkBuddy-Expert-zh-CN-1.2.2.zip) · [Checksums and release notes](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.2.2) · [Domu for Mac](https://github.com/H8AB/Domu/releases/tag/v1.3.1)
+[简体中文](README.md) · [Download the offline browser editor (Chinese UI)](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.9/Domu-Open-zh-CN-1.2.9.html) · [Expert ZIP 1.2.9](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.9/Domu-WorkBuddy-Expert-zh-CN-1.2.9.zip) · [Checksums and release notes](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.2.9) · [Domu for Mac](https://github.com/H8AB/Domu/releases/tag/v1.3.1)
 
 ## Try the expert in WorkBuddy
 
-**[Open Domu 1.2.2 in WorkBuddy](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf)** for free, or search the expert marketplace for **多木思维导图** by **H8AB**. No ZIP download is required.
+**[Open Domu in WorkBuddy](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf)** for free, or search the expert marketplace for **多木思维导图** by **H8AB**. No ZIP download is required.
 
 You can change direction after a starter. Ask for an overview of tea culture to map varieties, regions and tasting. Ask how to prepare a talk to get a plan. Request a first-step highlight to save it in blue with white text in the editable file.
 
-**Open the HTML map first.** Download it, open it in a browser, double-click a topic to rename it and choose **另存为 HTML** (Save as HTML) to save an editable copy. You can work offline without installing Domu. If you only have a `.branchmap` file, download the [browser editor](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.2/Domu-Open-zh-CN-1.2.2.html), open it and choose **打开导图** (Open map). On a Mac with Domu set as the default app for `.branchmap`, choose **在默认应用打开** (Open in default app) from the WorkBuddy file menu.
+**Browser editor 1.2.9** supports inline editing, task status under 整理, and cross-sheet search under 大纲. Export a map or a branch as a single-page diagram-only PDF. If the host blocks downloads, copy the private backup, open the original HTML in a browser and restore via 文件 → 粘贴备份，恢复导图. Check WorkBuddy for the available marketplace version.
+
+**Open the HTML map first.** Download it, open it in a browser, click a topic to rename it and choose **另存为 HTML** (Save as HTML) to save an editable copy. You can work offline without installing Domu. If you only have a `.branchmap` file, download the [browser editor](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.9/Domu-Open-zh-CN-1.2.9.html), open it and choose **文件 → 打开多木文件** (Open map). On a Mac with Domu set as the default app for `.branchmap`, choose **在默认应用打开** (Open in default app) from the WorkBuddy file menu.
 
 ### Opening and sharing maps
 
 1. Ask for an HTML map with the order of your notes preserved. The task environment must be able to run the file helper. Text-only environments can return an outline.
-2. If a preview shows text or an attachment, download the HTML and open it locally. Double-click a topic to rename it. Select it and press Tab to add a child. Switch layouts, sheets and numbering in the toolbar and footer.
-3. Use 另存为 HTML and check the download list for your new copy. Use 导出 .branchmap to continue editing in the Mac app. Copies are independent. Only open trusted files. Review all sheets, hidden branches, notes and attachments before sharing the full document.
+2. If a preview shows text or an attachment, download the HTML and open it locally. Click a topic to rename it. Select it and press Tab to add a child. Switch layouts, sheets and numbering in the toolbar and footer.
+3. Use 保存导图 → 另存为 HTML and check the download list for your new copy. Use 保存导图 → 保存为 .branchmap to continue editing in the Mac app. Copies are independent. Only open trusted files. Review all sheets, hidden branches, notes and attachments before sharing the full document.
 
-Each new sheet gets its own layout. Short sequences run horizontally and longer plans vertically. Comparisons, causes, hierarchies, outlines and checklists use different structures. The notes starter asks the expert to wait for input. The helper never lists the workspace. Flags for prices and opening hours are heuristics. Check the original sources.
+Each new sheet gets its own layout. Short sequences run horizontally and longer plans vertically. Comparisons, causes, hierarchies, outlines and checklists use different structures. The expert waits if you say you will paste notes later. The helper never lists the workspace. Flags for prices and opening hours are heuristics. Check the original sources.
 
 The create and accept actions generate both files by default. Use an HTML output filename for HTML alone. For native output only, use a .branchmap filename and set browser to false. Convert an existing map with `{"action":"preview","source":"map.branchmap","output":"share.html"}`.
 
 ### Conversation starters
 
-- Help me make a mind map. Start by asking what I want to explore.
-- Wait for me to paste my notes here, then map the key ideas and connections.
-- Help me explore an idea on a mind map and find a place to start.
+- Our store is launching a portable coffee maker next week. Map what to do before launch, on launch day and in the three days after so I can print it for our team.
+- How do lattes, Americanos and cappuccinos differ? Make a comparison map I can share with friends.
+- Our meeting just ended. Chen writes the copy and I design the poster. Drafts are due Friday. Map our roles and flag the undecided launch date.
 
 You can also share a specific topic, such as “I want to start a neighborhood book club. Map out three ways to run our first meeting.” You can chat without downloading the ZIP or connecting a Mac.
 
@@ -71,9 +73,9 @@ From the repository root, use an existing Python 3.9+ and Node.js 18+. On Window
 
 ```sh
 python3 WorkBuddy/package-expert.py
-python3 Tests/workbuddy_expert.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.2.zip
-python3 Tests/workbuddy_starters.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.2.zip
-python3 Tests/workbuddy_delivery.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.2.zip
+python3 Tests/workbuddy_expert.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.9.zip
+python3 Tests/workbuddy_starters.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.9.zip
+python3 Tests/workbuddy_delivery.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.9.zip
 ```
 
 The builder uses the committed icon and shared document model. It writes the ZIP and SHA-256 file to `dist` without building the Mac app. See [verification](../docs/testing.md) for the optional live tests and environments tested.

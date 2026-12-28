@@ -32,6 +32,196 @@ article{max-width:900px;margin:36px auto;padding:0 24px;overflow-wrap:anywhere}a
 #fieldError{color:#a72b26;margin-bottom:10px;font-size:13px}
 #fieldError:empty{display:none}
 @media(max-width:455px){header svg{display:none}header button{font-size:12px;padding:4px 6px}footer{flex-wrap:wrap}#state:not(:empty){order:1;width:100%}}
+header{flex-wrap:wrap}header #files{margin-left:auto}nav{flex-wrap:wrap}nav button,footer button{background:white;border-color:#dce3ed}nav,footer{gap:4px}
+dialog{max-height:90dvh;overflow:auto}dialog h2{font-size:18px;margin:0 0 10px}dialog p{margin:8px 0;white-space:pre-line}dialog textarea{width:100%;height:90px;resize:vertical}dialog button{white-space:normal}dialog .row{flex-wrap:wrap}#panel img{width:100%;max-height:42vh;object-fit:contain}#panel .options{display:grid;gap:8px}#panel .options button{text-align:left}#panel .close{float:right}#panel summary{cursor:pointer;padding:9px 0;color:#194da5}
+@media(max-width:940px){header small{display:none}nav{padding:5px}nav button,nav select,footer button{font-size:13px;padding:4px 7px}nav i{display:none}#layout{max-width:44vw;margin-left:0}footer{flex-wrap:wrap}}
+@media(max-width:460px){header svg,header b,footer #print{display:none}header #files{margin-left:0}header #save{margin-left:auto}header button{font-size:14px;padding:5px 9px}nav button{min-height:32px}#status{padding:5px 10px}}
+:root{--ink:#1c3048;--line:#dbe3ec;--blue:#225bc3}
+body{color:var(--ink)}
+header,nav,footer{padding:9px 14px;gap:6px;flex-wrap:wrap;overflow:visible}
+header #files{margin:0}header #save{margin-left:auto}
+header b{margin-right:9px}#state{font-size:12px}#share{color:#184ba4;background:#edf4ff;border-color:#d5e5ff}
+button{font-weight:500;min-height:37px;transition:background .12s}
+nav button{border-color:transparent;background:transparent}
+nav{background:#f5f8fc;padding-block:5px;gap:3px}
+nav i{display:block}nav em{font-style:normal;margin-left:4px}nav span{font-size:17px;line-height:1}
+#child{background:white;border-color:#d5e1ef;color:#194eab}
+nav #organize{margin-left:auto}
+#space{position:relative;display:flex;min-height:0;overflow:hidden}
+main{flex:1;min-width:0;background-image:radial-gradient(#e3e9f2 .7px,transparent .8px);background-size:17px 17px}
+main:focus-visible{box-shadow:inset 0 0 0 2px #5288eb}
+#outline{width:min(275px,34vw);background:white;display:flex;flex-direction:column;min-height:0;padding:10px;border-right:1px solid var(--line);z-index:2}
+#outline>div{display:flex;gap:4px}#query{min-width:0;flex:1;cursor:text}
+#rows{overflow:auto;min-height:0;margin-top:8px;overflow-wrap:anywhere}
+#rows button{display:block;width:100%;padding-block:5px;text-align:left;border:0;overflow-wrap:anywhere}
+[aria-current=true],button[aria-expanded=true],button[aria-pressed=true]{color:#184ba4;background:#e8f1ff;border-color:#b6d2ff}
+[data-node].target>:first-child{stroke:#09846c;stroke-width:5;fill:#b5f4dd}
+[data-node].selected>:first-child{stroke-dasharray:none;stroke-width:2.8;stroke:#2865ce}
+#status{overflow-wrap:anywhere;font-size:12px;line-height:1.6;padding:6px 14px;max-height:12vh}
+footer{border-bottom:0;gap:5px;padding-block:7px}
+#style{margin-right:auto}#sheet{max-width:150px}#count{margin-right:5px;font-size:12px}
+#more,#less{font-size:18px;line-height:1;min-width:36px}
+#remove{color:#a32c35;background:#fff6f6;margin-top:8px}
+dialog{max-height:92vh;max-height:92dvh;overflow:auto;overflow-wrap:anywhere}
+dialog h2{padding-top:4px}
+dialog strong{display:block;max-height:27vh;overflow:auto}
+dialog button{overflow-wrap:anywhere}
+#panel{width:min(460px,95vw)}
+#panel #layout{max-width:100%;width:100%;margin:0}
+#panel .options{clear:both}#panel .options button{padding:10px 14px}
+#panel .choices{display:flex;flex-wrap:wrap;gap:6px}
+#panel .choices button{flex:auto}
+#panel #preview{display:block;max-height:38dvh;border:1px solid var(--line);border-radius:9px}
+#panel #preview[hidden]{display:none}
+#panel .tip{background:#edf4ff;color:#13478e;padding:9px 12px;border-radius:9px}
+#panel #allLabel{margin-top:8px;cursor:pointer}
+#panel input[type=checkbox]{width:auto;min-height:0;margin:10px 5px 0 0;accent-color:var(--blue)}
+.muted,#scope,#imageNote{color:#536682;font-size:13px;clear:both}
+#feedback,#receipt,#problem{font-weight:500;color:#144f94}
+#problem{color:#a32c35}
+#panel textarea{font:13px/1.5 system-ui;border:1px solid var(--line);border-radius:8px;padding:8px}
+@media(max-width:700px){
+  header,nav,footer{padding:6px 8px;gap:4px}
+  nav i,header b,#count{display:none}
+  nav button,footer button{font-size:13px;min-height:36px;padding:5px 7px}
+  nav button{flex:1}nav #child{flex:1.4}
+  #outline{position:absolute;inset:0 auto 0 0;width:min(82vw,310px);box-shadow:8px 0 18px #21427013}
+  #sheet{max-width:85px}
+}
+@media(max-width:505px){
+  header svg,nav em{display:none}
+  header button{font-size:13px;padding:5px 7px}
+  nav{gap:2px;padding:4px 5px}
+  nav button{font-size:13px;padding-inline:4px}
+  #undo,#redo{flex:0 0 32px}
+  #state:not(:empty){order:0;width:auto;font-size:11px}
+  #sheet{max-width:64px}
+  dialog{padding:15px}#status{padding:6px 9px}
+}
+@media(max-width:374px){
+  nav button,footer button,header button{font-size:12px;padding-inline:4px}
+  #undo,#redo{flex-basis:28px}
+  #sheet{max-width:49px}
+  footer{padding-inline:4px;gap:2px}
+}
+@media print{#outline{display:none}#space{display:block;overflow:visible}}
+header svg{margin-right:0}
+#undo span,#redo span{font:18px/1 Arial,sans-serif}
+#sheet[hidden]{display:none}
+[hidden]{display:none!important}
+#which{min-height:12px;max-height:19vh;overflow:auto}
+#preview{object-fit:contain}
+#panel #scope{padding-top:8px}
+nav svg{vertical-align:middle}nav em{vertical-align:middle}
+nav #organize{margin-left:0}
+dialog::backdrop{background:#12264442;backdrop-filter:blur(3px)}
+#status{min-height:31px}
+#dialog{width:min(400px,94vw)}
+#dialog input{font-size:16px}
+#dialog #prompt{font-size:15px}
+#state:not(:empty){white-space:nowrap}
+@media (max-width:375px){#state:not(:empty){font-size:11px}header{padding-inline:6px;gap:3px}}
+@media(min-width:620px){#find:after{content:" · 查找"}#organize:after{content:"与删除"}}
+#formatBox{clear:both;display:grid;gap:6px;margin-bottom:10px}
+#formatBox label{font-weight:600}
+#format{width:100%;min-height:41px;border:1px solid #789dde;font-size:15px}
+#formatBox .muted{margin:0}
+#panel #scope{margin:4px 0 8px;padding:0}
+#panel #imageTools{clear:both;padding-top:7px}
+#panel #preview{max-height:30vh}
+#panel #imageTools:not(.sharing) #preview{max-height:24vh}
+#panel #actions{position:sticky;bottom:0;background:white;padding:6px 0;z-index:1}
+#panel #receipt:not(:empty){background:#eef5ff;padding:8px 12px;border-radius:9px;margin-top:4px}
+#panel #receipt:empty{display:none}
+#panel .choices button{padding-inline:6px}
+#panel #printScope{margin-top:4px}
+#panel #how{font-size:13px}
+#panel #previewText{background:#f3f6fb;border-radius:8px;color:#243c59;white-space:pre-wrap;overflow:auto;max-height:23vh;overflow-wrap:anywhere;font:14px/1.6 system-ui;padding:9px}
+@media(max-height:540px){#panel{padding:12px}#panel #preview{max-height:17vh}}
+#value{font:16px/1.5 system-ui;padding:9px 12px;border-radius:9px;border:1px solid #a5b9d7;margin-top:10px;min-height:68px;max-height:28dvh}
+#value:focus{outline:2px solid #4881ea}
+#typeTip{margin:3px 0 13px}
+#matches{padding:5px 3px 0}
+#rows small,#destList small{display:block;font-size:12px;color:#536682;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#destList{max-height:36dvh;overflow:auto;margin-bottom:12px}
+#destList button{display:block;width:100%;text-align:left;border:0;min-height:44px}
+#destList button[aria-pressed=true]{box-shadow:inset 4px 0 #225bc3}
+#proceed{color:white;background:#ae2735}
+#destQuery{margin:4px 0 9px}
+#helpTools h3{font-size:15px;color:#1c54a4;margin-bottom:0}
+#panel h2{padding-right:54px}
+#panel #back{position:sticky;top:0;z-index:3}
+#panel #back:hover{background:#edf4ff}
+#panel .tip{margin:5px 0;font-size:13px;padding:6px 9px}
+#panel #receipt:not(:empty){margin:0;padding:7px 10px;max-height:19dvh;overflow:auto;font-size:13px}
+#resultBar{position:sticky;bottom:0;z-index:2;background:white;box-shadow:0 -6px 6px #ffffffbf}
+#panel #imageNote{margin:4px 0}
+#panel #imageTools .choices button[aria-pressed=true]{border-color:#477adb;font-weight:600}
+#preview{cursor:zoom-in}
+#bigPicture{width:96vw;max-width:96vw;padding:12px}
+#bigPicture section{max-height:73dvh;overflow:auto}
+#bigPicture img{display:block;max-width:100%;margin:auto}
+#bigPicture img.detail{max-width:none}
+#bigPicture .row{margin-bottom:8px;justify-content:space-between}
+#organizeTools{grid-template-columns:repeat(2,minmax(0,1fr))}
+#organizeTools p,#organizeTools #indent,#organizeTools #moveTo{grid-column:1/-1}
+#panel #organizeTools button{padding:9px;text-align:center}
+#organizeTools #remove{margin:0}
+#panel #organizeTools #duplicate{grid-column:1/-1}
+#organizeTools #keep[hidden]+#remove{grid-column:1/-1}
+#status{height:32px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#quick.docked{border-radius:10px;box-shadow:none}
+nav:has(+ #space){min-height:44px}
+#quick button:hover:enabled{background:#345886;color:#fff}
+@media(pointer:coarse){#quick button{min-height:40px}button{min-height:40px}#value,#query,#destQuery,#format{font-size:16px}}
+@media(max-height:440px){
+  header,nav,footer{padding-block:3px}
+  #status{font-size:11px;padding-block:2px;height:22px}
+  #organizeTools p{margin:1px 0}
+  #panel .options{gap:5px}
+  #panel #organizeTools button{padding:5px}
+  #panel #actions{padding:3px 0}
+}
+@media print{
+  #quick,#panel,#dialog,#bigPicture,header,nav,footer,#status,#outline{display:none!important}
+  #space,#editor{display:block!important;overflow:visible!important;height:auto!important}
+  main:focus-visible{box-shadow:none}
+}
+#status{height:48px;max-height:none;line-height:18px;padding-block:6px;white-space:normal;overflow:auto;display:flex;align-items:safe center}
+#editor:has(~ #quick.docked:not([hidden])) #status{color:transparent;background:#eef4fe;overflow:hidden}
+#quick.docked{box-shadow:0 0 0 2px #eef4fe}
+@media(max-height:440px){#status{padding-block:3px;height:44px}}
+@media(pointer:coarse){#status{height:50px}}
+#extraLabel:not([hidden]){display:block;cursor:pointer;font-size:13px}
+
+@media print{#canvas [data-node].selected>:first-child{stroke:none!important}}
+#quick{position:fixed;z-index:4;display:block;padding:5px;border-radius:13px;background:#183358;box-shadow:0 5px 18px #13294935;max-width:calc(100vw - 12px);overflow:auto;overscroll-behavior:contain}
+#direct{display:flex;align-items:center;gap:4px;padding:4px;background:white;border-radius:9px}
+#titleEdit{display:block;flex:1;min-width:0;height:36px;max-height:100px;padding:6px 8px;border:1px solid #8aaeed;background:#f2f7ff;border-radius:7px;resize:none;color:#152e51;line-height:22px;font-family:inherit;font-size:16px;outline:none;overflow-y:auto;overflow-wrap:anywhere}
+#titleEdit:focus{border-color:#3267cc;box-shadow:0 0 0 1px #3267cc}
+#titleEdit[aria-invalid=true]{border-color:#bf3a24;box-shadow:0 0 0 1px #bf3a24}
+#quick button{border:none;border-radius:7px;background:transparent;color:#fff;font-size:13px;padding:5px 7px;min-height:36px;white-space:nowrap;line-height:1.25}
+#quick button:hover:enabled,#quick button:focus-visible{background:#385b87;color:#fff}
+#quick #acceptEdit{background:#225bc3;color:white;font-weight:600;padding-inline:11px}
+#quick #acceptEdit:hover{background:#15449d}
+#quick #cancelEdit{color:#385174}
+#quick #cancelEdit:hover{background:#eaf0fa}
+#shortcuts{display:flex;align-items:center;justify-content:center;gap:2px;flex-wrap:wrap}
+#direct:not([hidden])+#shortcuts{padding-top:4px}
+#shortcuts button{flex:1}
+#shortcuts [data-action=child]{background:#34588b}
+#shortcuts [data-action=share]{color:#a2efe0}
+#editTip{display:block;color:#ffebc7;padding:2px 6px;font-size:12px}
+@media(max-width:410px){#quick button{padding-inline:4px;font-size:12px}#quick #acceptEdit{padding-inline:8px}#shortcuts{gap:1px}}
+@media(pointer:coarse){#quick button{min-height:40px}}
+@media print{#quick{display:none!important}}
+#quick.compact #shortcuts{display:none}
+#taskActions{grid-column:1/-1;display:flex;gap:6px}
+#taskActions button{flex:1}
+#taskActions button[aria-pressed=true],#pending[aria-pressed=true]{background:#e4f0ff;color:#14479c;border-color:#759fd9}
+#pending{margin-top:6px;text-align:left}
+#recover{margin:4px 0;padding:5px;color:#164b9d}
+#recover[hidden],#pending[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -39,22 +229,94 @@ article{max-width:900px;margin:36px auto;padding:0 24px;overflow-wrap:anywhere}a
 <section id="editor" hidden>
 <header>
 <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><g fill="none" stroke-width="3" stroke-linecap="round"><path stroke="#20b7a6" d="M18 28 6 16V9"/><path stroke="#ff9d22" d="M18 28V5"/><path stroke="#f86482" d="m18 24 11-10V9"/><path stroke="#507af0" d="m7 24 11 5 12-6"/></g><circle fill="#203565" cx="18" cy="29" r="5"/></svg>
-<b>多木</b><small>离线编辑 · 文件保存在你的设备上</small>
-<button id="new">新建</button><button id="open">打开导图</button><input type="file" accept=".branchmap" id="file" hidden>
-<button id="native" title="保存为多木文档">导出 .branchmap</button><button class="primary" id="save">另存为 HTML</button>
+<b>多木</b>
+<button id="files" aria-haspopup="dialog">文件</button><input type="file" accept=".branchmap" id="file" hidden>
+<span id="state" role="status"></span>
+<button id="save" class="primary">保存导图</button><button id="picture" title="导出 PDF、图片或大纲">导出</button><button id="share">分享</button>
 </header>
-<nav aria-label="编辑">
-<button id="child">＋ 子主题</button><button id="peer">＋ 同级</button><button id="rename">改名</button><button id="fold">折叠</button><button id="remove">删除</button>
-<i></i><button id="undo">撤销</button><button id="redo">重做</button>
-<select id="layout" aria-label="布局"></select><button id="numbers">编号</button>
+<nav aria-label="主题编辑">
+<button id="undo" title="撤销上一步 (Ctrl / ⌘ Z)" aria-label="撤销"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4L2.5 8.5 7 13M3 8.5h8a6 6 0 0 1 6 6v1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><em>撤销</em></button>
+<button id="redo" title="重做 (Ctrl / ⌘ Shift Z)" aria-label="重做"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path transform="translate(20 0) scale(-1 1)" d="M7 4L2.5 8.5 7 13M3 8.5h8a6 6 0 0 1 6 6v1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><em>重做</em></button><i></i>
+<button id="rename" title="点主题即可直接编辑，F2 打开改名窗口">改名</button><button id="child" title="加到选中主题下面 (Tab)">加子主题</button><button id="peer" title="加在选中主题后面 (Enter)">加同级</button><button id="fold">折叠</button><button id="organize" title="移动、调整层级或删除">整理</button>
 </nav>
-<main tabindex="-1" id="canvas" aria-label="导图画布"></main>
-<footer><select id="sheet" aria-label="画布"></select><span id="count"></span><span id="state" role="status"></span>
-<button id="less" aria-label="缩小">−</button><button id="fit" title="适合窗口">适合窗口</button><button id="more" aria-label="放大">＋</button>
-<button id="print">打印</button></footer>
+<section id="space">
+<aside id="outline" hidden><div><input id="query" type="search" placeholder="查找主题" aria-label="查找所有画布的主题"><button id="hideList">收起</button></div><button id="pending" hidden aria-pressed="false">只看待办</button><span id="matches" class="muted" role="status"></span><section id="rows"></section></aside>
+<main tabindex="0" id="canvas" aria-label="导图画布，方向键选主题，F2 改名，Tab 加子主题，Esc 退出编辑"></main>
+</section>
+<footer><button id="find" title="查找主题 (⌘ / Ctrl + F)" aria-expanded="false" aria-controls="outline" aria-label="大纲与查找">大纲</button>
+<select id="sheet" aria-label="切换画布"></select><span id="count"></span>
+<button id="style">布局</button>
+<button id="less" aria-label="缩小" title="缩小">−</button><button id="fit" title="显示整张图">全图</button><button id="more" aria-label="放大" title="放大">＋</button></footer>
 <div id="status" role="status"></div>
 </section>
-<dialog id="dialog"><strong id="prompt"></strong><input id="value" aria-label="主题名称" aria-describedby="fieldError"><div id="fieldError" role="alert"></div><div class="row"><button id="cancel">取消</button><button class="primary" id="ok">确定</button></div></dialog>
+<div id="quick" role="group" aria-label="编辑选中主题" hidden>
+<div id="direct">
+<textarea id="titleEdit" aria-label="直接编辑主题" rows="1" spellcheck="false" placeholder="输入主题名称" aria-describedby="editTip"></textarea>
+<button id="acceptEdit" type="button" title="确定修改（回车）">完成</button>
+<button id="cancelEdit" type="button" title="保留原文（Esc）">取消</button>
+</div>
+<div id="shortcuts">
+<button data-action="rename">改名</button><button data-action="child">加子主题</button><button data-action="peer">加同级</button><button data-action="fold">折叠</button><button data-action="organize">整理</button><button data-action="picture">导出</button><button data-action="share">分享</button>
+</div>
+<span id="editTip" role="status" hidden></span>
+</div>
+<dialog id="bigPicture" aria-label="查看导出图片"><div class="row"><button id="switchSize">查看原图大小</button><button id="closeBig">返回预览</button></div><section><img id="fullPreview" alt="导出范围放大预览"></section></dialog><dialog id="panel" aria-labelledby="panelTitle">
+<button class="close" id="back">关闭</button><h2 id="panelTitle">保存导图</h2>
+<div id="helpTools">
+<h3>编辑主题</h3>
+<p>点主题直接输入，回车完成，Esc 取消。加子主题或同级时可粘贴清单，每行生成一个主题。</p>
+<p>把分支拖到其他主题上，或点「整理」按名称找目标。只去掉一层时选「只删这层，保留下级」。</p>
+<p>点分支旁的「整理」可标为待办、已完成或恢复为普通主题。在「大纲」点「只看待办」集中查看未完成项。</p>
+<h3>查看大图</h3>
+<p>拖动空白处平移，双指捏合缩放。点「大纲」输入关键词可跨画布搜索，结果会显示所属画布和上级主题，点「全图」回到总览。</p>
+<h3>选中主题后的快捷键</h3>
+<p>方向键切换主题，F2 改名，Tab 加子主题，回车加同级，空格展开或折叠。按 Esc 收起操作栏，再按 Esc 离开画布。</p>
+<p>⌘ / Ctrl 配合 F 查找、D 复制分支、Z 撤销、Shift + Z 重做、S 保存。按 + / − 缩放，按 0 看全图。</p>
+<h3>保存与分享</h3>
+<p>继续编辑选「保存导图」中的 HTML。只发一部分，点分支旁的「分享」，先看范围。导出 PDF 或图片后仍需单独保存可编辑的导图。</p>
+</div>
+<div id="confirmTools"><p id="warning"></p><div class="row"><button id="stay">取消</button><button id="proceed">确认删除</button></div></div>
+<div id="moveTools"><p id="moveTitle"></p><input type="search" id="destQuery" placeholder="查找目标主题" aria-label="查找目标主题"><div id="destList"></div><div class="row"><button id="moveCancel">取消</button><button id="moveOK" class="primary" disabled>确认移动</button></div></div>
+<div id="organizeTools" class="options">
+<p id="which"></p>
+<div id="taskActions" role="group" aria-label="任务状态"><button id="taskNone">普通主题</button><button id="taskOpen">待办</button><button id="taskDone">已完成</button></div>
+<button id="up">移到前一项之前</button><button id="down">移到后一项之后</button>
+<button id="indent">归到前一项下面</button><button id="outdent">提升一级</button>
+<button id="duplicate">复制一份到同级</button><button id="moveTo">移到其他主题下…</button><button id="keep">只删这层，保留下级</button><button id="remove">删除主题</button></div>
+<div id="styleTools" class="options"><label for="layout">选择当前画布的布局</label><select id="layout" aria-label="布局"></select><button id="numbers">编号</button><button id="expand">全部展开</button><button id="collapse">只看一级分支</button></div>
+<div id="fileTools" class="options">
+<button id="open">打开多木文件（.branchmap）</button>
+<button id="restore">粘贴备份，恢复导图</button>
+<button id="new">新建空白导图</button>
+<button id="pdf">打印当前画布</button><button id="help">操作指南与快捷键</button></div>
+<div id="exportTools">
+<p id="steps"></p><div class="options">
+<button class="primary" id="htmlCopy">另存为 HTML · 下次可接着改</button>
+<button id="savePDF">保存为 PDF · 阅读或打印</button><button id="native">保存为 .branchmap · 用多木打开</button></div>
+<p class="muted">HTML 和多木文件包含全部画布、笔记和附件。PDF 只包含选择的范围，不能直接改图。</p><p id="feedback" role="status"></p><button id="confirmed" hidden>我已核对文件，标记为已保存</button>
+<details id="rescue"><summary>没收到文件？复制当前编辑备份</summary><p>先复制备份。再用 WorkBuddy 文件右上角「更多操作 → 另存为」保存原 HTML，用浏览器打开，点「文件 → 粘贴备份，恢复导图」。备份包含所有画布、笔记和附件，请勿公开。</p>
+<textarea readonly id="raw" aria-label="当前导图备份"></textarea><button id="copy">复制备份</button></details></div>
+<div id="importTools"><p>粘贴完整备份。恢复后请另存为新文件。</p><textarea id="input" aria-label="粘贴备份"></textarea><button class="primary" id="apply">恢复导图</button><p role="alert" id="problem"></p></div>
+<div id="imageTools">
+<div id="formatBox">
+<label for="format">文件格式</label>
+<select id="format">
+<option value="pdf">PDF · 阅读与打印</option>
+<optgroup label="图片"><option value="png">PNG · 清晰图片</option><option value="jpg">JPG · 适合发消息</option><option value="svg">SVG · 矢量图</option></optgroup>
+<optgroup label="可编辑大纲"><option value="docx">Word · .docx</option><option value="md">Markdown · .md</option><option value="txt">纯文本 · .txt</option><option value="xmind">XMind · .xmind</option><option value="opml">OPML · .opml</option></optgroup>
+</select>
+</div>
+<p id="scope"></p>
+<div class="choices"><button id="whole">当前画布</button><button id="part">选中分支</button></div>
+<label id="allLabel"><input id="allNodes" type="checkbox"> 包含折叠的内容</label>
+<label id="extraLabel" hidden><input id="detailsOK" type="checkbox"> 包含任务状态、配图、负责人和日期等</label><p class="tip" id="how"></p>
+<img id="preview" title="点图放大预览" role="button" tabindex="0" alt="导图图片预览"><pre id="previewText" hidden></pre><p id="imageNote" role="status"></p>
+<div id="resultBar"><p id="receipt" role="status"></p><button id="recover" hidden>下载没反应？备份改动并查看方法</button>
+<div class="choices" id="actions"><button class="primary" id="systemShare" hidden>系统分享</button><button id="copyImage">复制图片</button><button id="png" class="primary">保存 PDF</button></div>
+</div><details id="textVersion"><summary>复制文字大纲</summary><textarea id="plain" readonly aria-label="可分享的文字大纲"></textarea><button id="copyText">复制文字</button></details>
+</div>
+</dialog>
+<dialog id="replaceGuard" aria-labelledby="guardTitle"><h2 id="guardTitle">当前导图有未保存的修改</h2><p>继续会替换当前导图和撤销记录。如果还需要它，请先取消并保存可编辑副本。</p><div class="row"><button id="stayHere">取消</button><button id="leaveHere">放弃修改并继续</button></div></dialog><dialog id="dialog" aria-labelledby="prompt"><strong id="prompt"></strong><textarea id="value" rows="2" aria-label="主题名称" aria-describedby="fieldError typeTip"></textarea><div id="typeTip" class="muted"></div><div id="fieldError" role="alert"></div><div class="row"><button id="cancel">取消</button><button class="primary" id="ok">确定</button></div></dialog>
 <script type="application/json" id="book">__BOOK__</script>
 <script>__SCRIPT__</script>
 </body></html>
