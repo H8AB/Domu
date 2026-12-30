@@ -8,7 +8,7 @@
 
 A bilingual mind map editor for macOS. Sketch a plan, turn meeting notes into tasks, and review proposed changes directly on the canvas. Your maps live in local files. The editor works offline without an account.
 
-[Download Mac app 1.3.1](https://github.com/H8AB/Domu/releases/download/v1.3.1/Domu-1.3.1-macOS-universal.dmg) · [Open in WorkBuddy](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) · [Expert ZIP 1.2.11](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.11/Domu-WorkBuddy-Expert-zh-CN-1.2.11.zip) · [WorkBuddy guide](WorkBuddy/README.en.md)
+[Download Mac app 1.3.1](https://github.com/H8AB/Domu/releases/download/v1.3.1/Domu-1.3.1-macOS-universal.dmg) · [Open in WorkBuddy](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf) · [Expert ZIP 1.2.12](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.12/Domu-WorkBuddy-Expert-zh-CN-1.2.12.zip) · [WorkBuddy guide](WorkBuddy/README.en.md)
 
 ![Domu showing a weekend plan and three suggestions for review](docs/images/review-en.png)
 
@@ -24,13 +24,13 @@ Select **Help → Create MCP Configuration** for WorkBuddy, Codex and other clie
 
 ## WorkBuddy
 
-The [Chinese WorkBuddy expert](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.2.11) turns ideas, notes and goals into editable mind maps. Start with a topic, paste your notes or ask for the first steps toward a goal.
+The [Chinese WorkBuddy expert](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.2.12) turns ideas, notes and goals into editable mind maps. Start with a topic, paste your notes or ask for the first steps toward a goal.
 
 **[Open Domu in WorkBuddy](https://www.workbuddy.cn/share/asset?shareCode=XiSjFC4El7oyWEZEDnMm9U&sig=QQHFrR36UEvnVdcf)** for free, or search the expert marketplace for **多木思维导图** by **H8AB**. No ZIP download is required.
 
-**Browser editor 1.2.11** supports inline editing, task status under 整理, and cross-sheet search under 大纲. Export a map or a branch as a single-page diagram-only PDF. If the host blocks downloads, copy the private backup, open the original HTML in a browser and restore via 文件 → 粘贴备份，恢复导图. Check WorkBuddy for the available marketplace version.
+**Browser editor 1.2.12** supports inline editing, task status under 整理, and cross-sheet search under 大纲. Export a map or a branch as a single-page diagram-only PDF. If the host blocks downloads, copy the private backup, open the original HTML in a browser and restore via 文件 → 粘贴备份，恢复导图. Check WorkBuddy for the available marketplace version.
 
-**Open the HTML map first.** Download it, open it in a browser, click a topic to rename it and choose **另存为 HTML** (Save as HTML) to save an editable copy. You can work offline without installing Domu. If you only have a `.branchmap` file, download the [browser editor](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.11/Domu-Open-zh-CN-1.2.11.html), open it and choose **文件 → 打开多木文件** (Open map).
+**Open the HTML map first.** Download it, open it in a browser, click a topic to rename it and choose **另存为 HTML** (Save as HTML) to save an editable copy. You can work offline without installing Domu. If you only have a `.branchmap` file, download the [browser editor](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.12/Domu-Open-zh-CN-1.2.12.html), open it and choose **文件 → 打开多木文件** (Open map).
 
 You can change direction after a starter. Ask for an overview of tea culture to map varieties, regions and tasting. Ask how to prepare a talk to get a plan. Request a first-step highlight to save it in blue with white text in the editable file.
 

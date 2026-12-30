@@ -2,7 +2,7 @@
 
 **WorkBuddy 里直接拿 PDF**　说“帮我画一张门店开业清单，我想打印”或“把这张图作为 PDF 附件发给我”。点开对话里的 PDF，使用文件的另存为功能。打印版为一页可见主题和勾选状态，不附说明，不包含备注、配图和其他画布。预览中改过的内容不会自动同步。点「导出 → 生成 PDF 附件」核对可见标题，复制到多木对话重新生成。要保留图形样式或特殊字符，使用浏览器的「保存 PDF」。
 
-[English](README.en.md) · [下载免安装浏览器版](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.11/Domu-Open-zh-CN-1.2.11.html) · [下载专家 ZIP 1.2.11](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.11/Domu-WorkBuddy-Expert-zh-CN-1.2.11.zip) · [校验值和版本说明](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.2.11) · [Mac 应用](https://github.com/H8AB/Domu/releases/tag/v1.3.1) · [可选的本地 MCP 配置](domu-mindmap/mcp.json)
+[English](README.en.md) · [下载免安装浏览器版](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.12/Domu-Open-zh-CN-1.2.12.html) · [下载专家 ZIP 1.2.12](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.12/Domu-WorkBuddy-Expert-zh-CN-1.2.12.zip) · [校验值和版本说明](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.2.12) · [Mac 应用](https://github.com/H8AB/Domu/releases/tag/v1.3.1) · [可选的本地 MCP 配置](domu-mindmap/mcp.json)
 
 ## 在 WorkBuddy 里试用
 
@@ -10,9 +10,9 @@
 
 可以随时换话题。比如刚聊到计划，接着说“介绍茶文化”，多木会围绕茶种、产区和品饮作图。说“如何准备茶文化分享”才会拆解准备步骤。要求突出第一步时，新文件会保存蓝底白字的样式。
 
-**浏览器版 1.2.11**　点主题直接改字，点旁边的「整理」标记待办或完成。「大纲」可以筛待办和跨画布查找。点「导出」选择整张画布或分支，PDF 只保留单页导图。WorkBuddy 内下载受限时先复制编辑备份，再用浏览器打开原 HTML，点「文件 → 粘贴备份，恢复导图」。备份包含所有画布，请妥善保管。市场版本以实际显示为准。
+**浏览器版 1.2.12**　点主题直接改字，点旁边的「整理」标记待办或完成。「大纲」可以筛待办和跨画布查找。点「导出」选择整张画布或分支，PDF 只保留单页导图。WorkBuddy 内下载受限时先复制编辑备份，再用浏览器打开原 HTML，点「文件 → 粘贴备份，恢复导图」。备份包含所有画布，请妥善保管。市场版本以实际显示为准。
 
-**先打开 HTML 导图。** 下载后用浏览器打开，点一下主题直接改字，点「保存导图 → 另存为 HTML」保存可继续编辑的副本。即使没有安装多木 App，也能离线编辑。如果只有 `.branchmap` 文件，先下载[离线浏览器版](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.11/Domu-Open-zh-CN-1.2.11.html)，打开后点「文件 → 打开多木文件」选择文件。 如果 Mac 已将多木设为 `.branchmap` 的默认应用，也可在 WorkBuddy 产物菜单中选择「在默认应用打开」。
+**先打开 HTML 导图。** 下载后用浏览器打开，点一下主题直接改字，点「保存导图 → 另存为 HTML」保存可继续编辑的副本。即使没有安装多木 App，也能离线编辑。如果只有 `.branchmap` 文件，先下载[离线浏览器版](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.12/Domu-Open-zh-CN-1.2.12.html)，打开后点「文件 → 打开多木文件」选择文件。 如果 Mac 已将多木设为 `.branchmap` 的默认应用，也可在 WorkBuddy 产物菜单中选择「在默认应用打开」。
 
 ### 直接打开和分享
 
@@ -26,9 +26,9 @@
 
 ### 三种开场方式
 
-- 下周店里要上架一款 500 毫升不锈钢保温杯，帮我按上架前、当天和后三天画张任务导图，我想打印出来逐项核对。
-- 拿铁、美式和卡布奇诺有什么区别？帮我画张对比图，我想发给朋友。
-- 刚开完会，小陈写文案，我做海报，周五交稿，发布时间还没定。帮我画张分工图。
+- 下周一上架 500 毫升不锈钢保温杯。帮我把防漏测试、主图、库存和首批反馈按上架前、当天、后三天画成清单，我想打印出来打勾。
+- 我要订 500 个帆布袋。甲厂每个 8 元，另收运费 600 元，乙厂每个 9 元包邮。画张报价对比图，标出总价差和下单前要确认的条件。
+- 周五要发新品海报，样品推迟到周四才到。小陈拍照，我排版，审核人还没定。帮我画出哪些事能先做，哪一步最可能耽误发布。
 
 也可以直接给出主题，例如「我想组织一次社区读书会，帮我画出三种不同的活动方案」。有了具体材料就可以直接整理，无需下载 ZIP 或连接 Mac。
 
@@ -74,16 +74,16 @@ node skills/domu-mindmap/scripts/domu.cjs tasks.json
 
 ```sh
 python3 WorkBuddy/package-expert.py
-python3 Tests/workbuddy_expert.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.11.zip
-python3 Tests/workbuddy_starters.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.11.zip
-python3 Tests/workbuddy_delivery.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.11.zip
+python3 Tests/workbuddy_expert.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.12.zip
+python3 Tests/workbuddy_starters.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.12.zip
+python3 Tests/workbuddy_delivery.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.12.zip
 ```
 
 可选的 Mac 实时接入测试还需要本机开发工具及已有的客户端。
 
 ```sh
 ./build.sh --standalone
-python3 -B Tests/workbuddy_e2e.py "$PWD/work/Domu.app" dist/Domu-WorkBuddy-Expert-zh-CN-1.2.11.zip --client
+python3 -B Tests/workbuddy_e2e.py "$PWD/work/Domu.app" dist/Domu-WorkBuddy-Expert-zh-CN-1.2.12.zip --client
 ```
 
 三项离线测试读取专家包并运行解压出的脚本，无需打开多木。实时测试使用独立的窗口配置与原生应用。省略 `--client` 可跳过 WorkBuddy 随附 CLI 的连接检查。实际调用八个窗口工具的是独立协议客户端。详细记录见[测试说明](../docs/testing.md)。
