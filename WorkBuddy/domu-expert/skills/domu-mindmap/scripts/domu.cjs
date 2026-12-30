@@ -69,7 +69,7 @@ function saveFiles(files) {
     f.name=outputLeaf(f.name)
     requireOK(f.name.endsWith(f.kind),'请给出新文件名，后缀为 '+f.kind)
     f.output='output/'+f.name
-    f.bytes=Buffer.from(f.kind==='.html'?viewer(f.data):JSON.stringify(f.data))
+    f.bytes=f.kind==='.pdf'?f.pdf:Buffer.from(f.kind==='.html'?viewer(f.data):JSON.stringify(f.data))
     requireOK(f.bytes.length<=limit,'输出超过 24 MiB。请缩小范围或只导出原生文件。')
   }
   if(!fs.existsSync('output'))fs.mkdirSync('output',{mode:0o700})
@@ -83,7 +83,7 @@ function saveFiles(files) {
     }
     return files.map(f=>{
       fs.writeFileSync(f.fd,f.bytes)
-      const saved=load(f.output,/\.(?:html|branchmap|json)$/i)
+      const saved=load(f.output,/\.(?:html|branchmap|json|pdf)$/i)
       requireOK(saved.equals(f.bytes),'校验不通过，请勿使用此文件。')
       if(f.kind==='.branchmap') B.validate(json(saved))
       if(f.kind==='.html'){
@@ -110,6 +110,13 @@ function opening(native,browser) {
   if(native&&!browser)steps.push('没有多木时可要求再生成可编辑 HTML。')
   return {openFirst:(browser||native).output,openingSteps:steps}
 }
+function printFile(sheet,node,name){
+  let pdf
+  try{pdf=require('./print.cjs')(sheet,node)}
+  catch(e){fail(e.message==='glyph'?'图中含暂不支持的符号或文字。请在 HTML 中导出 PDF。':'无法生成此范围的附件，请缩小范围，或改用 HTML 导出。')}
+  requireOK(pdf.length<=limit && pdf.toString('latin1',0,5)==='%PDF-' && pdf.toString('latin1',pdf.length-6)==='%%EOF\n','PDF 未通过核对。')
+  return {name,kind:'.pdf',pdf}
+}
 function deliver(a,data) {
   requireOK(a.browser==null||typeof a.browser==='boolean','browser 只能是布尔值。')
   if(typeof a.output==='string' && a.output.endsWith('.html')){
@@ -119,8 +126,26 @@ function deliver(a,data) {
   }
   const files=[{name:a.output,data,kind:'.branchmap'}]
   if(a.browser!==false)files.push({name:String(a.output).replace(/\.branchmap$/,'.html'),data,kind:'.html'})
-  const [native,browser]=saveFiles(files)
-  return {...native,browser,...opening(native,browser)}
+  const ask=String(a.latestRequest||'')
+  const auto=a.action==='create' && a.browser!==false && data.sheets.length===1 &&
+    /打印|印出来|[pP][dD][fF]|\bprint(?:able)?\b/i.test(ask) &&
+    !/分支|局部|部分|选中|不要|不用|无需|不必|仅|只要|不打|不需|别|without|only|branch|skip|not |no /i.test(ask)
+  requireOK(a.pdf==null||typeof a.pdf==='boolean','pdf 只能是布尔值。')
+  let warning
+  if(a.pdf===true||a.pdf==null&&auto){
+    requireOK(data.sheets.length===1&&!a.topicId,'请用 pdf 操作明确指定一张画布或分支。')
+    const s=data.sheets[0]
+    try{files.push(printFile(s,s.root,String(a.output).replace(/\.branchmap$/,'.pdf')))}
+    catch(e){if(!(e instanceof RequestError))throw e;warning=e.message}
+  }
+  const [native,browser,pdf]=saveFiles(files)
+  const result={...native,browser,...opening(native,browser)}
+  if(pdf){
+    result.pdf=pdf;result.openFirst=pdf.output
+    result.openingSteps=['先打开 PDF 附件，点文件右上角「更多操作 → 另存为」。需要修改时再打开 HTML。']
+  }
+  if(warning)result.pdfWarning=warning
+  return result
 }
 function makePages(pages) {
   requireOK(Array.isArray(pages) && pages.length>0 && pages.length<=200,'需要非空的画布数组。')
@@ -340,10 +365,24 @@ async function run(a) {
     fail('请先提供一个主题或粘贴笔记。尚未生成文件。')
   const ctx=await source(a),{data,s,node,meta}=ctx
   if(a.action==='create'){
+    if(typeof a.output==='string'&&a.output.endsWith('.pdf')){
+      requireOK(!a.autoOutput&&data.sheets.length===1&&!a.topicId,'请只指定一张画布及一个新 PDF 文件名。')
+      prepare(a,data,a.latestRequest?intent(a):null,s)
+      const [pdf]=saveFiles([printFile(s,s.root,a.output)])
+      return {...pdf,state:'created_pdf',openFirst:pdf.output,live:false}
+    }
     requireOK(a.autoOutput==null || typeof a.autoOutput==='boolean','自动命名选项应为布尔值。')
     if(a.autoOutput)requireOK(!Object.hasOwn(a,'output'),'自动命名和指定文件名请只选一种。')
     else requireOK(typeof a.output==='string' && a.output.trim(),'请填写新文件名，例如 导图.html 或 导图.branchmap。')
     return create(a,ctx)
+  }
+  if(a.action==='pdf'){
+    requireOK(a.output&&typeof a.output==='string'&&a.output.endsWith('.pdf'),'请提供新的 .pdf 文件名。')
+    requireOK(data.sheets.length===1||a.sheetId!=null,'多画布请指定 sheetId。')
+    requireOK(!meta.partial,'快照不完整，请提供完整的导图或分支。')
+    const [pdf]=saveFiles([printFile(s,node,a.output)])
+    return {state:'created_pdf',live:false,...pdf,openFirst:pdf.output,
+      openingSteps:['打开 PDF 附件，点文件右上角「更多操作 → 另存为」。']}
   }
   if(a.action==='preview'){
     requireOK(a.source && /\.(branchmap|xmind)$/i.test(a.source),'请指定一个导图文件。')

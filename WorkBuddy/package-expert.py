@@ -73,6 +73,8 @@ checksum=base64.b64encode(hashlib.sha256(program.encode()).digest()).decode()
 shell=read(viewer/'open.html').replace('__SCRIPT__',program).replace('__HASH__',checksum)
 assert shell.count('__BOOK__')==shell.count('__OUTLINE__')==1
 files[scripts+'viewer.cjs']=read(viewer/'template.cjs').replace('__SHELL__',json.dumps(shell,ensure_ascii=False)).encode()
+files[scripts+'layout.js']=layout.encode()
+files[scripts+'print.cjs']=(source/scripts/'print.cjs').read_bytes()
 files[scripts+'delivery.cjs']=(source/scripts/'delivery.cjs').read_bytes()
 target=root/'dist' /('Domu-WorkBuddy-Expert-zh-CN-'+meta['version']+'.zip')
 target.parent.mkdir(exist_ok=True)

@@ -13,7 +13,7 @@ marker = 'SyntheticPrivateMarker'
 node = shutil.which('node')
 assert node
 prefix = 'skills/domu-mindmap/'
-scripts = {'domu.cjs', 'model.js', 'locale.js', 'delivery.cjs', 'exchange.cjs', 'viewer.cjs', 'operations.js'}
+scripts = {'domu.cjs', 'model.js', 'locale.js', 'delivery.cjs', 'layout.js', 'print.cjs', 'exchange.cjs', 'viewer.cjs', 'operations.js'}
 expected = {'.codebuddy-plugin/plugin.json', 'README.md', 'avatars/domu.png',
             'agents/domu-planner.md', prefix + 'SKILL.md'} | {prefix + 'scripts/' + s for s in scripts}
 with tempfile.TemporaryDirectory(dir=root / 'work') as tmp:

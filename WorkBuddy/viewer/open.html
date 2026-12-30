@@ -222,9 +222,23 @@ nav:has(+ #space){min-height:44px}
 #pending{margin-top:6px;text-align:left}
 #recover{margin:4px 0;padding:5px;color:#164b9d}
 #recover[hidden],#pending[hidden]{display:none}
+#panel #actions{position:static}
+#panel #resultBar{position:static}
+#panel #imageTools:not(.sharing) #preview{max-height:22dvh}
+#pdfRequest textarea{display:block;width:100%;height:100px;resize:vertical;font:13px/1.5 system-ui}
+#pdfRequest{padding:10px;background:#edf5ff;border-radius:10px;margin:6px 0}
+#pdfRequest p{margin:3px 0 7px}
+#paper{display:none}
+@media print{
+  body:has(#paper[src])>*:not(#paper){display:none!important}
+  body:has(#paper[src]){height:auto!important;overflow:visible!important}
+  #paper[src]{display:block!important;position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:white}
+  dialog::backdrop{display:none!important}
+}
 </style>
 </head>
 <body>
+<img id="paper" alt="">
 <article id="fallback"><h1>多木思维导图</h1>__OUTLINE__</article>
 <section id="editor" hidden>
 <header>
@@ -311,8 +325,9 @@ nav:has(+ #space){min-height:44px}
 <label id="allLabel"><input id="allNodes" type="checkbox"> 包含折叠的内容</label>
 <label id="extraLabel" hidden><input id="detailsOK" type="checkbox"> 包含任务状态、配图、负责人和日期等</label><p class="tip" id="how"></p>
 <img id="preview" title="点图放大预览" role="button" tabindex="0" alt="导图图片预览"><pre id="previewText" hidden></pre><p id="imageNote" role="status"></p>
+<div id="pdfRequest" hidden><p><b>在多木对话里拿 PDF</b></p><p>核对下方内容，复制后粘贴到多木对话并发送。只包含本次范围内的标题与层级，不含备注、配图、任务详情或其他画布。版式可能变化。</p><textarea id="pdfText" readonly aria-label="生成 PDF 的请求"></textarea><button id="copyPDF">复制请求</button><span id="pdfStatus" role="status"></span></div>
 <div id="resultBar"><p id="receipt" role="status"></p><button id="recover" hidden>下载没反应？备份改动并查看方法</button>
-<div class="choices" id="actions"><button class="primary" id="systemShare" hidden>系统分享</button><button id="copyImage">复制图片</button><button id="png" class="primary">保存 PDF</button></div>
+<div class="choices" id="actions"><button class="primary" id="systemShare" hidden>系统分享</button><button id="copyImage">复制图片</button><button id="askPDF" hidden>生成 PDF 附件</button><button id="printPDF" hidden>系统打印</button><button id="png" class="primary">保存 PDF</button></div>
 </div><details id="textVersion"><summary>复制文字大纲</summary><textarea id="plain" readonly aria-label="可分享的文字大纲"></textarea><button id="copyText">复制文字</button></details>
 </div>
 </dialog>
