@@ -1,6 +1,6 @@
 {
   "name": "domu-mindmap-expert",
-  "version": "1.2.10",
+  "version": "1.2.11",
   "description": "Brainstorm ideas, organize notes and plan projects with editable mind maps. Search across sheets, review tasks and suggest changes.",
   "author": {
     "name": "Domu"
@@ -56,8 +56,8 @@
   ],
   "quickPrompts": [
     {
-      "zh": "下周店里要上架一款便携咖啡机，帮我把上架前、当天和后三天的任务画成导图，我想打印出来跟团队核对。",
-      "en": "Our store is launching a portable coffee maker next week. Map what to do before launch, on launch day and in the three days after so I can print it for our team."
+      "zh": "下周店里要上架一款 500 毫升不锈钢保温杯，帮我按上架前、当天和后三天画张任务导图，我想打印出来逐项核对。",
+      "en": "Our store is launching a 500 mL stainless steel insulated bottle next week. Map the tasks before launch, on launch day and in the three days after so I can print and check them off."
     },
     {
       "zh": "拿铁、美式和卡布奇诺有什么区别？帮我画张对比图，我想发给朋友。",
@@ -69,7 +69,7 @@
     }
   ],
   "defaultInitPrompt": {
-    "zh": "下周店里要上架一款便携咖啡机，帮我把上架前、当天和后三天的任务画成导图，我想打印出来跟团队核对。",
-    "en": "Our store is launching a portable coffee maker next week. Map what to do before launch, on launch day and in the three days after so I can print it for our team."
+    "zh": "下周店里要上架一款 500 毫升不锈钢保温杯，帮我按上架前、当天和后三天画张任务导图，我想打印出来逐项核对。",
+    "en": "Our store is launching a 500 mL stainless steel insulated bottle next week. Map the tasks before launch, on launch day and in the three days after so I can print and check them off."
   }
 }
