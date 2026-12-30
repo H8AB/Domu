@@ -1,8 +1,8 @@
 # Domu Mind Maps for WorkBuddy
 
-**PDF in WorkBuddy** — Ask for a printable map to get a one-page PDF attachment of visible topics and task checkmarks. Use Save As on that file. Edits inside preview do not sync automatically. Export a PDF from a browser for images, unsupported characters and exact styling.
+**PDF in WorkBuddy** — Ask for a printable map to get a one-page PDF attachment of visible topics and task checkmarks. In the desktop client, use More → Open Folder on the PDF attachment to locate and copy the original, even if the preview stalls. Edits inside preview do not sync automatically. Export a PDF from a browser for images, unsupported characters and exact styling.
 
-[简体中文](README.md) · [Download the offline browser editor (Chinese UI)](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.12/Domu-Open-zh-CN-1.2.12.html) · [Expert ZIP 1.2.12](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.12/Domu-WorkBuddy-Expert-zh-CN-1.2.12.zip) · [Checksums and release notes](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.2.12) · [Domu for Mac](https://github.com/H8AB/Domu/releases/tag/v1.3.1)
+[简体中文](README.md) · [Download the offline browser editor (Chinese UI)](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.13/Domu-Open-zh-CN-1.2.13.html) · [Expert ZIP 1.2.13](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.13/Domu-WorkBuddy-Expert-zh-CN-1.2.13.zip) · [Checksums and release notes](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.2.13) · [Domu for Mac](https://github.com/H8AB/Domu/releases/tag/v1.3.1)
 
 ## Try the expert in WorkBuddy
 
@@ -10,9 +10,9 @@
 
 You can change direction after a starter. Ask for an overview of tea culture to map varieties, regions and tasting. Ask how to prepare a talk to get a plan. Request a first-step highlight to save it in blue with white text in the editable file.
 
-**Browser editor 1.2.12** supports inline editing, task status under 整理, and cross-sheet search under 大纲. Export a map or a branch as a single-page diagram-only PDF. If the host blocks downloads, copy the private backup, open the original HTML in a browser and restore via 文件 → 粘贴备份，恢复导图. Check WorkBuddy for the available marketplace version.
+**Browser editor 1.2.13** supports inline editing, task status under 整理, and cross-sheet search under 大纲. Export a map or a branch as a single-page diagram-only PDF. If the host blocks downloads, copy the private backup, open the original HTML in a browser and restore via 文件 → 粘贴备份，恢复导图. Check WorkBuddy for the available marketplace version.
 
-**Open the HTML map first.** Download it, open it in a browser, click a topic to rename it and choose **另存为 HTML** (Save as HTML) to save an editable copy. You can work offline without installing Domu. If you only have a `.branchmap` file, download the [browser editor](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.12/Domu-Open-zh-CN-1.2.12.html), open it and choose **文件 → 打开多木文件** (Open map). On a Mac with Domu set as the default app for `.branchmap`, choose **在默认应用打开** (Open in default app) from the WorkBuddy file menu.
+**Open the HTML map first.** Download it, open it in a browser, click a topic to rename it and choose **另存为 HTML** (Save as HTML) to save an editable copy. You can work offline without installing Domu. If you only have a `.branchmap` file, download the [browser editor](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.13/Domu-Open-zh-CN-1.2.13.html), open it and choose **文件 → 打开多木文件** (Open map). On a Mac with Domu set as the default app for `.branchmap`, choose **在默认应用打开** (Open in default app) from the WorkBuddy file menu.
 
 ### Opening and sharing maps
 
@@ -75,9 +75,9 @@ From the repository root, use an existing Python 3.9+ and Node.js 18+. On Window
 
 ```sh
 python3 WorkBuddy/package-expert.py
-python3 Tests/workbuddy_expert.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.12.zip
-python3 Tests/workbuddy_starters.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.12.zip
-python3 Tests/workbuddy_delivery.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.12.zip
+python3 Tests/workbuddy_expert.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.13.zip
+python3 Tests/workbuddy_starters.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.13.zip
+python3 Tests/workbuddy_delivery.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.13.zip
 ```
 
 The builder uses the committed icon and shared document model. It writes the ZIP and SHA-256 file to `dist` without building the Mac app. See [verification](../docs/testing.md) for the optional live tests and environments tested.

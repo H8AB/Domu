@@ -93,7 +93,7 @@
     $('feedback').textContent=''
     $('rescue').open=false
     $('raw').value=JSON.stringify(book.data)
-    $('steps').textContent=book.dirty?'请保存当前改动。WorkBuddy 右上角的「另存为」可能只保存原稿。':'在 WorkBuddy 里保存原稿，点文件右上角「更多操作 → 另存为」。'
+    $('steps').textContent=book.dirty?'请保存当前改动。WorkBuddy 右上角的「另存为」可能只保存原稿。':'在 WorkBuddy 里点文件右上角「更多操作 → 打开文件夹」可复制原稿。'
     $('rescue').open=book.dirty && window.top!==window
     show('exportTools','保存导图')
   }
@@ -405,6 +405,8 @@
     $('previewText').hidden=visual
     $('previewText').textContent=visual?'':$('plain').value
     $('imageNote').textContent=rows.length+' 个主题'+(folded&&!$('allNodes').checked?' · 已略过折叠内容':'')+(type==='pdf'&&cv?' · A4 '+(cv.width>cv.height?'横向':'纵向')+'，单页导图':['png','jpg'].includes(type)&&cv?' · '+cv.width+' × '+cv.height+' 像素':'')
+    $('pdfHelp').hidden=type!=='pdf'||sharing
+    $('pdfHelp').open=false
     $('askPDF').hidden=type!=='pdf'
     $('printPDF').hidden=type!=='pdf'||!cv||window.top!==window
     $('preview').hidden=!visual||!cv

@@ -27,15 +27,25 @@ with TemporaryDirectory() as tmp:
     r=run(**base);data=check(r['pdf'])
     assert contains(data,'新品上架宣传预热发货') and not any(contains(data,t) for t in '隐密藏')
     assert r['openFirst']==r['pdf']['output'] and r['browser']['verified']
+    def location(result,editable=False):
+        hint=result['openingSteps'][0]
+        assert '更多操作 → 打开文件夹' in hint and ('HTML' in hint)==editable
+        assert '另存为' not in hint and '已下载' not in hint
+        return result
+    location(r,True)
+    assert 'pdfHelp' in (home/r['browser']['output']).read_text(encoding='utf8')
+    pair=location(run(**base,browser=False,pdf=True))
+    assert 'browser' not in pair and pair['openFirst']==pair['pdf']['output']
+    assert pair['output'].endswith('.branchmap') and check(pair['pdf'])==data
     assert run(**base)['output']!=r['output']
     assert 'pdf' not in run(**dict(base,latestRequest='不要 PDF，只要原稿'))
     assert 'pdf' not in run(**dict(base,pdf=False))
     assert 'pdf' not in run(**dict(base,latestRequest='只打印一个分支'))
     print('PASS print intent, negation, no metadata, folded titles, automatic filenames')
     for layout in 'map right left brace org up tree time timeline fish table matrix grid'.split():
-        check(run(action='create',pages=[page],output=layout+'.pdf',layout=layout))
+        check(location(run(action='create',pages=[page],output=layout+'.pdf',layout=layout)))
     q=dict(action='pdf',source=r['output'],topicId='s1-t2',output='part.pdf')
-    part=check(run(**q))
+    part=check(location(run(**q)))
     assert contains(part,'宣传预热') and not any(contains(part,t) for t in '新品上架发货隐密藏')
     for name in ['part.pdf','../skip.pdf','bad.exe','/bad.pdf']:
         run(False,**dict(q,output=name))

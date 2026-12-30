@@ -223,7 +223,10 @@ nav:has(+ #space){min-height:44px}
 #recover{margin:4px 0;padding:5px;color:#164b9d}
 #recover[hidden],#pending[hidden]{display:none}
 #panel #actions{position:static}
-#panel #resultBar{position:static}
+#panel #resultBar{position:static;display:flex;flex-direction:column}
+#panel #actions{order:-1}
+#pdfHelp summary{padding:10px 0;font-weight:600;color:#174d90;cursor:pointer}
+#pdfHelp p{margin:2px 0 8px}
 #panel #imageTools:not(.sharing) #preview{max-height:22dvh}
 #pdfRequest textarea{display:block;width:100%;height:100px;resize:vertical;font:13px/1.5 system-ui}
 #pdfRequest{padding:10px;background:#edf5ff;border-radius:10px;margin:6px 0}
@@ -308,7 +311,7 @@ nav:has(+ #space){min-height:44px}
 <button class="primary" id="htmlCopy">另存为 HTML · 下次可接着改</button>
 <button id="savePDF">保存为 PDF · 阅读或打印</button><button id="native">保存为 .branchmap · 用多木打开</button></div>
 <p class="muted">HTML 和多木文件包含全部画布、笔记和附件。PDF 只包含选择的范围，不能直接改图。</p><p id="feedback" role="status"></p><button id="confirmed" hidden>我已核对文件，标记为已保存</button>
-<details id="rescue"><summary>没收到文件？复制当前编辑备份</summary><p>先复制备份。再用 WorkBuddy 文件右上角「更多操作 → 另存为」保存原 HTML，用浏览器打开，点「文件 → 粘贴备份，恢复导图」。备份包含所有画布、笔记和附件，请勿公开。</p>
+<details id="rescue"><summary>没收到文件？复制当前编辑备份</summary><p>先复制备份。再从 WorkBuddy 文件右上角「更多操作 → 打开文件夹」找到原 HTML，用浏览器打开，点「文件 → 粘贴备份，恢复导图」。备份包含所有画布、笔记和附件，请勿公开。</p>
 <textarea readonly id="raw" aria-label="当前导图备份"></textarea><button id="copy">复制备份</button></details></div>
 <div id="importTools"><p>粘贴完整备份。恢复后请另存为新文件。</p><textarea id="input" aria-label="粘贴备份"></textarea><button class="primary" id="apply">恢复导图</button><p role="alert" id="problem"></p></div>
 <div id="imageTools">
@@ -328,7 +331,8 @@ nav:has(+ #space){min-height:44px}
 <div id="pdfRequest" hidden><p><b>在多木对话里拿 PDF</b></p><p>核对下方内容，复制后粘贴到多木对话并发送。只包含本次范围内的标题与层级，不含备注、配图、任务详情或其他画布。版式可能变化。</p><textarea id="pdfText" readonly aria-label="生成 PDF 的请求"></textarea><button id="copyPDF">复制请求</button><span id="pdfStatus" role="status"></span></div>
 <div id="resultBar"><p id="receipt" role="status"></p><button id="recover" hidden>下载没反应？备份改动并查看方法</button>
 <div class="choices" id="actions"><button class="primary" id="systemShare" hidden>系统分享</button><button id="copyImage">复制图片</button><button id="askPDF" hidden>生成 PDF 附件</button><button id="printPDF" hidden>系统打印</button><button id="png" class="primary">保存 PDF</button></div>
-</div><details id="textVersion"><summary>复制文字大纲</summary><textarea id="plain" readonly aria-label="可分享的文字大纲"></textarea><button id="copyText">复制文字</button></details>
+</div><details id="pdfHelp" hidden><summary>WorkBuddy 的 PDF 打不开或存不下来？</summary><p>已收到 PDF 附件？点附件右上角「更多操作 → 打开文件夹」，复制或打印原件，不用等预览。</p><p>改过图或只想要一个分支？先核对上方范围，点「生成 PDF 附件」，把请求发给多木。旧附件不会同步修改。</p></details>
+<details id="textVersion"><summary>复制文字大纲</summary><textarea id="plain" readonly aria-label="可分享的文字大纲"></textarea><button id="copyText">复制文字</button></details>
 </div>
 </dialog>
 <dialog id="replaceGuard" aria-labelledby="guardTitle"><h2 id="guardTitle">当前导图有未保存的修改</h2><p>继续会替换当前导图和撤销记录。如果还需要它，请先取消并保存可编辑副本。</p><div class="row"><button id="stayHere">取消</button><button id="leaveHere">放弃修改并继续</button></div></dialog><dialog id="dialog" aria-labelledby="prompt"><strong id="prompt"></strong><textarea id="value" rows="2" aria-label="主题名称" aria-describedby="fieldError typeTip"></textarea><div id="typeTip" class="muted"></div><div id="fieldError" role="alert"></div><div class="row"><button id="cancel">取消</button><button class="primary" id="ok">确定</button></div></dialog>

@@ -110,6 +110,10 @@ function opening(native,browser) {
   if(native&&!browser)steps.push('没有多木时可要求再生成可编辑 HTML。')
   return {openFirst:(browser||native).output,openingSteps:steps}
 }
+function printSteps(editable=false){
+  const original='点 PDF 附件右上角「更多操作 → 打开文件夹」，直接打印或复制原件，不用等预览。'
+  return [original+(editable?' 修改请打开 HTML，改后需重新导出。':'')]
+}
 function printFile(sheet,node,name){
   let pdf
   try{pdf=require('./print.cjs')(sheet,node)}
@@ -138,11 +142,13 @@ function deliver(a,data) {
     try{files.push(printFile(s,s.root,String(a.output).replace(/\.branchmap$/,'.pdf')))}
     catch(e){if(!(e instanceof RequestError))throw e;warning=e.message}
   }
-  const [native,browser,pdf]=saveFiles(files)
+  // The HTML companion is optional, so a PDF may be the second file.
+  const saved=saveFiles(files)
+  const native=saved[0],browser=saved.find(f=>f.output.endsWith('.html')),pdf=saved.find(f=>f.output.endsWith('.pdf'))
   const result={...native,browser,...opening(native,browser)}
   if(pdf){
     result.pdf=pdf;result.openFirst=pdf.output
-    result.openingSteps=['先打开 PDF 附件，点文件右上角「更多操作 → 另存为」。需要修改时再打开 HTML。']
+    result.openingSteps=printSteps(!!browser)
   }
   if(warning)result.pdfWarning=warning
   return result
@@ -369,7 +375,7 @@ async function run(a) {
       requireOK(!a.autoOutput&&data.sheets.length===1&&!a.topicId,'请只指定一张画布及一个新 PDF 文件名。')
       prepare(a,data,a.latestRequest?intent(a):null,s)
       const [pdf]=saveFiles([printFile(s,s.root,a.output)])
-      return {...pdf,state:'created_pdf',openFirst:pdf.output,live:false}
+      return {...pdf,state:'created_pdf',openFirst:pdf.output,openingSteps:printSteps(),live:false}
     }
     requireOK(a.autoOutput==null || typeof a.autoOutput==='boolean','自动命名选项应为布尔值。')
     if(a.autoOutput)requireOK(!Object.hasOwn(a,'output'),'自动命名和指定文件名请只选一种。')
@@ -382,7 +388,7 @@ async function run(a) {
     requireOK(!meta.partial,'快照不完整，请提供完整的导图或分支。')
     const [pdf]=saveFiles([printFile(s,node,a.output)])
     return {state:'created_pdf',live:false,...pdf,openFirst:pdf.output,
-      openingSteps:['打开 PDF 附件，点文件右上角「更多操作 → 另存为」。']}
+      openingSteps:printSteps()}
   }
   if(a.action==='preview'){
     requireOK(a.source && /\.(branchmap|xmind)$/i.test(a.source),'请指定一个导图文件。')
