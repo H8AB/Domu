@@ -47,6 +47,7 @@ with ZipFile(sys.argv[1]) as archive, tempfile.TemporaryDirectory(dir=root / 'wo
         return json.loads(result.stdout)
 
     for topic, branch, leaf in [
+        ('GPU 产业链', '下游需求', '同类集群的 GPU 利用率'),
         ('社区读书会', '活动创意', '带一本想交换的书'),
         ('植物笔记', '叶片', '观察叶脉'),
         ('办摄影展', '第一步', '确定展览主题'),
@@ -64,6 +65,9 @@ with ZipFile(sys.argv[1]) as archive, tempfile.TemporaryDirectory(dir=root / 'wo
     assert '沿用原意图' not in agent and '最新一句' in agent and '最新一句' in skill
     assert 'highlightFirst' in skill and '标出第一步' not in prompts[2]['zh']
     cases = [
+        ('plan', prompts[0]['zh'], 'content'),
+        ('plan', prompts[0]['en'], 'content'),
+        ('notes', '我要分析GPU产业链发展情况，可以从哪些角度展开', 'content'),
         ('plan', '介绍杭州的茶文化', 'content'),
         ('plan', '城市旅游资源', 'content'),
         ('plan', '西湖有哪些景点？', 'content'),

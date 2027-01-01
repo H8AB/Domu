@@ -17,7 +17,7 @@ with tempfile.TemporaryDirectory(dir=root/'work') as tmp, zipfile.ZipFile(sys.ar
     cli = base/'package/skills/domu-mindmap/scripts/domu.cjs'
     meta = json.loads(archive.read('.codebuddy-plugin/plugin.json'))
     assert len(meta['quickPrompts']) == 3
-    for prompt, key in zip(meta['quickPrompts'], ['500 毫升不锈钢保温杯','500 个帆布袋','周五']):
+    for prompt, key in zip(meta['quickPrompts'], ['GPU 产业链','500 个帆布袋','500 毫升不锈钢保温杯']):
         assert key in prompt['zh'] and '我' in prompt['zh'] and prompt['en'].strip()
         assert not any(t in prompt['zh'] for t in ['等我', '先问我', '请等待', '我会贴'])
         assert 'Wait' not in prompt['en']

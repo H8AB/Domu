@@ -1,6 +1,6 @@
 {
   "name": "domu-mindmap-expert",
-  "version": "1.2.13",
+  "version": "1.2.14",
   "description": "Brainstorm ideas, organize notes and plan projects with editable mind maps. Search across sheets, review tasks and suggest changes.",
   "author": {
     "name": "Domu"
@@ -56,20 +56,20 @@
   ],
   "quickPrompts": [
     {
-      "zh": "下周一上架 500 毫升不锈钢保温杯。帮我把防漏测试、主图、库存和首批反馈按上架前、当天、后三天画成清单，我想打印出来打勾。",
-      "en": "We launch a 500 mL stainless steel bottle on Monday. Map leak tests, photos, stock and early feedback into a printable checklist for prelaunch, launch day and the next three days."
+      "zh": "我想分析 GPU 产业链的发展情况，可以从哪些角度入手？帮我画张思维导图，每个分支写清楚该问什么、看什么数据。",
+      "en": "I want to understand how the GPU supply chain is evolving. Where should I start? Make a mind map with one key question and a metric to track for each branch."
     },
     {
       "zh": "我要订 500 个帆布袋。甲厂每个 8 元，另收运费 600 元，乙厂每个 9 元包邮。画张报价对比图，标出总价差和下单前要确认的条件。",
       "en": "I need 500 canvas bags. A quotes CNY 8 each plus 600 freight. B quotes CNY 9 delivered. Map the total cost gap and what to check before ordering."
     },
     {
-      "zh": "周五要发新品海报，样品推迟到周四才到。小陈拍照，我排版，审核人还没定。帮我画出哪些事能先做，哪一步最可能耽误发布。",
-      "en": "Our poster goes live Friday. Samples arrive Thursday. Chen takes photos and I handle layout. The reviewer is undecided. Map what we can start now and where delays are likely."
+      "zh": "下周一上架 500 毫升不锈钢保温杯。帮我把防漏测试、主图、库存和首批反馈按上架前、当天、后三天画成清单，我想打印出来打勾。",
+      "en": "We launch a 500 mL stainless steel bottle on Monday. Map leak tests, photos, stock and early feedback into a printable checklist for prelaunch, launch day and the next three days."
     }
   ],
   "defaultInitPrompt": {
-    "zh": "下周一上架 500 毫升不锈钢保温杯。帮我把防漏测试、主图、库存和首批反馈按上架前、当天、后三天画成清单，我想打印出来打勾。",
-    "en": "We launch a 500 mL stainless steel bottle on Monday. Map leak tests, photos, stock and early feedback into a printable checklist for prelaunch, launch day and the next three days."
+    "zh": "我想分析 GPU 产业链的发展情况，可以从哪些角度入手？帮我画张思维导图，每个分支写清楚该问什么、看什么数据。",
+    "en": "I want to understand how the GPU supply chain is evolving. Where should I start? Make a mind map with one key question and a metric to track for each branch."
   }
 }
