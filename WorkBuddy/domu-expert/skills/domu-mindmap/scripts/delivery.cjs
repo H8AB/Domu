@@ -14,6 +14,9 @@ function infer(root,query,plan) {
   if(/组织架构|组织结构|部门层级|汇报关系|org chart|reporting structure/i.test(text))return 'hierarchy'
   if(/先后|按顺序|时间线|时间轴|时间顺序|大事记|里程碑|发展史|年表|chronolog|timeline|in order/i.test(text) ||
      items.length>1 && items.every(n=>date.test(n.title)))return 'chronology'
+  // Industry segments are peers unless the user asks for a sequence.
+  if(/产业链|供应链|价值链/.test(text) && /现状|代表企业|发展情况|技术瓶颈|分析角度/.test(text) &&
+     !plan && !/流程|工序|步骤|按.{0,6}顺序|先后|生命周期|演变过程|行动计划/.test(text))return 'concepts'
   if(/循环$/.test(root.title) || /流程|工序|生命周期|循环过程|演变过程|工作流|环节|workflow|process|cycle\b/i.test(text))return 'flow'
   if(plan || /拆成.{0,8}步|行动计划|行程安排|步骤|阶段安排|step.by.step/i.test(text) ||
      items.length>1 && items.every(n=>ordinal.test(n.title)))return 'steps'

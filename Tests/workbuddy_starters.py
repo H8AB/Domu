@@ -21,6 +21,11 @@ with ZipFile(sys.argv[1]) as archive, tempfile.TemporaryDirectory(dir=root / 'wo
     skill = archive.read('skills/domu-mindmap/SKILL.md').decode()
     prompts = manifest['quickPrompts']
     assert manifest['defaultInitPrompt'] == prompts[0]
+    assert all(token in prompts[0]['zh'] for token in ('GPU 产业链','代表企业','主要进展','技术瓶颈'))
+    assert all(word not in prompts[0]['zh'] for word in ('该问什么','看什么数据','？'))
+    assert 'one key question' not in prompts[0]['en']
+    for doc in (agent,skill):
+        assert '每个主分支都有答案' in doc and '每个主分支用一个具体问题' not in doc
     assert len(prompts) == len(manifest['tags']) == 3
     assert 40 <= len(manifest['displayDescription']['zh']) <= 50
     assert manifest['description'] in agent and ('version: "' + manifest['version'] + '"') in skill
@@ -47,7 +52,7 @@ with ZipFile(sys.argv[1]) as archive, tempfile.TemporaryDirectory(dir=root / 'wo
         return json.loads(result.stdout)
 
     for topic, branch, leaf in [
-        ('GPU 产业链', '下游需求', '同类集群的 GPU 利用率'),
+        ('GPU 产业链', '整机互连', '英伟达 NVL72 连接 72 颗 GPU'),
         ('社区读书会', '活动创意', '带一本想交换的书'),
         ('植物笔记', '叶片', '观察叶脉'),
         ('办摄影展', '第一步', '确定展览主题'),

@@ -1,6 +1,6 @@
 {
   "name": "domu-mindmap-expert",
-  "version": "1.2.14",
+  "version": "1.2.15",
   "description": "Brainstorm ideas, organize notes and plan projects with editable mind maps. Search across sheets, review tasks and suggest changes.",
   "author": {
     "name": "Domu"
@@ -56,8 +56,8 @@
   ],
   "quickPrompts": [
     {
-      "zh": "我想分析 GPU 产业链的发展情况，可以从哪些角度入手？帮我画张思维导图，每个分支写清楚该问什么、看什么数据。",
-      "en": "I want to understand how the GPU supply chain is evolving. Where should I start? Make a mind map with one key question and a metric to track for each branch."
+      "zh": "我想了解 GPU 产业链的发展现状。帮我画张思维导图，梳理各环节的代表企业、主要进展和技术瓶颈。",
+      "en": "Show me how the GPU supply chain is evolving. Make a mind map of the key companies, recent advances and technical bottlenecks at each stage."
     },
     {
       "zh": "我要订 500 个帆布袋。甲厂每个 8 元，另收运费 600 元，乙厂每个 9 元包邮。画张报价对比图，标出总价差和下单前要确认的条件。",
@@ -69,7 +69,7 @@
     }
   ],
   "defaultInitPrompt": {
-    "zh": "我想分析 GPU 产业链的发展情况，可以从哪些角度入手？帮我画张思维导图，每个分支写清楚该问什么、看什么数据。",
-    "en": "I want to understand how the GPU supply chain is evolving. Where should I start? Make a mind map with one key question and a metric to track for each branch."
+    "zh": "我想了解 GPU 产业链的发展现状。帮我画张思维导图，梳理各环节的代表企业、主要进展和技术瓶颈。",
+    "en": "Show me how the GPU supply chain is evolving. Make a mind map of the key companies, recent advances and technical bottlenecks at each stage."
   }
 }

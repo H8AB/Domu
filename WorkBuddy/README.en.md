@@ -2,7 +2,7 @@
 
 **PDF in WorkBuddy** — Ask for a printable map to get a one-page PDF attachment of visible topics and task checkmarks. In the desktop client, use More → Open Folder on the PDF attachment to locate and copy the original, even if the preview stalls. Edits inside preview do not sync automatically. Export a PDF from a browser for images, unsupported characters and exact styling.
 
-[简体中文](README.md) · [Download the offline browser editor (Chinese UI)](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.14/Domu-Open-zh-CN-1.2.14.html) · [Expert ZIP 1.2.14](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.14/Domu-WorkBuddy-Expert-zh-CN-1.2.14.zip) · [Checksums and release notes](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.2.14) · [Domu for Mac](https://github.com/H8AB/Domu/releases/tag/v1.3.1)
+[简体中文](README.md) · [Download the offline browser editor (Chinese UI)](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.15/Domu-Open-zh-CN-1.2.15.html) · [Expert ZIP 1.2.15](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.15/Domu-WorkBuddy-Expert-zh-CN-1.2.15.zip) · [Checksums and release notes](https://github.com/H8AB/Domu/releases/tag/workbuddy-expert-v1.2.15) · [Domu for Mac](https://github.com/H8AB/Domu/releases/tag/v1.3.1)
 
 ## Try the expert in WorkBuddy
 
@@ -10,9 +10,9 @@
 
 You can change direction after a starter. Ask for an overview of tea culture to map varieties, regions and tasting. Ask how to prepare a talk to get a plan. Request a first-step highlight to save it in blue with white text in the editable file.
 
-**Browser editor 1.2.14** supports inline editing, task status under 整理, and cross-sheet search under 大纲. Export a map or a branch as a single-page diagram-only PDF. If the host blocks downloads, copy the private backup, open the original HTML in a browser and restore via 文件 → 粘贴备份，恢复导图. Check WorkBuddy for the available marketplace version.
+**Browser editor 1.2.15** supports inline editing, task status under 整理, and cross-sheet search under 大纲. Export a map or a branch as a single-page diagram-only PDF. If the host blocks downloads, copy the private backup, open the original HTML in a browser and restore via 文件 → 粘贴备份，恢复导图. Check WorkBuddy for the available marketplace version.
 
-**Open the HTML map first.** Download it, open it in a browser, click a topic to rename it and choose **另存为 HTML** (Save as HTML) to save an editable copy. You can work offline without installing Domu. If you only have a `.branchmap` file, download the [browser editor](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.14/Domu-Open-zh-CN-1.2.14.html), open it and choose **文件 → 打开多木文件** (Open map). On a Mac with Domu set as the default app for `.branchmap`, choose **在默认应用打开** (Open in default app) from the WorkBuddy file menu.
+**Open the HTML map first.** Download it, open it in a browser, click a topic to rename it and choose **另存为 HTML** (Save as HTML) to save an editable copy. You can work offline without installing Domu. If you only have a `.branchmap` file, download the [browser editor](https://github.com/H8AB/Domu/releases/download/workbuddy-expert-v1.2.15/Domu-Open-zh-CN-1.2.15.html), open it and choose **文件 → 打开多木文件** (Open map). On a Mac with Domu set as the default app for `.branchmap`, choose **在默认应用打开** (Open in default app) from the WorkBuddy file menu.
 
 ### Opening and sharing maps
 
@@ -26,7 +26,7 @@ The create and accept actions generate both files by default. Use an HTML output
 
 ### Conversation starters
 
-- I want to understand how the GPU supply chain is evolving. Where should I start? Make a mind map with one key question and a metric to track for each branch.
+- Show me how the GPU supply chain is evolving. Make a mind map of the key companies, recent advances and technical bottlenecks at each stage.
 - I need 500 canvas bags. A quotes CNY 8 each plus 600 freight. B quotes CNY 9 delivered. Map the total cost gap and what to check before ordering.
 - We launch a 500 mL stainless steel bottle on Monday. Map leak tests, photos, stock and early feedback into a printable checklist for prelaunch, launch day and the next three days.
 
@@ -75,9 +75,9 @@ From the repository root, use an existing Python 3.9+ and Node.js 18+. On Window
 
 ```sh
 python3 WorkBuddy/package-expert.py
-python3 Tests/workbuddy_expert.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.14.zip
-python3 Tests/workbuddy_starters.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.14.zip
-python3 Tests/workbuddy_delivery.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.14.zip
+python3 Tests/workbuddy_expert.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.15.zip
+python3 Tests/workbuddy_starters.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.15.zip
+python3 Tests/workbuddy_delivery.py dist/Domu-WorkBuddy-Expert-zh-CN-1.2.15.zip
 ```
 
 The builder uses the committed icon and shared document model. It writes the ZIP and SHA-256 file to `dist` without building the Mac app. See [verification](../docs/testing.md) for the optional live tests and environments tested.

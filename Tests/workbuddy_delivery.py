@@ -64,6 +64,17 @@ with tempfile.TemporaryDirectory(dir=root/'work') as tmp, zipfile.ZipFile(sys.ar
         run('read',source=source,reject=True)
     assert not out.exists()
     print('PASS starter policy text, missing input and wildcard rejection')
+    for n, (query, expected_layout) in enumerate([
+        (meta['defaultInitPrompt']['zh'], 'map'),
+        (meta['defaultInitPrompt']['en'], 'map'),
+        ('GPU 产业链各环节的代表企业和技术瓶颈', 'map'),
+        ('按先后顺序画出 GPU 产业链各环节的制造流程', 'timeline'),
+    ]):
+        r = run(pages=[sheet('GPU 产业链', ['芯片设计','晶圆制造','先进封装'])],
+                latestRequest=query,output=f'industry{n}.branchmap')
+        check = html(r['browser'])['sheets'][0]
+        assert check['layout']==expected_layout and check['numbers']==(expected_layout=='timeline'),check
+    print('PASS industry results stay parallel, requested process stays ordered')
     pages=[
         sheet('水循环',[node('蒸发','受热'),node('凝结','遇冷'),'降水'],request='保留先后顺序'),
         sheet('读书会',['第'+str(i)+'步' for i in range(1,8)]),
